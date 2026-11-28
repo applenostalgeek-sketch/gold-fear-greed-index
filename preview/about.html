@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>About & Methodology - OnOff.Markets Fear & Greed Indices</title>
+    <link rel="canonical" href="https://onoff.markets/about.html">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Learn about OnOff.Markets: the story, methodology, and transparent calculations behind our Gold, Bonds, Stocks and Crypto Fear & Greed Indices.">
+    <meta name="keywords" content="fear greed methodology, market sentiment analysis, gold stocks crypto indices, transparent calculations">
+    <meta name="author" content="OnOff.Markets">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onoff.markets/about.html">
+    <meta property="og:title" content="About & Methodology - OnOff.Markets">
+    <meta property="og:description" content="Transparent market sentiment tools built by a self-taught French developer frustrated with opaque financial data.">
+    <meta property="og:image" content="https://onoff.markets/og-about.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://onoff.markets/about.html">
+    <meta name="twitter:title" content="About & Methodology - OnOff.Markets">
+    <meta name="twitter:description" content="Building transparent market sentiment tools">
+    <meta name="twitter:image" content="https://onoff.markets/og-about.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How accurate is the Fear and Greed Index?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Very accurate at what it's designed for: measuring current market sentiment from real market data, with every component and weight published. What it does not do is predict what happens next — sentiment describes the present, not the future. These are analytical tools designed to complement, not replace, fundamental analysis."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why does the index sometimes react slowly to major news?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Most components use 14-day windows to capture sustained sentiment shifts rather than panic reactions. The overall index typically takes 2-4 days to fully reflect sudden events. This is intentional — we track structural sentiment trends, not headlines."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is this better than CNN's Fear and Greed Index?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "CNN's index only covers US stocks. OnOff.Markets provides four separate indices for Bonds, Gold, Stocks, and Crypto, enabling comprehensive cross-asset sentiment analysis. Our methodology is fully documented and transparent, unlike CNN's proprietary calculations."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I access historical data via API?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, freely: no key, no account, and readable from any website (CORS). /data/gold-fear-greed.json holds today's score, each component and 365 days of history; /data/history-5y-gold.json holds 5 years of daily scores and prices. The same files exist for bonds, stocks and crypto, updated daily at 04:07 UTC. Values before early 2026 were reconstructed with the same formulas."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why are there different numbers of components for each index?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Each asset class has unique market dynamics requiring tailored indicators. Gold uses 6 components, Bonds uses 6, Stocks uses 7, and Crypto uses 5. More components doesn't mean better — it means more relevant. Each index is optimized for its specific market."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I use this data in my own tools?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes — all data is open via public JSON endpoints, updated daily, with no key. Common use cases: live dashboards, research and backtesting on 5 years of daily history, and your own alerts on zone changes or extremes across four asset classes. Note: these indices measure sentiment — they don't tell you when to buy or sell."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Market Sentiment",
+      "item": "https://onoff.markets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About & Methodology",
+      "item": "https://onoff.markets/about.html"
+    }
+  ]
+}
+</script>
+
+
+    
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--panel:#151515;--edge:#333333;--muted:#adb0a7;--ink:#f3f2eb;--gold:#efd078;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}a{color:inherit}button,select{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,svg:focus-visible{outline:2px solid var(--gold);outline-offset:3px}header{border-bottom:1px solid var(--edge)}.wrap{width:min(1200px,calc(100% - 64px));margin:auto}.top,.between{display:flex;align-items:center;justify-content:space-between;gap:16px}.top{height:65px}.brand{font-size:21px;font-weight:750;letter-spacing:-1.3px;text-decoration:none}.bdots{display:inline-flex;gap:4px;margin:0 6px 3px;vertical-align:middle}.brand .bdots i{display:block;border-radius:50%;width:7px;height:7px}.brand em{font-style:normal;color:#a6a99f;font-weight:450;margin-left:5px}nav{display:flex;align-items:center;gap:28px;font-size:14px}nav a{text-decoration:none;color:var(--muted)}a:hover,summary:hover{color:var(--gold)}nav [aria-current]{color:var(--gold)}.outline,.cta{border:1px solid #57594f;padding:10px 15px;border-radius:5px;text-decoration:none}.mobile{display:none}.mast{padding:32px 0 22px}.crumb,.small,.caption{color:var(--muted);font-size:13px;line-height:1.5}.crumb a{text-decoration:none}.crumb b{font-weight:500;color:var(--gold)}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,57px);line-height:1.06;letter-spacing:-.06em;font-weight:610;margin-top:15px}h2{font-size:24px;letter-spacing:-.045em;line-height:1.14;font-weight:600}.stamp,.eyebrow,.unit{font:11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}.stamp,.eyebrow,.unit{color:var(--muted)}.stamp{letter-spacing:.025em;text-transform:none}.hero,.below{display:grid;grid-template-columns:1fr 1.06fr;gap:16px}.box{background:var(--panel);border:1px solid var(--edge);border-radius:9px;padding:25px;min-width:0}.reader{border-top:2px solid var(--gold);padding-top:24px}.label{display:flex;align-items:center;gap:9px}.dot{background:var(--gold);display:inline-block;width:7px;height:7px;border-radius:50%}.heroBody{display:flex;align-items:center;gap:22px;margin:15px 0 18px}.gauge{width:clamp(115px,13vw,168px);flex:none}.gauge svg{width:100%;display:block}.water{animation:rise 1.2s ease-out both}.wave{animation:sway 5s ease-in-out infinite alternate}@keyframes rise{from{transform:translateY(54px)}}@keyframes sway{to{transform:translateX(-22px)}}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}} .fear{color:#f3f2eb;font:normal clamp(50px,5vw,74px)/1 Georgia,serif;letter-spacing:-.06em}.deck{font-size:19px;line-height:1.35;max-width:21ch;margin-top:6px;letter-spacing:-.035em}.summary{font-size:15px;color:#d1d2ca;line-height:1.55;margin:0 0 20px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--edge);padding-top:15px;gap:10px}.metrics strong{display:block;font-size:21px;letter-spacing:-.04em;margin-bottom:4px}.metrics small{color:var(--muted);font-size:12px}.chartbox{display:flex;flex-direction:column}.chartbox h2{margin-top:7px}.switch{display:flex;border:1px solid var(--edge);border-radius:5px;padding:2px}.switch button{background:transparent;border:0;font:12px var(--mono);padding:7px 8px;border-radius:3px;color:var(--muted)}.switch [aria-pressed=true]{background:#383838;color:var(--ink)}.chartmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 5px}.chartmeta select{background:#202020;border:1px solid var(--edge);border-radius:4px;padding:6px;font-size:13px}.chartmeta output{font:12px var(--mono);color:var(--gold)}#chart{width:100%;height:220px;display:block;touch-action:pan-y}.chartfoot{font:11px/1.5 var(--mono);color:var(--muted);margin-top:2px;padding-top:0}.zlegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:11.5px;color:var(--muted)}.zlegend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.zlegend i{width:9px;height:9px;border-radius:2px;opacity:.75}.zl-price{display:none!important}.zl-price.on{display:inline-flex!important}.zl-price b{width:14px;height:2px;background:#a8c7c6;opacity:.8}@media(max-width:520px){#chart{height:190px}.zlegend{font-size:11px;gap:4px 10px}}.below{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);margin:22px 0}.sectionhead{margin-bottom:17px}.sectionhead p{margin-top:5px}.rows{width:100%;border-collapse:collapse;text-align:left}th{font:10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}td,th{border-bottom:1px solid var(--edge);padding:10px 4px}th:first-child,td:first-child{padding-left:0}tbody tr:last-child td{border:0}.name{font-size:15px;font-weight:580}.detail{font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px}.num{text-align:right;font:13px var(--mono)}.bar{width:100px;height:4px;display:block;background:#383838}.bar i{height:100%;display:block;background:var(--gold)}td.barcell{padding-left:16px}td.val{width:44px}.market{display:flex;align-items:center;gap:12px;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--edge);font-size:15px}.market i{width:8px;height:8px;border-radius:2px;background:var(--asset)}.market strong{font:15px var(--mono);margin-left:auto}.market small{color:var(--muted)}.market span{color:#a9aca1}.sidefoot{margin:12px 0 0}.sidefoot a,.textlink{font-size:13px;color:var(--gold);text-underline-offset:3px}.sync{border-top:1px solid var(--edge);margin-top:20px;padding-top:12px}.alert{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:19px 24px;border:1px solid #333333;background:#151515;border-radius:7px}.alert h2{font-size:19px}.alert p{margin-top:3px}.cta{background:var(--gold);color:#1f201a;font-size:14px;font-weight:650;border:0;white-space:nowrap}.cta:hover{color:#151611;background:#ffde87}.reference{max-width:900px;margin:34px auto}.reference h2{margin-bottom:13px}.reference>p{margin-bottom:20px;max-width:85ch}.fold{border-top:1px solid var(--edge)}summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;font-weight:570}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:19px var(--mono);color:var(--muted)}details[open]>summary:after{content:'−'}.prose{line-height:1.6;font-size:15px;color:#c4c7bd;padding:0 0 15px}.prose p{margin:7px 0}.prose h4{font-size:16px;margin:18px 0 4px;color:var(--ink)}.prose h3{font-size:16px;margin-top:18px;color:var(--ink)}footer{border-top:1px solid var(--edge);padding:20px 0 30px;font-size:12px;line-height:1.55;color:var(--muted)}footer p+p{margin-top:8px}
+@media(max-width:960px){.wrap{width:calc(100% - 36px)}.box{padding:19px}.heroBody{gap:12px}.bar{width:55px}.deck{font-size:17px}.top nav{gap:18px}}@media(max-width:760px){.wrap{width:calc(100% - 32px)}.top{height:52px}.top>nav{display:none}.mobile{display:block;position:relative}.mobile summary{font-size:14px;padding:10px}.mobile nav{position:absolute;right:0;top:100%;display:grid;gap:0;background:var(--panel);padding:8px;border:1px solid var(--edge);min-width:150px;z-index:5}.mobile nav a{padding:8px}.hero,.below{grid-template-columns:minmax(0,1fr);gap:12px}.mast{padding:18px 0 15px}.mast .between{align-items:flex-start;gap:4px;flex-wrap:wrap}.stamp{font-size:10px}h1{margin-top:10px}.heroBody{margin:8px 0 12px;gap:18px}.gauge{width:116px}.fear{font-size:50px}.deck{font-size:17px}.summary{font-size:14px;margin-bottom:13px}.metrics{padding-top:12px}.metrics strong{font-size:18px}.metrics small{font-size:11px}.box{padding:17px}.below{margin:12px 0}.bar{width:44px}.chartbox h2,h2{font-size:22px}.chartmeta{margin-top:12px}.alert{align-items:flex-start;flex-direction:column;padding:17px}.reference{margin:26px 0}.brand{font-size:19px}.caption{font-size:12px}}@media(max-width:415px){.barcell{display:none}.stamp{letter-spacing:-.045em}.chartbox .between{gap:5px}.switch button{padding:9px 6px}.name{font-size:14px}}@media(min-width:761px) and (max-width:1050px){.hero{grid-template-columns:1fr 1fr}.heroBody{gap:8px}.gauge{width:110px}.chartbox>.between{align-items:flex-start;flex-wrap:wrap}}
+.pricetoggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}.pricetoggle input{accent-color:#a8c7c6;width:15px;height:15px;margin:0;cursor:pointer}/* === "Across all markets" rows (asset pages) === */
+.mrows {
+    margin: 24px 0 40px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: clamp(16px, 3vw, 26px) clamp(14px, 3vw, 26px) clamp(12px, 2vw, 18px);
+}
+.mrows-head {
+    display: flex; align-items: center; gap: 8px;
+    font-size: clamp(0.6rem, 1.6vw, 0.66rem); font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: #FFD700; margin-bottom: clamp(12px, 2vw, 18px);
+}
+.mrows-head::before { content: ''; width: 14px; height: 2px; background: #FFD700; }
+.mrow {
+    display: block; text-decoration: none; color: inherit;
+    padding: clamp(10px, 2vw, 13px) clamp(10px, 2vw, 14px) clamp(12px, 2vw, 15px);
+    border-radius: 12px; border: 1px solid transparent;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+a.mrow:hover { background: rgba(255, 255, 255, 0.03); }
+.mrow.active { border-color: color-mix(in srgb, var(--asset-color) 25%, transparent); background: color-mix(in srgb, var(--asset-color) 3%, transparent); }
+.mrow-top { display: flex; align-items: baseline; gap: 9px; margin-bottom: 9px; }
+.mrow-name { font-size: clamp(0.78rem, 2vw, 0.9rem); font-weight: 600; color: #bbb; }
+.mrow.active .mrow-name { color: var(--asset-color); }
+.mrow-here { font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--asset-color) 55%, transparent); }
+.mrow-spacer { flex: 1; }
+.mrow-score { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1rem, 2.4vw, 1.15rem); }
+.mrow-badge {
+    font-size: clamp(0.55rem, 1.5vw, 0.62rem); font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 20px;
+}
+.mrow-trackwrap { position: relative; }
+.mrow-track {
+    position: relative; height: clamp(5px, 1vw, 7px); border-radius: 4px; overflow: hidden;
+    /* Full zone scale, always mapped to 0-100 of the bar width */
+    background: linear-gradient(90deg,
+        #ef4444 0 25%, #f59e0b 25% 45%, #e8e8e8 45% 55%, #22c55e 55% 75%, #06b6d4 75% 100%);
+}
+.mrow-fill {
+    /* Dims the part of the bar beyond the score (from score% to 100%) */
+    position: absolute; top: 0; bottom: 0; right: 0;
+    left: var(--score, 0%);
+    background: rgba(10, 10, 16, 0.66);
+    transition: left 0.8s cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+.mrow-dot {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    width: clamp(11px, 2vw, 13px); height: clamp(11px, 2vw, 13px); border-radius: 50%;
+    border: 2px solid #0a0a0a; left: 0;
+    transition: left 0.8s cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+.mrows-foot {
+    margin-top: clamp(10px, 2vw, 14px);
+    padding: clamp(11px, 2vw, 14px) clamp(10px, 2vw, 14px) 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap;
+    text-decoration: none;
+}
+.mrows-foot .logo-dots2 { display: inline-flex; gap: 3px; align-self: center; }
+.mrows-foot .logo-dots2 i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+.foot-name { font-size: clamp(0.78rem, 2vw, 0.88rem); font-weight: 600; color: #ddd; }
+.foot-sub { font-size: clamp(0.58rem, 1.6vw, 0.64rem); color: #555; }
+.foot-spacer { flex: 1; }
+.foot-val { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1rem, 2.4vw, 1.15rem); }
+.foot-zone { font-size: clamp(0.55rem, 1.5vw, 0.62rem); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.foot-arr { color: #777; transition: transform 0.25s ease, color 0.2s ease; }
+.mrows-foot:hover .foot-arr { transform: translateX(4px); color: #fff; }
+.mrows-foot:hover .foot-name { color: #fff; }
+
+.mrow-chev {
+    color: #555;
+    font-size: 1.05rem;
+    line-height: 1;
+    align-self: center;
+    margin-left: 2px;
+    transition: color 0.2s ease, transform 0.25s ease;
+}
+a.mrow:hover .mrow-chev { color: #fff; transform: translateX(3px); }
+
+
+.bub { padding:clamp(14px,2.4vw,20px) clamp(10px,2vw,16px) clamp(10px,2vw,14px); }
+/* Meme apparence que .chart-toggle-btn, mais PAS la meme classe : asset-chart.js
+   attache ses ecouteurs a .chart-toggle-btn et piloterait les series du graphique
+   historique si on la reutilisait ici. */
+.cmp-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+.cmp-btn { display:flex; align-items:center; gap:6px; padding:6px 12px; border-radius:20px;
+           border:1px solid #1a1a1a; background:transparent; color:#555;
+           font-family:inherit; font-size:0.75rem; font-weight:600; cursor:pointer;
+           transition:all 0.2s ease; }
+.cmp-btn.active { border-color:var(--vs-color); color:var(--vs-color);
+                  background:color-mix(in srgb, var(--vs-color) 8%, transparent); }
+.cmp-dot { width:7px; height:7px; border-radius:50%; background:var(--vs-color); opacity:0.4; }
+.cmp-btn.active .cmp-dot { opacity:1; }
+
+.bub-stage { position:relative; }
+.bub-svg { width:100%; height:clamp(170px,26vw,210px); display:block; }
+/* Deux disques ecartes symetriquement ; l'aire commune vaut exactement r2.
+   La lentille est dessinee explicitement (intersection par clip) parce que r2
+   ignore le signe : +0.44 et -0.44 donnent la meme image. En negatif l'actif ne
+   suit pas, il contrebalance — hachures froides et libelle explicite.
+   Le clip suit le disque de droite, qui se deplace lui aussi. */
+.bub-asset{ fill:color-mix(in srgb,var(--asset-color) 22%,transparent);
+            stroke:var(--asset-color); stroke-width:1.5; }
+.bub-other{ fill:color-mix(in srgb,var(--vs-color,#8b93a5) 16%,transparent);
+            stroke:var(--vs-color,#8b93a5); stroke-width:1.5; }
+.bub-lens { fill:color-mix(in srgb,var(--asset-color) 46%,transparent); stroke:none; }
+.bub.neg .bub-lens { fill:url(#hatch); }
+.bub.neg .bub-asset { stroke:#7fb0c4; fill:rgba(127,176,196,0.14); }
+.bub.neg .bub-la { fill:#7fb0c4; }
+.bub-la { fill:var(--asset-color); font-size:12px; font-weight:600; text-anchor:middle;
+          font-family:-apple-system,BlinkMacSystemFont,sans-serif; }
+.bub-lm { fill:var(--vs-color,#8b93a5); font-size:12px; font-weight:600; text-anchor:middle;
+          font-family:-apple-system,BlinkMacSystemFont,sans-serif; }
+.bub-read { position:absolute; left:50%; top:6px; transform:translateX(-50%);
+            font-size:0.72rem; color:#8b90a0; white-space:nowrap; }
+.bub-read b { color:#fff; font-size:1rem; }
+.bub-read .usual { color:#5c6170; }
+.bub.neg .bub-read b { color:#7fb0c4; }
+.bub-ctrl { display:flex; align-items:center; gap:12px; margin-top:6px; }
+.bub-play { flex:0 0 30px; width:30px; height:30px; border-radius:50%; cursor:pointer;
+            background:transparent; color:var(--asset-color); font-size:0.7rem;
+            border:1px solid color-mix(in srgb,var(--asset-color) 34%,transparent); }
+.bub-range { flex:1; accent-color:var(--asset-color); }
+.bub-date { flex:0 0 84px; text-align:right; font-size:0.7rem; color:#6b7183; }
+.bub-legend { display:flex; gap:16px; align-items:baseline; margin-top:8px;
+              font-size:0.64rem; color:#5c6170; }
+#bubUsual { color:#6b7183; }
+.bub-hint { margin-left:auto; }
+@media (max-width:520px){ .cmbar-section h2{font-size:1.25rem;} .bub-hint{display:none;}
+                          .bub-read{font-size:0.66rem;} .cmp-btn{font-size:0.7rem;padding:5px 10px;} }
+.below .mrows{margin:0;background:none;border:0;padding:0}
+.box{--asset-color:#efd078}
+.bubbox{margin:0 0 22px}
+.betatag{font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#b9a6ff;border:1px solid #5b4b9a;border-radius:4px;padding:1px 5px;vertical-align:middle;margin-left:6px}
+.bubbox .bub{padding:0}
+.bubbox .cmp-btn{background:transparent}
+@media (max-width:520px){.mrows-foot .foot-sub{display:none}.mrows-foot{flex-wrap:nowrap}}
+.alert-top{margin:22px 0 22px}.alert{background:#2f2b21}.mks{margin-top:4px}
+.mk{display:block;padding:14px 2px 15px;border-bottom:1px solid var(--edge);color:var(--ink);text-decoration:none}
+.mk:hover .mk-arr{color:var(--ink)}
+.mk-top{display:flex;align-items:baseline;gap:8px}
+.mk-name{font-size:15px;font-weight:580}
+.mk.here .mk-name{color:var(--gold)}
+.mk-here{font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mk-val{margin-left:auto;font:600 15px var(--mono)}
+.mk-zone{font-size:12px;min-width:62px}
+.mk-arr{color:var(--muted);font-size:13px;width:14px;text-align:right}
+.mk-track{position:relative;height:4px;margin-top:11px;background:linear-gradient(90deg,rgba(239,68,68,.45) 0 25%,rgba(245,158,11,.45) 25% 45%,rgba(255,255,255,.22) 45% 55%,rgba(34,197,94,.45) 55% 75%,rgba(6,182,212,.45) 75%)}
+.mk-dot{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--panel)}
+.mk-all{border-bottom:0;padding-top:16px}.mk-name,.mk-here{white-space:nowrap}.mk-all .mk-here{text-transform:none;letter-spacing:0}@media(max-width:520px){.mk-all .mk-here{display:none}}
+.mk-dots{display:inline-flex;gap:3px;align-self:center}.mk-dots i{width:6px;height:6px;border-radius:50%;display:block}
+.zscale{display:grid;grid-template-columns:25fr 20fr 10fr 20fr 25fr;gap:2px;height:6px;margin:6px 0 10px;border-radius:3px;overflow:hidden}.zscale i{display:block}.zrow{display:grid;grid-template-columns:12px 120px 70px 1fr;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--edge)}.zsw{width:9px;height:9px;border-radius:2px;opacity:.8;align-self:center}.zname{font-weight:580;font-size:15px}.zrange{font:13px var(--mono);color:var(--muted)}.zdesc{font-size:14px;color:#c4c7bd}.znote{font-size:13px;color:var(--muted);margin-top:12px!important}@media(max-width:520px){.zrow{grid-template-columns:12px 1fr auto;row-gap:2px}.zdesc{grid-column:2/4}}.drivers{margin:22px 0 0}.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch}.pair .bubbox{margin:0}@media(min-width:861px){.drivers .barcell{width:44%;padding-left:28px;padding-right:24px}.drivers .bar{width:100%}}@media(max-width:860px){.pair{grid-template-columns:minmax(0,1fr)!important}}@media(max-width:520px){.chartmeta{flex-wrap:wrap;row-gap:6px}.chartmeta output{flex-basis:100%}}@media(max-width:380px){.metrics small{font-size:10px;letter-spacing:-.1px}.metrics{gap:6px}}.mk-trend{font-size:13px;color:var(--muted);margin-left:-3px}.mk-arr{font-size:16px}.mk.here{border:1px solid rgba(239,208,120,.35);border-radius:10px;background:rgba(239,208,120,.045);padding:13px 12px 14px;margin:2px -12px 0}.mtoggle,.mpanel,.mshade{display:none}@media(max-width:760px){.mtoggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;background:none;border:0;padding:8px;cursor:pointer;position:relative;z-index:31}.mtoggle span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}.mtoggle[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.mtoggle[aria-expanded=true] span:nth-child(2){opacity:0}.mtoggle[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}.mshade{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:29}.mshade[hidden]{display:none}.mpanel{display:block;position:fixed;top:0;right:0;height:100vh;width:min(300px,84vw);background:var(--panel);border-left:1px solid var(--edge);padding:72px 22px 24px;z-index:30;transform:translateX(100%);transition:transform .3s ease;box-shadow:-6px 0 24px rgba(0,0,0,.5);overflow-y:auto}.mpanel.open{transform:none}.mn-label{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.mpanel a{display:flex;align-items:baseline;gap:10px;padding:14px 2px;border-bottom:1px solid var(--edge);color:var(--ink);text-decoration:none;font-size:17px}.mpanel a[aria-current=page] .mn-name{color:var(--gold)}.mn-name{flex:1;display:flex;align-items:center;gap:8px}.mn-val{font:600 15px var(--mono)}.mn-zone{font-size:12px;min-width:34px}.mn-dots{display:inline-flex;gap:3px}.mn-dots i{width:6px;height:6px;border-radius:50%;background:#f59e0b}.mpanel .mn-all{font-size:15px;color:#d1d2ca}.mpanel .mn-plain{color:#d1d2ca;font-size:15px}.mpanel .mn-alerts{justify-content:center;margin-top:18px;border:0;border-radius:8px;background:var(--gold);color:#111;font-weight:600;font-size:15px;padding:12px}}.alert .cta,.mpanel .mn-alerts{background:#efd078!important;color:#151515!important;border-color:#efd078!important}.am-shade{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:60}.am-shade[hidden],.am[hidden]{display:none}.am{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));max-height:calc(100vh - 40px);overflow:auto;background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:26px 24px 20px;z-index:61;box-shadow:0 20px 60px rgba(0,0,0,.6)}.am h2{font-size:22px;margin:0 0 6px}.am-sub{font-size:14px;color:var(--muted);line-height:1.5;margin:0 0 16px}.am-x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--muted);font-size:24px;line-height:1;cursor:pointer;padding:4px}.am-mail{width:100%;box-sizing:border-box;background:#0f0f0f;border:1px solid #3a3a3a;border-radius:8px;padding:12px 13px;color:var(--ink);font-size:15px}.am-mail:focus{outline:none;border-color:#efd078}.am-label{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}.am-row{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--edge);cursor:pointer}.am-rows .am-row:last-child{border-bottom:0}.am-dot{width:8px;height:8px;border-radius:50%;flex:none}.am-dots{display:inline-flex;gap:3px;flex:none}.am-dots i{width:6px;height:6px;border-radius:50%}.am-name{flex:1;font-size:15px;font-weight:560;display:flex;flex-direction:column}.am-name small{font-size:11.5px;color:var(--muted);font-weight:400}.am-val{font:600 14px var(--mono)}.am-zone{font-size:12px;min-width:34px}.am-sw{appearance:none;-webkit-appearance:none;order:-1;width:20px;height:20px;border-radius:5px;border:1.5px solid #5a5a52;background:#0f0f0f;position:relative;cursor:pointer;flex:none;margin:0 2px 0 0;transition:background .15s,border-color .15s}.am-sw:checked{background:#efd078;border-color:#efd078}.am-sw:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #151515;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}.am-sw:focus-visible{outline:2px solid #efd078;outline-offset:2px}.am-err{color:#ef4444;font-size:13px;margin:10px 0 0}.am-go{width:100%;margin-top:16px;background:#efd078;color:#151515;border:0;border-radius:8px;padding:13px;font-size:15px;font-weight:650;cursor:pointer}.am-note{text-align:center;font-size:12px;color:var(--muted);margin:10px 0 0}.am-unsub{display:block;text-align:center;font-size:12px;color:#7d8076;margin-top:12px}.am-mock{font:11px var(--mono);color:#7d8076}@media(max-width:760px){.am{left:0;right:0;top:auto;bottom:0;width:auto;transform:translateY(0);border-radius:18px 18px 0 0;border-bottom:0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));max-height:88vh;animation:amUp .28s ease}}@keyframes amUp{from{transform:translateY(100%)}to{transform:translateY(0)}}.ab-lead{font-size:18px;color:#d1d2ca;max-width:60ch;margin:10px 0 0;line-height:1.5}.ab-glance{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 30px}.ab-glance>div{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:16px 18px}.ab-glance strong{display:block;font-size:30px;letter-spacing:-.04em;margin-bottom:4px}.ab-glance span{font-size:13px;color:var(--muted);line-height:1.45}.ab-glance i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;vertical-align:1px}.ab-grid{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}.ab-toc{position:sticky;top:20px;display:flex;flex-direction:column;gap:2px}.ab-toc a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 0;border-bottom:1px solid #222}.ab-toc a:hover{color:var(--ink)}.ab-body{max-width:74ch}.ab-body section{padding:6px 0 30px;border-bottom:1px solid var(--edge);margin-bottom:26px}.ab-body section:last-child{border-bottom:0}.ab-body h2{font-size:26px;margin:0 0 14px}.ab-body h3{font-size:18px;margin:22px 0 8px}.ab-body p,.ab-body li{font-size:15.5px;line-height:1.65;color:#d1d2ca}.ab-body p{margin:0 0 12px}.ab-body ul{padding-left:20px;margin:0 0 12px}.ab-body strong{color:var(--ink)}.ab-body code{font:13px var(--mono);background:#1d1d1d;border:1px solid var(--edge);border-radius:4px;padding:2px 5px}.ab-gap{height:14px}.ab-card{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--c,#5a5a52);border-radius:12px;padding:16px 18px;margin:14px 0}.ab-card h4{margin:0 0 8px;font-size:16px;color:var(--ink)}.ab-card p:last-child{margin-bottom:0}.ab-body .fold summary{font-size:16px}.ab-contact{background:var(--panel);border:1px solid var(--edge)!important;border-radius:16px;padding:22px 24px!important}.ab-contact .cta{display:inline-block;margin-top:6px;background:#efd078;color:#151515}@media(max-width:860px){.ab-grid{grid-template-columns:1fr}.ab-toc{display:none}.ab-glance{grid-template-columns:1fr 1fr}}@media(max-width:520px){.ab-glance strong{font-size:24px}.ab-lead{font-size:16px}.ab-body h2{font-size:22px}}.ab-toc{text-align:left;align-items:stretch}.ab-toc a{text-align:left;display:block}.ab-toc .mn-label{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:400}.pv-bar{background:#2a2410;color:#efd078;font:12px var(--mono);text-align:center;padding:6px 12px;border-bottom:1px solid #4a3f1a}.pv-bar a{color:#efd078}</style></head><body><div class="pv-bar">Preview of the new design · not indexed · <a href="https://onoff.markets/">live site</a></div><header><div class="top wrap"><a class="brand" href="/preview/" aria-label="OnOff.Markets home">On<span class="bdots" title="Market sentiment: 36, Fear"><i style="background:#f59e0b"></i><i style="background:#f59e0b"></i></span>Off<em>.Markets</em></a><nav aria-label="Site navigation"><a href="/preview/gold.html">Gold</a><a href="/preview/bonds.html">Bonds</a><a href="/preview/stocks.html">Stocks</a><a href="/preview/crypto.html">Crypto</a><a href="/preview/about.html" aria-current="page">About</a><a class="outline" href="#alerts">Alerts</a></nav><button class="mtoggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mpanel"><span></span><span></span><span></span></button><div class="mshade" hidden></div><div class="mpanel" id="mpanel" role="navigation" aria-label="Site navigation"><div class="mn-label">Markets</div><a href="/preview/gold.html"><span class="mn-name">Gold</span><span class="mn-val" style="color:#f59e0b">26</span><span class="mn-zone" style="color:#f59e0b">Fear</span></a><a href="/preview/bonds.html"><span class="mn-name">Bonds</span><span class="mn-val" style="color:#f59e0b">42</span><span class="mn-zone" style="color:#f59e0b">Fear</span></a><a href="/preview/stocks.html"><span class="mn-name">Stocks</span><span class="mn-val" style="color:#f59e0b">44</span><span class="mn-zone" style="color:#f59e0b">Fear</span></a><a href="/preview/crypto.html"><span class="mn-name">Crypto</span><span class="mn-val" style="color:#f59e0b">34</span><span class="mn-zone" style="color:#f59e0b">Fear</span></a><a class="mn-all" href="/preview/"><span class="mn-name"><span class="mn-dots"><i style="background:#f59e0b"></i><i style="background:#f59e0b"></i></span>Market sentiment</span><span class="mn-val" style="color:#f59e0b">36</span><span class="mn-zone" style="color:#f59e0b">Fear</span></a><a class="mn-plain" href="/preview/about.html">About</a><a class="mn-alerts" href="#alerts">Set up alerts</a></div></div></header><main class="wrap"><div class="mast"><div class="between"><div class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/preview/">Market Sentiment</a> &nbsp;/&nbsp; <b>About</b></div></div><h1>About &amp; Methodology</h1><p class="ab-lead">The story behind OnOff.Markets and the transparent calculations powering our Fear &amp; Greed Indices.</p></div>
+<div class="ab-glance"><div><strong>4</strong><span>indices<br><i style="background:#efd078"></i><i style="background:#6cd4a8"></i><i style="background:#7fb0ea"></i><i style="background:#f5b062"></i> Gold, Bonds, Stocks, Crypto</span></div><div><strong>24</strong><span>components, every weight published</span></div><div><strong>04:07</strong><span>UTC, every day, on the previous close</span></div><div><strong>5 yrs</strong><span>of daily history, free JSON, no key</span></div></div><div class="ab-grid"><nav class="ab-toc" aria-label="On this page"><div class="mn-label">On this page</div><a href="#story">The story</a><a href="#what-is">What is fear &amp; greed?</a><a href="#use-cases">How traders use this</a><a href="#sources">Data sources &amp; transparency</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav><article class="ab-body"><section id="story"><h2>The Story</h2>
+            <p>
+                OnOff.Markets is an independent alternative to black-box sentiment indices. Built for traders and investors who want to understand <em>exactly</em> what drives the numbers—not just see them.
+            </p>
+            <p>
+                The project started with a simple frustration: every sentiment tool claimed to measure "fear & greed," but none explained <em>how</em>. Vague methodology. Hidden calculations. "Proprietary algorithms." Zero transparency.
+            </p>
+            <p>
+                So I built what I wanted to see: <strong>multi-asset sentiment indices with complete methodology transparency</strong>. Every component explained. Every weight published. Every data source cited. Updated daily via automated workflows.
+            </p>
+            <p>
+                First Gold, then Stocks, then Crypto, then Bonds. Once all four were live, I realized I had something unique: a <strong>Market Sentiment Indicator</strong> — the simple average of all four indices — showing the overall mood across asset classes at a glance. That's the core insight behind OnOff.Markets.
+            </p>
+            <p>
+                <strong>No subscriptions. No paywalls. No proprietary secrets.</strong> Just transparent quantitative analysis, updated every morning at 04:07 UTC.
+            </p>
+
+            <h3>Who's behind this?</h3>
+            <p>
+                I'm <strong>Jonathan</strong>, a self-taught developer based near Paris. I have a day job outside finance, and I spend my free time building things: music, vintage computers, and this site.
+            </p>
+            <p>
+                I'm more creative than engineer, more curious than specialist. OnOff.Markets exists because I wanted transparent market sentiment tools, couldn't find any, so I learned to build them myself.
+            </p>
+        </section><section id="what-is"><h2>What is Fear &amp; Greed?</h2><p>
+                Markets are driven by two fundamental emotions: <strong>fear</strong> and <strong>greed</strong>. When fear dominates, investors sell, cut risk and look for safety. When greed takes over, they chase gains and take on more risk.
+            </p>
+            <p>
+                Our indices quantify this psychology across four asset classes—Gold (safe haven), Bonds (risk-off), Stocks (growth), and Crypto (speculation)—by analyzing multiple technical and sentiment indicators. Each index scores from 0 to 100:
+            </p>
+            <div class="zscale"><i style="background:#ef4444;opacity:.75"></i><i style="background:#f59e0b;opacity:.75"></i><i style="background:#ffffff;opacity:.75"></i><i style="background:#22c55e;opacity:.75"></i><i style="background:#06b6d4;opacity:.75"></i></div><div class="zrow"><span class="zsw" style="background:#ef4444"></span><span class="zname" style="color:#ef4444">Extreme fear</span><span class="zrange">0&ndash;25</span><span class="zdesc">Panic selling, deeply pessimistic positioning</span></div><div class="zrow"><span class="zsw" style="background:#f59e0b"></span><span class="zname" style="color:#f59e0b">Fear</span><span class="zrange">26&ndash;45</span><span class="zdesc">Cautious sentiment, defensive positioning</span></div><div class="zrow"><span class="zsw" style="background:#ffffff"></span><span class="zname" style="color:#ffffff">Neutral</span><span class="zrange">46&ndash;55</span><span class="zdesc">Balanced market, no extreme bias</span></div><div class="zrow"><span class="zsw" style="background:#22c55e"></span><span class="zname" style="color:#22c55e">Greed</span><span class="zrange">56&ndash;75</span><span class="zdesc">Optimistic sentiment, risk appetite rising</span></div><div class="zrow"><span class="zsw" style="background:#06b6d4"></span><span class="zname" style="color:#06b6d4">Extreme greed</span><span class="zrange">76&ndash;100</span><span class="zdesc">Euphoria, FOMO, stretched optimism</span></div><div class="ab-gap"></div>
+            <p>
+                <strong>Key insight:</strong> Extreme readings are rare — most days, markets sit somewhere in the middle. When an index reaches Extreme Fear or Extreme Greed, it tells you the current mood is unusual by historical standards, and unusual conditions deserve your attention. What happens next varies by asset and by cycle — which is exactly why we built this as a <strong>thermometer of market emotion</strong>, not a buy/sell signal. Knowing the temperature is the point.
+            </p>
+        </section><section id="use-cases"><h2>How traders use this</h2><div class="ab-card" style="--c:#efd078">
+                <h4>🌡️ Reading Extreme Zones</h4>
+                <p>
+                    <strong>Spotting unusual conditions:</strong> Extreme zones flag abnormal crowd behavior — capitulation-style selling in Extreme Fear, euphoric chasing in Extreme Greed. Many investors use these readings as a prompt to slow down and re-examine their assumptions: when everyone leans the same way, conditions are rarely "normal". How markets resolve from extremes differs by asset and by cycle, so treat the reading as context for your decisions, not as an instruction.
+                </p>
+            </div>
+
+            <div class="ab-card" style="--c:#7fb0ea">
+                <h4>🛡️ Risk Management</h4>
+                <p>
+                    <strong>Cross-asset monitoring:</strong> Track sentiment across Gold, Bonds, Stocks, and Crypto to identify broader market regime shifts.
+                </p>
+                <p>
+                    <strong>Risk-off pattern:</strong> Gold rising + Stocks/Crypto falling = defensive rotation.<br>
+                    <strong>Risk-on pattern:</strong> Crypto/Stocks rising + Gold falling = risk appetite returning.
+                </p>
+                <p>
+                    Compare the four asset cards side by side, and the market mood strip under the homepage chart, to see these flows day by day.
+                </p>
+            </div>
+
+            <div class="ab-card" style="--c:#f5b062">
+                <h4>🔌 Open Data</h4>
+                <p><strong>Free JSON files, no key, no account, readable from any website:</strong></p>
+                <ul>
+                    <li>Dashboards and bots (today's scores and every component)</li>
+                    <li>Research and backtesting (5 years of daily history per index)</li>
+                    <li>Your own alerts (the files refresh every morning)</li>
+                </ul>
+                <p>
+                    <strong>Documentation:</strong> the <a class="textlink" href="https://github.com/applenostalgeek-sketch/gold-fear-greed-index#open-data-free-no-key">Open Data section on GitHub</a>. Something missing? Email <a class="textlink" href="mailto:contact@onoff.markets">contact@onoff.markets</a>.
+                </p>
+            </div>
+        </section><section id="sources"><h2>Data sources, fallbacks &amp; transparency</h2><p>All data is sourced from public, free APIs with intelligent fallback mechanisms:</p>
+
+            <h3>Primary Data Sources</h3>
+            <ul>
+                <li><strong>Yahoo Finance (Primary):</strong> All price, volume, and technical data (GLD, GC=F, SPY, RSP, QQQ, XLP, HYG, LQD, TLT, SHY, ^VIX, ^TNX, ^IRX, the dollar index DX-Y.NYB, BTC-USD, ETH-USD)</li>
+                <li><strong>FRED (Federal Reserve):</strong> Treasury yields (DGS2, DGS10) and TIPS real yields (DFII10)</li>
+                <li><strong>CBOE:</strong> VIX volatility index via Yahoo Finance ticker ^VIX</li>
+                <li><strong>Alpha Vantage:</strong> backup source for the published prices when Yahoo fails</li>
+            </ul>
+
+            <h3>Data Reliability & Fallback Strategy</h3>
+            <div class="ab-card" style="--c:#4A90E2">
+                <h4>🔄 When a Source Fails</h4>
+                <p>
+                    Each component has its own data source. When one fails, this is what happens:
+                </p>
+                <ul>
+                    <li><strong>Real rates (Gold and Bonds):</strong> FRED (DFII10) → Yahoo 10-year Treasury yield (^TNX) as an approximation</li>
+                    <li><strong>Bonds yield curve:</strong> FRED (10-year minus 2-year) → Yahoo (^TNX minus ^IRX, a rougher approximation)</li>
+                    <li><strong>Any other component:</strong> if its data cannot be fetched at all, it scores 50 (neutral) for that day and keeps its weight. This is rare, and the day's detail says "Data unavailable".</li>
+                </ul>
+                <p>
+                    <strong>Weekends and holidays:</strong> gold, stocks and bonds repeat their last close; crypto trades every day, so its index moves every day.
+                </p>
+            </div>
+
+            <div class="ab-card" style="--c:#f59e0b">
+                <h4>📡 Price Data Protection</h4>
+                <p>
+                    The price shown next to each index comes from Yahoo's Chart API, then Yahoo's Quote API, then Alpha Vantage. If all three fail, the previous day's price is kept rather than a wrong one published. All outputs are sanitized to prevent invalid data from reaching the site.
+                </p>
+            </div>
+
+            <div class="ab-card" style="--c:#22c55e">
+                <h4>🔓 Open Source</h4>
+                <p>
+                    The full calculation code is public under the MIT license: <a class="textlink" href="https://github.com/applenostalgeek-sketch/gold-fear-greed-index">github.com/applenostalgeek-sketch/gold-fear-greed-index</a>. Every formula on this site can be checked line by line.
+                </p>
+            </div>
+
+            <p>
+                <strong>Update Schedule:</strong> All indices updated <strong>daily at 04:07 UTC</strong>, on the previous session's close, via an automated GitHub Actions workflow. Each index keeps 365 days of history in its own file, and 5 years in a separate history file.
+            </p>
+
+            <p>
+                <strong>Transparency Commitment:</strong> No proprietary data sources. All calculations are transparent and independently verifiable. Fallback logic documented and testable.
+            </p>
+        </section><section id="faq"><h2>Frequently asked questions</h2><details class="fold"><summary>How accurate is the Fear and Greed Index?</summary><div class="prose"><p>
+                Very accurate at what it's designed for: <strong>measuring current market sentiment from real market data.</strong> Each index tracks its underlying market closely, every component is published, and every weight is documented — you can verify the whole calculation yourself. What these indices do <em>not</em> do is predict what happens next: sentiment describes the present, not the future. They are analytical tools designed to complement—not replace—fundamental analysis and risk management.
+            </p></div></details><details class="fold"><summary>Why does the index sometimes react slowly to major news?</summary><div class="prose"><p>
+                Most components use 14-day windows to capture sustained sentiment shifts rather than panic reactions. Some faster signals exist (VIX z-score, RSI, crypto volume 7-day), but the overall index typically takes 2-4 days to fully reflect sudden events. This is intentional—we track structural sentiment trends, not headlines. For day trading signals, other tools may be more appropriate.
+            </p></div></details><details class="fold"><summary>Is this better than CNN's Fear and Greed Index?</summary><div class="prose"><p>
+                CNN's index only covers US stocks. We provide <strong>four separate indices</strong> for Bonds, Gold, Stocks, and Crypto, enabling comprehensive cross-asset sentiment analysis. Our methodology is fully documented and transparent, unlike CNN's proprietary calculations. The Market Sentiment score is the simple average of all four indices — when three out of four markets are in Fear, the composite reflects that reality.
+            </p></div></details><details class="fold"><summary>Can I access historical data via API?</summary><div class="prose"><p>
+                Yes, freely: no key, no account, and readable from any website. <code>/data/gold-fear-greed.json</code> holds today's score, each component and 365 days of history; <code>/data/history-5y-gold.json</code> holds 5 years of daily scores and prices. The same files exist for bonds, stocks and crypto, updated daily at 04:07 UTC.
+            </p>
+            <p>
+                Values before early 2026 were reconstructed with the same formulas, not published live at the time. Full documentation is in the <a class="textlink" href="https://github.com/applenostalgeek-sketch/gold-fear-greed-index#open-data-free-no-key">Open Data section on GitHub</a>.
+            </p></div></details><details class="fold"><summary>Why are there different numbers of components for each index?</summary><div class="prose"><p>
+                Each asset class has unique market dynamics requiring tailored indicators:
+            </p>
+            <ul>
+                <li><strong>Gold (6 components):</strong> Safe haven behavior tracked via GLD price momentum (25%), RSI/MA mean-reversion (20%), Gold vs S&amp;P500 safe-haven flow (20%), dollar strength (10%), real rates (10%), and VIX z-score with tanh normalization (15%). Captures flight-to-safety dynamics including cross-asset allocation signals.</li>
+                <li><strong>Bonds (6 components):</strong> Bond market sentiment focuses purely on fixed income indicators—duration risk / TLT demand (30%), yield curve shape (20%), credit quality spreads HYG vs LQD (20%), real yields (15%), bond volatility (10%), and equity vs bonds rotation (5%). Zero overlap with equity markets ensures independent measurement.</li>
+                <li><strong>Stocks (7 components):</strong> Equity sentiment captures price strength (20%), VIX (20%), RSI momentum (15%), market participation (15%), junk bond demand (10%), safe haven demand (10%), and sector rotation (10%). Multi-faceted approach with both technical and cross-asset signals.</li>
+                <li><strong>Crypto (5 components):</strong> 30-day trend context (30%), RSI/MA momentum (20%), Bitcoin dominance vs ETH (20%), volume trend (15%), and volatility (15%). Calibrated for crypto's unique volatility profile with direction-adjusted volume as a price-independent signal.</li>
+            </ul>
+            <p>
+                More components doesn't mean better—it means more relevant. Each index is optimized for its specific market.
+            </p></div></details><details class="fold"><summary>Can I use this data in my own tools?</summary><div class="prose"><p>
+                Absolutely — all data is open. Common use cases include:
+            </p>
+            <ul>
+                <li><strong>Live dashboards:</strong> Embed current scores via the public JSON endpoints</li>
+                <li><strong>Research &amp; backtesting:</strong> 5 years of daily history per index</li>
+                <li><strong>Alerting &amp; monitoring:</strong> Build your own alerts on zone changes or extremes across four asset classes</li>
+            </ul>
+            <p>
+                Data is accessible via JSON endpoints (e.g., <code>/data/bonds-fear-greed.json</code>), updated daily at 04:07 UTC. One honest note: these indices measure sentiment — they don't tell you when to buy or sell. If you build a strategy on top of them, backtest it thoroughly, and keep in mind that sentiment behaves differently on each asset class.
+            </p></div></details></section><section id="contact" class="ab-contact"><h2>Let&rsquo;s connect</h2><p>Questions, feedback, or want to discuss the methodology or a partnership?</p><a class="cta" href="mailto:contact@onoff.markets">contact@onoff.markets</a></section></article></div>
+</main><footer><div class="wrap">
+            <p class="disclaimer">
+                <strong>Disclaimer:</strong> This index is provided for informational purposes only and does not constitute financial advice.
+                Investments carry risks. Consult a financial advisor before making any investment decisions.
+            </p>
+            <p class="credits">
+                Sources: Yahoo Finance, FRED | Updated Daily | <a href="mailto:contact@onoff.markets">Contact</a>
+            </p>
+        </div></footer>
+
+<script>(function(){var b=document.querySelector(".mtoggle"),p=document.getElementById("mpanel"),s=document.querySelector(".mshade");function set(o){p.classList.toggle("open",o);b.setAttribute("aria-expanded",o);s.hidden=!o;document.body.style.overflow=o?"hidden":"";}b.addEventListener("click",function(){set(!p.classList.contains("open"));});s.addEventListener("click",function(){set(false);});p.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){set(false);});});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});})();</script>
+<div class="am-shade" hidden></div><div class="am" id="alertModal" role="dialog" aria-modal="true" aria-labelledby="amTitle" hidden><button type="button" class="am-x" aria-label="Close">&times;</button><div class="am-form"><h2 id="amTitle">Market alerts</h2><p class="am-sub">Get an email when sentiment swings sharply or hits a new six-month high or low.</p><input type="email" class="am-mail" placeholder="your@email.com" aria-label="Email address" autocomplete="email"><div class="am-label">Alert me about</div><div class="am-rows"><label class="am-row"><span class="am-dots"><i style="background:#f59e0b"></i><i style="background:#f59e0b"></i></span><span class="am-name">Market sentiment<small>all four combined</small></span><span class="am-val" style="color:#f59e0b">36</span><span class="am-zone" style="color:#f59e0b">Fear</span><input type="checkbox" class="am-sw" value="sentiment" aria-label="Market sentiment alerts"></label><label class="am-row"><i class="am-dot" style="background:#efd078"></i><span class="am-name">Gold</span><span class="am-val" style="color:#f59e0b">26</span><span class="am-zone" style="color:#f59e0b">Fear</span><input type="checkbox" class="am-sw" value="gold" aria-label="Gold alerts"></label><label class="am-row"><i class="am-dot" style="background:#6cd4a8"></i><span class="am-name">Bonds</span><span class="am-val" style="color:#f59e0b">42</span><span class="am-zone" style="color:#f59e0b">Fear</span><input type="checkbox" class="am-sw" value="bonds" aria-label="Bonds alerts"></label><label class="am-row"><i class="am-dot" style="background:#7fb0ea"></i><span class="am-name">Stocks</span><span class="am-val" style="color:#f59e0b">44</span><span class="am-zone" style="color:#f59e0b">Fear</span><input type="checkbox" class="am-sw" value="stocks" aria-label="Stocks alerts"></label><label class="am-row"><i class="am-dot" style="background:#f5b062"></i><span class="am-name">Crypto</span><span class="am-val" style="color:#f59e0b">34</span><span class="am-zone" style="color:#f59e0b">Fear</span><input type="checkbox" class="am-sw" value="crypto" aria-label="Crypto alerts"></label></div><p class="am-err" hidden></p><button type="button" class="am-go">Subscribe</button><p class="am-note">A few emails a month · one-click unsubscribe in every email</p><a class="am-unsub" href="https://onoff.markets/#unsubscribe">Already subscribed? Unsubscribe</a></div><div class="am-done" hidden><h2>You&rsquo;re in</h2><p class="am-sub am-done-txt"></p><p class="am-mock">Preview — nothing was sent.</p><button type="button" class="am-go am-close2">Close</button></div></div><script>(function(){var m=document.getElementById("alertModal"),sh=document.querySelector(".am-shade"),mail=m.querySelector(".am-mail"),err=m.querySelector(".am-err"),PRESET="sentiment";var NAMES={sentiment:"Market sentiment",gold:"Gold",bonds:"Bonds",stocks:"Stocks",crypto:"Crypto"};function open(email){m.querySelector(".am-form").hidden=false;m.querySelector(".am-done").hidden=true;err.hidden=true;m.querySelectorAll(".am-sw").forEach(function(c){c.checked=(c.value===PRESET);});if(email)mail.value=email;m.hidden=false;sh.hidden=false;document.body.style.overflow="hidden";setTimeout(function(){mail.focus();},50);}function close(){m.hidden=true;sh.hidden=true;document.body.style.overflow="";}document.querySelectorAll('a[href$="#ctaSection"], a[href="#alerts"], .mn-alerts').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();open();});});document.querySelectorAll("form.sub").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();open(f.querySelector("input").value);});});m.querySelector(".am-x").addEventListener("click",close);m.querySelector(".am-close2").addEventListener("click",close);sh.addEventListener("click",close);document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)close();});m.querySelector(".am-go").addEventListener("click",function(){var v=mail.value.trim(),pick=[].slice.call(m.querySelectorAll(".am-sw:checked")).map(function(c){return NAMES[c.value];});if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){err.textContent="Please enter a valid email address.";err.hidden=false;mail.focus();return;}if(!pick.length){err.textContent="Choose at least one market.";err.hidden=false;return;}var list=pick.length===1?pick[0]:pick.slice(0,-1).join(", ")+" and "+pick[pick.length-1];m.querySelector(".am-done-txt").textContent="You will get an email when "+list+" sentiment swings sharply or hits a new six-month high or low.";m.querySelector(".am-form").hidden=true;m.querySelector(".am-done").hidden=false;});})();</script>
+</body></html>
