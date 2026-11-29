@@ -98,6 +98,14 @@ def rep(t, old, new):
 def fmt_day(d): return f'{d.day} {d.strftime("%b")}'
 
 
+def back_value(series, day, days=14, slack=3):
+    """Score `days` before `day`; if that date is missing, the closest earlier one within `slack` days."""
+    for k in range(slack + 1):
+        d = (dt.date.fromisoformat(day) - dt.timedelta(days=days + k)).isoformat()
+        if d in series: return series[d]
+    return None
+
+
 # --------------------------------------------------------------------------- data
 class Data:
     def __init__(self, data_dir):
@@ -284,9 +292,9 @@ def build_asset(K, D, P, tpl):
     by = D.long[K]; ds = sorted(by)[-1826:]; v = [by[d]['score'] for d in ds]
     close = T.last_close(D.run_day, A['crypto']); since = T.short_date(T.sessions_back(close, A['back'], A['crypto']))
     why = T.why(K, C, sc, since)
-    d14 = (D.run_day - dt.timedelta(days=14)).isoformat()
-    ch = round(sc - by[d14]['score']) if d14 in by else None
-    if ch is None: P.add(K, f'no score 14 days back ({d14})')
+    old = back_value({d: r['score'] for d, r in by.items()}, D.run_day.isoformat())
+    ch = round(sc - old) if old is not None else None
+    if ch is None: P.add(K, 'no score about 14 days back')
     streak, usual = T.zone_run(v)
     price = hs[-1].get('price')
     if not price: P.add(K, 'no price in the latest history entry')
@@ -398,8 +406,8 @@ def build_home(D, P, tpl):
     comp = {d: sum(ser[a][d] for a in T.A4) / 4 for d in common}
     win = common[-1826:]; c = comp[day]
     why, markets = T.home_why(day, prev, ser, win)
-    d14 = (dt.date.fromisoformat(day) - dt.timedelta(days=14)).isoformat()
-    ch = round(c - comp[d14]) if d14 in comp else 0
+    old = back_value(comp, day)
+    ch = round(c - old) if old is not None else 0
     streak, usual = T.zone_run([comp[d] for d in win])
     reader = (f'<section class="box reader" style="--zc:{T.zcolor(c)}"><div class="eyebrow label"><i class="dot"></i> Current reading</div><div class="heroBody">'
               + gauge('Market sentiment', c, T.arrow(c, comp[prev]), '#79715a', '#897342')
