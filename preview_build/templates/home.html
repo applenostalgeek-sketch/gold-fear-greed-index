@@ -275,17 +275,6 @@ function reset() {
   note.textContent = (period > 365 && chart.clientWidth < 480 ? (period > 1095 ? 'Monthly' : 'Weekly') + ' averages, daily readings in the background' : 'Daily readings') + ' · Market = average of the four indices.';
   draw();
 }
-// "lowest / highest score since" on the combined score: same rule as the index pages (90 days, kept 7, 5-year limit)
-const REC = (() => {
-  const all = FULL.slice(-1825), days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
-  for (let i = all.length - 1; i >= all.length - 7; i--)
-    for (const low of [true, false]) {
-      let k = i - 1;
-      while (k >= 0 && (low ? all[k][1] > all[i][1] : all[k][1] < all[i][1])) k--;
-      if ((k >= 0 ? days(all[k][0], all[i][0]) : Infinity) >= 90) return { date: all[i][0], score: all[i][1], since: k >= 0 ? all[k][0] : null, low };
-    }
-  return null;
-})();
 
 function draw() {
   const w = Math.max(240, chart.clientWidth), h = Math.max(200, chart.clientHeight);
@@ -323,30 +312,29 @@ function draw() {
   SER.forEach(s => { if (!on[s.i]) return;
     const pts = lr.map(r => x(r[0]).toFixed(1) + ',' + y(r[s.i]).toFixed(1)).join(' ');
     g += '<polyline points="'+pts+'" fill="none" stroke="'+s.color+'" stroke-opacity="'+(focus && focus!==s.i ? .15 : focus===s.i ? 1 : (s.i===1 ? 1 : period > 365 ? .4 : .9))+'" stroke-width="'+(focus===s.i ? s.w+1 : s.w)+'" stroke-linejoin="round"/>'; });
-  // zone names on top of the lines so they always stay readable
-  g += ZB.map(([a,b,c,o,nm]) => '<text x="'+(left+6)+'" y="'+((y(a)+y(b))/2+3.5)+'" text-anchor="start" fill="'+c+'" fill-opacity=".75" font-size="10" font-family="Inter,-apple-system,sans-serif" stroke="#151515" stroke-width="3" stroke-opacity=".6" paint-order="stroke">'+nm+'</text>').join('');
-  // record line on the combined score; Low/High texts give way to it when they would overlap
-  const boxOf = (x0, base, wd, anchor) => { const x1 = anchor === 'end' ? x0 - wd : anchor === 'middle' ? x0 - wd / 2 : x0; return [x1, base - 10, x1 + wd, base + 3]; };
-  const hit = (A, B) => !!(A && B && A[0] < B[2] && B[0] < A[2] && A[1] < B[3] && B[1] < A[3]);
-  let recBox = null;
-  if (REC && on[1]) {
-    const xr = x(REC.date), yr = y(REC.score), inR = REC.since && REC.since >= a, xk = inR ? x(REC.since) : left;
-    let txt = (REC.date !== b ? new Date(REC.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}) + ' · ' : '') + (REC.low ? 'lowest' : 'highest') + ' score since ' + date(REC.since);
-    if (!inR) txt = '← ' + txt;
-    recBox = boxOf(xr - 10, REC.low ? yr + 17 : yr - 10, txt.length * 6.4, 'end');
-    g += '<path d="M'+xk+' '+yr+'H'+xr+'" stroke="#f3f2eb" stroke-opacity=".8" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="'+xr+'" cy="'+yr+'" r="6" fill="none" stroke="#f3f2eb" stroke-width="1.5"/>' +
-         '<text x="'+(xr-10)+'" y="'+(REC.low?yr+17:yr-10)+'" text-anchor="end" fill="#f3f2eb" font-size="10.5" font-family="monospace" stroke="#151515" stroke-width="3" paint-order="stroke">'+txt+'</text>';
-  }
+  // Low and High of the combined score; a record of six months or more says since when (same rule as the alerts)
+  const markBoxes = [];
   if (on[1]) {
-    const sp = FULL.filter(r => r[0] >= a && r[0] <= b);
+    const sp = FULL.filter(r => r[0] >= a && r[0] <= b), narrow = w < 480;
     const lo = sp.reduce((m, r) => r[1] < m[1] ? r : m), hi = sp.reduce((m, r) => r[1] > m[1] ? r : m);
+    const dm = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
     [[lo, true], [hi, false]].forEach(([r, low]) => {
-      const mx = x(r[0]), my = y(r[1]), an = mx < left + 80 ? 'start' : mx > right - 80 ? 'end' : 'middle';
-      const label = (low ? 'Low ' : 'High ') + r[1].toFixed(1) + ' · ' + date(r[0]), ty = low ? my + 15 : my - 8;
+      const i = FULL.findIndex(f => f[0] === r[0]); let k = i - 1;
+      while (k >= 0 && (low ? FULL[k][1] > r[1] : FULL[k][1] < r[1])) k--;
+      const days = k >= 0 ? (Date.parse(r[0]) - Date.parse(FULL[k][0])) / 864e5 : Infinity;
+      const since = days >= 180 ? (low ? 'lowest' : 'highest') + (k >= 0 ? ' since ' + date(FULL[k][0]) : ' in five years') : '';
+      const mx = x(r[0]), my = y(r[1]), an = mx < left + 90 ? 'start' : mx > right - 90 ? 'end' : 'middle';
+      const head = (low ? 'Low ' : 'High ') + r[1].toFixed(1) + ' · ' + (period > 365 ? date(r[0]) : dm(r[0]));
+      const two = since && narrow, ty = low ? my + 15 : my - (two ? 20 : 8);
+      const txt = two ? '<tspan x="'+mx+'">'+head+'</tspan><tspan x="'+mx+'" dy="12">'+since+'</tspan>' : head + (since ? ' · ' + since : '');
+      const wd = (two ? Math.max(head.length, since.length) : (head + (since ? ' · ' + since : '')).length) * 6.1, x1 = an === 'end' ? mx - wd : an === 'middle' ? mx - wd / 2 : mx;
+      markBoxes.push([x1, ty - 10, x1 + wd, ty + (two ? 15 : 3)]);
       g += '<circle cx="'+mx+'" cy="'+my+'" r="3.5" fill="#0d0e0d" stroke="#fff" stroke-width="1.5"/>' +
-           (hit(boxOf(mx, ty, label.length * 6, an), recBox) ? '' : '<text x="'+mx+'" y="'+ty+'" text-anchor="'+an+'" fill="#fff" font-size="10" font-family="monospace" stroke="#151515" stroke-width="3" paint-order="stroke">'+label+'</text>');
+           '<text x="'+mx+'" y="'+ty+'" text-anchor="'+an+'" fill="#fff" font-size="10" font-family="monospace" stroke="#151515" stroke-width="3" paint-order="stroke"'+(since ? ' font-weight="600"' : '')+'>'+txt+'</text>';
     });
   }
+  // zone names on top of the lines, except where a Low/High label sits
+  g += ZB.filter(([a,b,c,o,nm]) => { const ym = (y(a)+y(b))/2; const bx = [left+4, ym-8, left+8+nm.length*5.8, ym+4]; return !markBoxes.some(m => m[0] < bx[2] && bx[0] < m[2] && m[1] < bx[3] && bx[1] < m[3]); }).map(([a,b,c,o,nm]) => '<text x="'+(left+6)+'" y="'+((y(a)+y(b))/2+3.5)+'" text-anchor="start" fill="'+c+'" fill-opacity=".75" font-size="10" font-family="Inter,-apple-system,sans-serif" stroke="#151515" stroke-width="3" stroke-opacity=".6" paint-order="stroke">'+nm+'</text>').join('');
   // selection
   const cur = rows[sel], cx = x(cur[0]);
   g += '<path d="M'+cx+' '+top+'V'+bottom+'" stroke="#aaa58d" stroke-dasharray="2 4"/>';
