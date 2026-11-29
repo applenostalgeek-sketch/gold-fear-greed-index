@@ -423,6 +423,7 @@ def build_home(D, P, tpl):
     win = common[-1826:]; c = comp[day]
     why, markets = T.home_why(day, prev, ser, win)
     c14 = change_cell(c, comp, day, 14, True)
+    c90 = change_cell(c, comp, day, 90, False)
     ch = c14[1] if c14 else 0
     streak, usual = T.zone_run([comp[d] for d in win])
     reader = (f'<section class="box reader" style="--zc:{T.zcolor(c)}"><div class="eyebrow label"><i class="dot"></i> Current reading</div><div class="heroBody">'
@@ -430,8 +431,8 @@ def build_home(D, P, tpl):
               + f'<div><h2 class="fear{" xl" if T.zname(c).startswith("Extreme") else ""}">{T.zname(c)}</h2><p class="deck">{T.deck("Market sentiment", c, [comp[d] for d in win])}</p></div></div>'
               f'<p class="summary">{why}</p>'
               '<div class="metrics">' + (c14[0] if c14 else '<div><strong>–</strong><small>2 weeks</small></div>')
-              + f'<div><strong>{markets[0]}</strong><small>{markets[1]}</small></div>'
-              f'<div><strong>{streak} day{"s" if streak != 1 else ""}</strong><small>In zone · usually {usual}</small></div></div></section>')
+              + (c90[0] if c90 else '<div><strong>–</strong><small>90 days</small></div>')
+              + f'<div><strong>{streak} day{"s" if streak != 1 else ""}</strong><small>In zone · usually {usual}</small></div></div></section>')
     r0 = t.index('<section class="box reader">'); r1 = t.index('</section>', r0) + len('</section>'); t = t[:r0] + reader + t[r1:]
     t = t.replace('.reader{border-top-color:#f59e0b}.reader .dot{background:#f59e0b}',
                   f'.reader{{border-top-color:{T.zcolor(c)}}}.reader .dot{{background:{T.zcolor(c)}}}')

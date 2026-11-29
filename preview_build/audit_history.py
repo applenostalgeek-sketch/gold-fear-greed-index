@@ -116,7 +116,7 @@ for d in days:
             if mk.group(2)=='Markets fearful' and mk.group(1)!=f'{nF} of 4': flag('home count', d,'home',mk.groups())
             if mk.group(2)=='Markets greedy' and mk.group(1)!=f'{nG} of 4': flag('home count', d,'home',mk.groups())
             if mk.group(2)=='Fearful · greedy' and mk.group(1)!=f'{nF} · {nG}': flag('home count', d,'home',mk.groups())
-        else: flag('home count missing', d,'home','')
+        elif 'over 90 days' not in t: flag('home 90-day change missing', d,'home','')
         for nm in re.findall(r'(\w+) (?:holds up best|hold up best|lags behind|lag behind|drags the average down|drag the average down|lifts the average|lift the average) at (\d+)',summ):
             pass
         for a in A:
