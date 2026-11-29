@@ -274,7 +274,7 @@ def build_asset(K, D, P, tpl):
         t = rep(t, '<h2>Gold over time</h2>', f'<h2>{N} over time</h2>')
         t = rep(t, '> Show gold price</label>', f'> {A["toggle"]}</label>')
         t = rep(t, '<b></b>GLD price</span>', f'<b></b>{A["ticker"]} price</span>')
-        t = rep(t, "GLD '+(wk && !narrow ? 'avg ' : '')+'$'", f"{A['ticker']} '+(wk && !narrow ? 'avg ' : '')+'$'")
+        t = rep(t, "GLD $'+current[2]", f"{A['ticker']} $'+current[2]")
         t = rep(t, 'GLD is priced in USD per share.', A['price_note'])
         t = rep(t, '<h2>Gold sentiment alerts</h2>', f'<h2>{N} sentiment alerts</h2>')
         t = rep(t, 'href="https://onoff.markets/gold.html#ctaSection"', f'href="https://onoff.markets/{K}.html#ctaSection"')
@@ -299,17 +299,11 @@ def build_asset(K, D, P, tpl):
               f'<div><strong>{streak} day{"s" if streak != 1 else ""}</strong><small>In zone · usually {usual}</small></div></div></section>')
     r0 = t.index('<section class="box reader">'); r1 = t.index('</section>', r0) + len('</section>'); t = t[:r0] + reader + t[r1:]
     # chart data
-    daily = [[r['date'], round(r['score'], 1), round(r.get('price') or 0, 2)] for r in hs[-365:]]
-    g = {}
-    for d in ds: g.setdefault(dt.date.fromisoformat(d).isocalendar()[:2], []).append(by[d])
-    weekly = [[w[-1]['date'], round(sum(r['score'] for r in w) / len(w), 1), round(sum((r.get('price') or 0) for r in w) / len(w), 2)] for w in g.values()]
+    daily = [[d, round(by[d]['score'], 1), round(by[d].get('price') or 0, 2)] for d in ds]   # five years, every day
     full = [[d, round(by[d]['score'], 1)] for d in ds]
     t = sub1(t, r'const daily = \[\[.*?\]\];', lambda m: 'const daily = ' + json.dumps(daily, separators=(',', ':')) + ';', re.S)
-    t = sub1(t, r'const weekly = \[\[.*?\]\];', lambda m: 'const weekly = ' + json.dumps(weekly, separators=(',', ':')) + ';', re.S)
     t = re.sub(r'const monthly = \[\[.*?\]\];', 'const monthly = [];', t, count=1, flags=re.S)
     t = sub1(t, r'const full = \[\[.*?\]\];', lambda m: 'const full = ' + json.dumps(full, separators=(',', ':')) + ';', re.S)
-    cut3 = (dt.date.fromisoformat(ds[-1]) - dt.timedelta(days=1095)).isoformat()
-    t = sub1(t, r"weekly\.filter\(r => period === 1095 \? r\[0\] >= '[0-9-]+' : true\)", f"weekly.filter(r => period === 1095 ? r[0] >= '{cut3}' : true)")
     t = sub1(t, r'<noscript>Latest index [^<]*</noscript>', f'<noscript>Latest index {sc}/100. {A["ticker"]} closed at {A["pfmt"](price or 0)}. Enable JavaScript to explore the chart.</noscript>')
     # how unusual: share of days in each zone over four periods
     periods = [(30, '30 days'), (90, '90 days'), (365, '1 year'), (1826, '5 years')]
@@ -461,7 +455,7 @@ def build_home(D, P, tpl):
             key = ('b' if gl >= 50 else 'o') if risk >= 50 else ('d' if gl >= 50 else 's')
             last = [key, round(min(abs(risk - 50), abs(gl - 50)), 1)]
         if last: mood[d] = last
-    start = (dt.date.fromisoformat(day) - dt.timedelta(days=1095)).isoformat()
+    start = (dt.date.fromisoformat(day) - dt.timedelta(days=1825)).isoformat()
     rows = [[d, round(comp[d], 1)] + [round(ser[a][d], 1) for a in T.A4] + mood.get(d, [None, 0]) for d in common if d >= start]
     home = {'rows': rows, 'full': [[d, round(comp[d], 1)] for d in win]}
     t = sub1(t, r'const HOME = \{.*?\};</script>', lambda m: 'const HOME = ' + json.dumps(home, separators=(',', ':')) + ';</script>', re.S)
