@@ -319,8 +319,11 @@ def build_asset(K, D, P, tpl):
     zi = T.zidx(sc)
     grp = [0, 1] if zi <= 1 else [3, 4] if zi >= 3 else [2]
     word = 'Fear or Extreme Fear' if zi <= 1 else 'Greed or Extreme Greed' if zi >= 3 else 'Neutral'
-    p90 = sum(shares[90][g] for g in grp); p5 = sum(shares[1826][g] for g in grp)
-    say = f'{N} spent <b>{p90}% of the last 90 days</b> in {word}, against {p5}% over five years.'
+    p5 = sum(shares[1826][g] for g in grp)
+    # the most telling recent period: the one that differs most from the five-year usual (ties: 90 days)
+    pick = max((90, 30), key=lambda k: abs(sum(shares[k][g] for g in grp) - p5))
+    pn = sum(shares[pick][g] for g in grp)
+    say = f'{N} spent <b>{pn}% of the last {pick} days</b> in {word}, against {p5}% over five years.'
     def seg(p, z):
         return (f'<i style="width:{p}%;background:{T.COLORS[z]}" title="{T.ZONES[z]}: {p}% of days">{str(p) + "%" if p >= 10 else ""}</i>' if p else '')
     rows_d = ''.join(f'<div class="dist-row"><span class="dist-lab">{lab}</span><div class="dist-bar" role="img" aria-label="{lab}: '
