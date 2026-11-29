@@ -343,3 +343,23 @@ def context_lead(summary, max_len=220):
     if len(parts) == 2 and len(parts[0]) <= max_len:
         return parts[0], parts[1]
     return None, summary
+
+
+# --------------------------------------------------------------------------- AI context: which markets each sentence talks about
+# Plain keyword lists (no AI). "growth" counts as stocks unless it is economic growth.
+MARKET_WORDS = {
+    'gold': r'\b(gold|bullion|GLD|precious metals?)\b',
+    'bonds': r'\b(bonds?|Treasur(?:y|ies)|(?:real )?yields?|TLT|fixed income|duration)\b',
+    'stocks': (r'\b(stocks?|equit(?:y|ies)|S&P(?: 500)?|Nasdaq|Dow|staples|small caps?|megacaps?|tech(?:nology)?(?: stocks| shares| names)?|'
+               r'(?<!economic )(?<!job )(?<!wage )(?<!GDP )(?<!earnings )growth(?! (?:data|outlook|slowdown|concerns|fears|forecasts?)))\b'),
+    'crypto': r'\b(crypto\w*|bitcoin|ether(?:eum)?|BTC|ETH|altcoins?)\b',
+}
+
+
+def context_lines(summary):
+    """The AI context split into sentences, each with the markets it mentions."""
+    out = []
+    for s in re.split(r'(?<=\.)\s+', (summary or '').strip()):
+        if s:
+            out.append((s, [m for m in A4 if re.search(MARKET_WORDS[m], s, re.I)]))
+    return out

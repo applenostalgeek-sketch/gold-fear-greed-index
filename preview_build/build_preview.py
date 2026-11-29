@@ -443,10 +443,13 @@ def build_home(D, P, tpl):
     # context: only the AI text written for today
     s = D.summary; c0 = t.index('<section class="box context">'); c1 = t.index('</section>', c0) + len('</section>')
     if s.get('source') == 'ai' and s.get('date') == D.run_day.isoformat() and s.get('summary'):
-        lead, rest = T.context_lead(s['summary'])
-        ctx = (f'<section class="box context"><div class="ctxhead"><span class="eyebrow">Today\'s context</span><span class="ctxdate">{D.run_day.strftime("%a")} {fmt_day(D.run_day)}</span></div>'
-               + (f'<p class="ctxlead">{H.escape(lead)}</p>' if lead else '') + f'<p class="ctx">{H.escape(rest)}</p>'
-               '<p class="ctxnote"><span class="aitag">AI</span>Written each morning by AI from the day\'s market data. May contain inaccuracies.</p></section>')
+        MC_ = {'gold': '#FFD700', 'bonds': '#10b981', 'stocks': '#4A90E2', 'crypto': '#F7931A'}
+        lines = ''.join('<li>' + ('<span class="cx-dots">' + ''.join(f'<i style="background:{MC_[m]}" title="{T.NAME[m]}"></i>' for m in ms) + '</span>' if ms else '')
+                        + H.escape(x) + '</li>' for x, ms in T.context_lines(s['summary']))
+        ctx = (f'<section class="box context"><div class="ctxhead"><span class="eyebrow">Today\'s context</span>'
+               f'<span class="ctxdate">{D.run_day.strftime("%a")} {fmt_day(D.run_day)} · <span class="aitag">AI</span></span></div>'
+               f'<ul class="cx-lines">{lines}</ul>'
+               '<p class="ctxnote">Written each morning by AI from the day\'s market data. May contain inaccuracies.</p></section>')
         t = t[:c0] + ctx + t[c1:]
     else:
         P.add('home', 'no AI context for today: block hidden')
