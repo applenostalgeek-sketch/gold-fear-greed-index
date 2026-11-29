@@ -309,6 +309,28 @@ def build_asset(K, D, P, tpl):
     cut3 = (dt.date.fromisoformat(ds[-1]) - dt.timedelta(days=1095)).isoformat()
     t = sub1(t, r"weekly\.filter\(r => period === 1095 \? r\[0\] >= '[0-9-]+' : true\)", f"weekly.filter(r => period === 1095 ? r[0] >= '{cut3}' : true)")
     t = sub1(t, r'<noscript>Latest index [^<]*</noscript>', f'<noscript>Latest index {sc}/100. {A["ticker"]} closed at {A["pfmt"](price or 0)}. Enable JavaScript to explore the chart.</noscript>')
+    # how unusual: share of days in each zone over four periods
+    periods = [(30, '30 days'), (90, '90 days'), (365, '1 year'), (1826, '5 years')]
+    shares = {}
+    for n, _ in periods:
+        vals = [by[d]['score'] for d in ds[-n:]]; cnt = [0] * 5
+        for x in vals: cnt[T.zidx(x)] += 1
+        shares[n] = [round(k / len(vals) * 100) for k in cnt]
+    zi = T.zidx(sc)
+    grp = [0, 1] if zi <= 1 else [3, 4] if zi >= 3 else [2]
+    word = 'Fear or Extreme Fear' if zi <= 1 else 'Greed or Extreme Greed' if zi >= 3 else 'Neutral'
+    p90 = sum(shares[90][g] for g in grp); p5 = sum(shares[1826][g] for g in grp)
+    say = f'{N} spent <b>{p90}% of the last 90 days</b> in {word}, against {p5}% over five years.'
+    def seg(p, z):
+        return (f'<i style="width:{p}%;background:{T.COLORS[z]}" title="{T.ZONES[z]}: {p}% of days">{str(p) + "%" if p >= 10 else ""}</i>' if p else '')
+    rows_d = ''.join(f'<div class="dist-row"><span class="dist-lab">{lab}</span><div class="dist-bar" role="img" aria-label="{lab}: '
+                     + ', '.join(f'{T.ZONES[z]} {shares[n][z]}%' for z in range(5) if shares[n][z]) + '">'
+                     + ''.join(seg(shares[n][z], z) for z in range(5)) + '</div></div>' for n, lab in periods)
+    legend = ''.join(f'<span><i style="background:{T.COLORS[z]}"></i>{T.ZONES[z].capitalize() if z == 2 else T.ZONES[z][0] + T.ZONES[z][1:].lower()}</span>' for z in range(5))
+    dist = (f'<section class="box dist" id="distCard"><div class="eyebrow">How unusual is this?</div><h2>Days in each zone</h2>'
+            f'<p class="dist-say">{say}</p><div class="dist-rows">{rows_d}</div><div class="zlegend" aria-hidden="true">{legend}</div>'
+            '<p class="chartfoot">Share of days spent in each zone. Five-year figures include history recalculated before 2026.</p></section>')
+    q0 = t.index('<section class="box dist" id="distCard">'); q1 = t.index('</section>', q0) + len('</section>'); t = t[:q0] + dist + t[q1:]
     # what drives the score
     rows = ''.join(f'<tr><td><div class="name">{A["names"].get(k, k)}</div><div class="detail">{H.escape(en_detail(c.get("detail") or ""))}</div></td>'
                    f'<td class="num">{round(c["weight"] * 100)}%</td><td class="barcell"><span class="bar"><i style="width:{c["score"]}%"></i></span></td>'
