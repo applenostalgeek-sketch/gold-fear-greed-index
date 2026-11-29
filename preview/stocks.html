@@ -505,23 +505,9 @@ function draw() {
     labels += '<text x="'+x(row)+'" y="'+(h-7)+'" text-anchor="'+(k===0?'start':k===nl-1?'end':'middle')+'">'+shortDate(row[0])+'</text>';
   }
   chart.setAttribute('viewBox','0 0 '+w+' '+h);
-  // Every period: mark the real low and high days.
-  let marks = '';
-  {
-    const a = rows[0][0], b = rows.at(-1)[0];
-    const span2 = full.filter(r => r[0] >= a && r[0] <= b);
-    const lowR = span2.reduce((m, r) => r[1] < m[1] ? r : m), highR = span2.reduce((m, r) => r[1] > m[1] ? r : m);
-    const markOne = (r, low) => {
-      const mx = x(r), my = y(r[1]);
-      const anchor = mx < left + 70 ? 'start' : mx > right - 70 ? 'end' : 'middle';
-      const ty = low ? my + 15 : my - 8;
-      return '<circle cx="'+mx+'" cy="'+my+'" r="3.5" fill="#0d0e0d" stroke="#f3f2eb" stroke-width="1.5"/>' +
-             '<text x="'+mx+'" y="'+ty+'" text-anchor="'+anchor+'" fill="#f3f2eb" font-size="10" font-family="monospace">' +
-             (low ? 'Low ' : 'High ') + r[1].toFixed(1) + ' · ' + date(r[0]) + '</text>';
-    };
-    marks = markOne(lowR, true) + markOne(highR, false);
-  }
-  let rec = '';
+  const boxOf = (x0, base, wd, anchor) => { const x1 = anchor === 'end' ? x0 - wd : anchor === 'middle' ? x0 - wd / 2 : x0; return [x1, base - 10, x1 + wd, base + 3]; };
+  const hit = (A, B) => !!(A && B && A[0] < B[2] && B[0] < A[2] && A[1] < B[3] && B[1] < A[3]);
+  let rec = '', recBox = null;
   let recText = true;
   if (RECORD && RECORD.since) {
     const a = rows[0][0], b = rows.at(-1)[0], sp = full.filter(r => r[0] >= a && r[0] <= b);
@@ -537,9 +523,28 @@ function draw() {
     let txt = (R.low ? 'lowest' : 'highest') + ' score ' + (R.since ? 'since ' + date(R.since) : 'in five years');
     txt = sticky ? dm(R.date) + ' \u00b7 ' + txt : txt.charAt(0).toUpperCase() + txt.slice(1);
     if (!inRange) txt = '\u2190 ' + txt;
+    if (recText) recBox = boxOf(xr - 10, R.low ? yr + 17 : yr - 10, txt.length * 6.4, 'end');
     rec = '<path d="M'+xk+' '+yr+'H'+xr+'" stroke="#7fb0ea" stroke-opacity=".85" stroke-width="1.2" stroke-dasharray="2 3"/>' +
           '<circle cx="'+xr+'" cy="'+yr+'" r="6" fill="none" stroke="#7fb0ea" stroke-width="1.5"/>' +
           (recText ? '' : '<!--') + '<text x="'+(xr-10)+'" y="'+(R.low ? yr+17 : yr-10)+'" text-anchor="end" fill="#7fb0ea" font-size="10.5" font-family="monospace" font-weight="600" stroke="#151613" stroke-width="3" paint-order="stroke">'+txt+'</text>' + (recText ? '' : '-->');
+  }
+  // Every period: mark the real low and high days. Their text gives way to the
+  // record label when the two would overlap (the circle stays).
+  let marks = '';
+  {
+    const a = rows[0][0], b = rows.at(-1)[0];
+    const span2 = full.filter(r => r[0] >= a && r[0] <= b);
+    const lowR = span2.reduce((m, r) => r[1] < m[1] ? r : m), highR = span2.reduce((m, r) => r[1] > m[1] ? r : m);
+    const markOne = (r, low) => {
+      const mx = x(r), my = y(r[1]);
+      const anchor = mx < left + 70 ? 'start' : mx > right - 70 ? 'end' : 'middle';
+      const ty = low ? my + 15 : my - 8;
+      const label = (low ? 'Low ' : 'High ') + r[1].toFixed(1) + ' · ' + date(r[0]);
+      const show = !hit(boxOf(mx, ty, label.length * 6, anchor), recBox);
+      return '<circle cx="'+mx+'" cy="'+my+'" r="3.5" fill="#0d0e0d" stroke="#f3f2eb" stroke-width="1.5"/>' +
+             (show ? '<text x="'+mx+'" y="'+ty+'" text-anchor="'+anchor+'" fill="#f3f2eb" font-size="10" font-family="monospace">' + label + '</text>' : '');
+    };
+    marks = markOne(lowR, true) + markOne(highR, false);
   }
   chart.innerHTML = bands + priceLayer + '<g fill="#a8aaa0" font-family="monospace" font-size="10">'+ticks+labels+priceAxis+'</g>' +
     '<polygon points="'+left+','+bottom+' '+line+' '+right+','+bottom+'" fill="'+color+'" fill-opacity=".065"/>' +

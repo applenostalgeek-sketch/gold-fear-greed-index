@@ -325,11 +325,15 @@ function draw() {
   SER.forEach(s => { if (!on[s.i]) return;
     const pts = lr.map(r => x(r[0]).toFixed(1) + ',' + y(r[s.i]).toFixed(1)).join(' ');
     g += '<polyline points="'+pts+'" fill="none" stroke="'+s.color+'" stroke-opacity="'+(focus && focus!==s.i ? .15 : focus===s.i ? 1 : (s.i===1 ? 1 : period > 365 ? .4 : .9))+'" stroke-width="'+(focus===s.i ? s.w+1 : s.w)+'" stroke-linejoin="round"/>'; });
-  // record line on the combined score
+  // record line on the combined score; Low/High texts give way to it when they would overlap
+  const boxOf = (x0, base, wd, anchor) => { const x1 = anchor === 'end' ? x0 - wd : anchor === 'middle' ? x0 - wd / 2 : x0; return [x1, base - 10, x1 + wd, base + 3]; };
+  const hit = (A, B) => !!(A && B && A[0] < B[2] && B[0] < A[2] && A[1] < B[3] && B[1] < A[3]);
+  let recBox = null;
   if (REC && on[1]) {
     const xr = x(REC.date), yr = y(REC.score), inR = REC.since && REC.since >= a, xk = inR ? x(REC.since) : left;
     let txt = (REC.date !== b ? new Date(REC.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}) + ' · ' : '') + (REC.low ? 'lowest' : 'highest') + ' score since ' + date(REC.since);
     if (!inR) txt = '← ' + txt;
+    recBox = boxOf(xr - 10, REC.low ? yr + 17 : yr - 10, txt.length * 6.4, 'end');
     g += '<path d="M'+xk+' '+yr+'H'+xr+'" stroke="#f3f2eb" stroke-opacity=".8" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="'+xr+'" cy="'+yr+'" r="6" fill="none" stroke="#f3f2eb" stroke-width="1.5"/>' +
          '<text x="'+(xr-10)+'" y="'+(REC.low?yr+17:yr-10)+'" text-anchor="end" fill="#f3f2eb" font-size="10.5" font-family="monospace" stroke="#151515" stroke-width="3" paint-order="stroke">'+txt+'</text>';
   }
@@ -338,7 +342,9 @@ function draw() {
     const lo = sp.reduce((m, r) => r[1] < m[1] ? r : m), hi = sp.reduce((m, r) => r[1] > m[1] ? r : m);
     [[lo, true], [hi, false]].forEach(([r, low]) => {
       const mx = x(r[0]), my = y(r[1]), an = mx < left + 80 ? 'start' : mx > right - 80 ? 'end' : 'middle';
-      g += '<circle cx="'+mx+'" cy="'+my+'" r="3.5" fill="#0d0e0d" stroke="#fff" stroke-width="1.5"/><text x="'+mx+'" y="'+(low ? my + 15 : my - 8)+'" text-anchor="'+an+'" fill="#fff" font-size="10" font-family="monospace" stroke="#151515" stroke-width="3" paint-order="stroke">'+(low ? 'Low ' : 'High ')+r[1].toFixed(1)+' · '+date(r[0])+'</text>';
+      const label = (low ? 'Low ' : 'High ') + r[1].toFixed(1) + ' · ' + date(r[0]), ty = low ? my + 15 : my - 8;
+      g += '<circle cx="'+mx+'" cy="'+my+'" r="3.5" fill="#0d0e0d" stroke="#fff" stroke-width="1.5"/>' +
+           (hit(boxOf(mx, ty, label.length * 6, an), recBox) ? '' : '<text x="'+mx+'" y="'+ty+'" text-anchor="'+an+'" fill="#fff" font-size="10" font-family="monospace" stroke="#151515" stroke-width="3" paint-order="stroke">'+label+'</text>');
     });
   }
   // selection
