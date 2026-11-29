@@ -98,12 +98,25 @@ def rep(t, old, new):
 def fmt_day(d): return f'{d.day} {d.strftime("%b")}'
 
 
-def back_value(series, day, days=14, slack=3):
-    """Score `days` before `day`; if that date is missing, the closest earlier one within `slack` days."""
+def back_point(series, day, days=14, slack=3):
+    """(date, score) `days` before `day`; if that date is missing, the closest earlier one within `slack` days."""
     for k in range(slack + 1):
         d = (dt.date.fromisoformat(day) - dt.timedelta(days=days + k)).isoformat()
-        if d in series: return series[d]
-    return None
+        if d in series: return d, series[d]
+    return None, None
+
+
+def back_value(series, day, days=14, slack=3):
+    return back_point(series, day, days, slack)[1]
+
+
+def change_cell(now, series, day, days, label_since):
+    """A coloured change in points and its caption: 'since 15 Nov' (short term) or 'over 90 days'."""
+    d, old = back_point(series, day, days)
+    if old is None: return None
+    ch = round(now - old)
+    cap = f'since {fmt_day(dt.date.fromisoformat(d))}' if label_since else f'over {days} days'
+    return f'<div>{pts(ch)}<small>{cap}</small></div>', ch
 
 
 # --------------------------------------------------------------------------- data
@@ -292,9 +305,12 @@ def build_asset(K, D, P, tpl):
     by = D.long[K]; ds = sorted(by)[-1826:]; v = [by[d]['score'] for d in ds]
     close = T.last_close(D.run_day, A['crypto']); since = T.short_date(T.sessions_back(close, A['back'], A['crypto']))
     why = T.why(K, C, sc, since)
-    old = back_value({d: r['score'] for d, r in by.items()}, D.run_day.isoformat())
-    ch = round(sc - old) if old is not None else None
-    if ch is None: P.add(K, 'no score about 14 days back')
+    scores = {d: r['score'] for d, r in by.items()}
+    c14 = change_cell(sc, scores, D.run_day.isoformat(), 14, True)
+    c90 = change_cell(sc, scores, D.run_day.isoformat(), 90, False)
+    if c14 is None: P.add(K, 'no score about 14 days back')
+    if c90 is None: P.add(K, 'no score about 90 days back')
+    ch = c14[1] if c14 else None
     streak, usual = T.zone_run(v)
     price = hs[-1].get('price')
     if not price: P.add(K, 'no price in the latest history entry')
@@ -302,9 +318,9 @@ def build_asset(K, D, P, tpl):
               + gauge(f'{N} sentiment', sc, T.arrow(sc, hs[-2]['score']), A['ring1'], A['ring2'])
               + f'<div><h2 class="fear{" xl" if T.zname(sc).startswith("Extreme") else ""}">{T.zname(sc)}</h2><p class="deck" id="deckTxt">{T.deck(A["subject"], sc, v)}</p></div></div>'
               f'<p class="summary" id="whyTxt">{why}</p>'
-              f'<div class="metrics"><div>{pts(ch if ch is not None else 0)}<small>Score · 2 weeks</small></div>'
-              f'<div><strong style="color:{A["price"]}">{A["pfmt"](price or 0)}</strong><small>{A["ticker"]} close · {fmt_day(close)}</small></div>'
-              f'<div><strong>{streak} day{"s" if streak != 1 else ""}</strong><small>In zone · usually {usual}</small></div></div></section>')
+              '<div class="metrics">' + (c14[0] if c14 else '<div><strong>–</strong><small>2 weeks</small></div>')
+              + (c90[0] if c90 else '<div><strong>–</strong><small>90 days</small></div>')
+              + f'<div><strong>{streak} day{"s" if streak != 1 else ""}</strong><small>In zone · usually {usual}</small></div></div></section>')
     r0 = t.index('<section class="box reader">'); r1 = t.index('</section>', r0) + len('</section>'); t = t[:r0] + reader + t[r1:]
     # chart data
     daily = [[d, round(by[d]['score'], 1), round(by[d].get('price') or 0, 2)] for d in ds]   # five years, every day
@@ -406,14 +422,15 @@ def build_home(D, P, tpl):
     comp = {d: sum(ser[a][d] for a in T.A4) / 4 for d in common}
     win = common[-1826:]; c = comp[day]
     why, markets = T.home_why(day, prev, ser, win)
-    old = back_value(comp, day)
-    ch = round(c - old) if old is not None else 0
+    c14 = change_cell(c, comp, day, 14, True)
+    ch = c14[1] if c14 else 0
     streak, usual = T.zone_run([comp[d] for d in win])
     reader = (f'<section class="box reader" style="--zc:{T.zcolor(c)}"><div class="eyebrow label"><i class="dot"></i> Current reading</div><div class="heroBody">'
               + gauge('Market sentiment', c, T.arrow(c, comp[prev]), '#79715a', '#897342')
               + f'<div><h2 class="fear{" xl" if T.zname(c).startswith("Extreme") else ""}">{T.zname(c)}</h2><p class="deck">{T.deck("Market sentiment", c, [comp[d] for d in win])}</p></div></div>'
               f'<p class="summary">{why}</p>'
-              f'<div class="metrics"><div>{pts(ch)}<small>Score · 2 weeks</small></div><div><strong>{markets[0]}</strong><small>{markets[1]}</small></div>'
+              '<div class="metrics">' + (c14[0] if c14 else '<div><strong>–</strong><small>2 weeks</small></div>')
+              + f'<div><strong>{markets[0]}</strong><small>{markets[1]}</small></div>'
               f'<div><strong>{streak} day{"s" if streak != 1 else ""}</strong><small>In zone · usually {usual}</small></div></div></section>')
     r0 = t.index('<section class="box reader">'); r1 = t.index('</section>', r0) + len('</section>'); t = t[:r0] + reader + t[r1:]
     t = t.replace('.reader{border-top-color:#f59e0b}.reader .dot{background:#f59e0b}',
