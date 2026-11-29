@@ -298,7 +298,6 @@ function draw() {
   const y = v => bottom - (bottom - top) * v / 100;
   const ZB = [[0,25,'#ef4444',.16,'Extreme Fear'],[25,45,'#f59e0b',.12,'Fear'],[45,55,'#ffffff',.06,'Neutral'],[55,75,'#22c55e',.11,'Greed'],[75,100,'#06b6d4',.13,'Extreme Greed']];
   let g = ZB.map(([a,b,c,o]) => '<rect x="'+left+'" y="'+y(b)+'" width="'+(right-left)+'" height="'+(y(a)-y(b))+'" fill="'+c+'" fill-opacity="'+o+'"/>').join('');
-  g += ZB.map(([a,b,c,o,nm]) => '<text x="'+(right-6)+'" y="'+((y(a)+y(b))/2+3.5)+'" text-anchor="end" fill="'+c+'" fill-opacity=".75" font-size="10" font-family="Inter,-apple-system,sans-serif" stroke="#151515" stroke-width="3" stroke-opacity=".6" paint-order="stroke">'+nm+'</text>').join('');
   g += '<g fill="#a8aaa0" font-family="monospace" font-size="10">' + [0,25,45,55,75,100].map(v => '<path d="M'+left+' '+y(v)+'H'+right+'" stroke="#393b35" stroke-dasharray="3 4"/><text x="0" y="'+(y(v)+4)+'">'+v+'</text>').join('');
   const nl = w < 480 ? 3 : 5;
   for (let k = 0; k < nl; k++) {
@@ -326,6 +325,8 @@ function draw() {
   SER.forEach(s => { if (!on[s.i]) return;
     const pts = lr.map(r => x(r[0]).toFixed(1) + ',' + y(r[s.i]).toFixed(1)).join(' ');
     g += '<polyline points="'+pts+'" fill="none" stroke="'+s.color+'" stroke-opacity="'+(focus && focus!==s.i ? .15 : focus===s.i ? 1 : (s.i===1 ? 1 : period > 365 ? .4 : .9))+'" stroke-width="'+(focus===s.i ? s.w+1 : s.w)+'" stroke-linejoin="round"/>'; });
+  // zone names on top of the lines so they always stay readable
+  g += ZB.map(([a,b,c,o,nm]) => '<text x="'+(left+6)+'" y="'+((y(a)+y(b))/2+3.5)+'" text-anchor="start" fill="'+c+'" fill-opacity=".75" font-size="10" font-family="Inter,-apple-system,sans-serif" stroke="#151515" stroke-width="3" stroke-opacity=".6" paint-order="stroke">'+nm+'</text>').join('');
   // record line on the combined score; Low/High texts give way to it when they would overlap
   const boxOf = (x0, base, wd, anchor) => { const x1 = anchor === 'end' ? x0 - wd : anchor === 'middle' ? x0 - wd / 2 : x0; return [x1, base - 10, x1 + wd, base + 3]; };
   const hit = (A, B) => !!(A && B && A[0] < B[2] && B[0] < A[2] && A[1] < B[3] && B[1] < A[3]);
