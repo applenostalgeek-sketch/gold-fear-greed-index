@@ -237,7 +237,7 @@ def build_asset(K, D, P, tpl):
     live = (REPO / f'{K}.html').read_text()
     cur = D.cur[K]; C = cur['components']; sc = cur['score']; hs = D.hist[K]
     if K != 'gold':
-        for a, b in [('#efd078', A['acc']), ('rgba(239,208,120', A['acc_rgba']), ('#2f2b21', A['band']), ('#79715a', A['ring1']),
+        for a, b in [('#efd078', A['acc']), ('rgba(239,208,120', A['acc_rgba']), ('#79715a', A['ring1']),
                      ('#897342', A['ring2']), ('#a8c7c6', A['price']), ('#8fb0af', A['price_axis'])]:
             t = t.replace(a, b)
         t = re.sub(r'--gold:#[0-9a-fA-F]{6}', '--gold:' + A['acc'], t, count=1)
@@ -288,9 +288,9 @@ def build_asset(K, D, P, tpl):
     streak, usual = T.zone_run(v)
     price = hs[-1].get('price')
     if not price: P.add(K, 'no price in the latest history entry')
-    reader = ('<section class="box reader"><div class="eyebrow label"><i class="dot"></i> Current reading</div><div class="heroBody">'
+    reader = (f'<section class="box reader" style="--zc:{T.zcolor(sc)}"><div class="eyebrow label"><i class="dot"></i> Current reading</div><div class="heroBody">'
               + gauge(f'{N} sentiment', sc, T.arrow(sc, hs[-2]['score']), A['ring1'], A['ring2'])
-              + f'<div><h2 class="fear">{T.zname(sc)}</h2><p class="deck" id="deckTxt">{T.deck(A["subject"], sc, v)}</p></div></div>'
+              + f'<div><h2 class="fear{" xl" if T.zname(sc).startswith("Extreme") else ""}">{T.zname(sc)}</h2><p class="deck" id="deckTxt">{T.deck(A["subject"], sc, v)}</p></div></div>'
               f'<p class="summary" id="whyTxt">{why}</p>'
               f'<div class="metrics"><div>{pts(ch if ch is not None else 0)}<small>Score · 2 weeks</small></div>'
               f'<div><strong style="color:{A["price"]}">{A["pfmt"](price or 0)}</strong><small>{A["ticker"]} close · {fmt_day(close)}</small></div>'
@@ -380,9 +380,9 @@ def build_home(D, P, tpl):
     d14 = (dt.date.fromisoformat(day) - dt.timedelta(days=14)).isoformat()
     ch = round(c - comp[d14]) if d14 in comp else 0
     streak, usual = T.zone_run([comp[d] for d in win])
-    reader = ('<section class="box reader"><div class="eyebrow label"><i class="dot"></i> Current reading</div><div class="heroBody">'
+    reader = (f'<section class="box reader" style="--zc:{T.zcolor(c)}"><div class="eyebrow label"><i class="dot"></i> Current reading</div><div class="heroBody">'
               + gauge('Market sentiment', c, T.arrow(c, comp[prev]), '#79715a', '#897342')
-              + f'<div><h2 class="fear">{T.zname(c)}</h2><p class="deck">{T.deck("Market sentiment", c, [comp[d] for d in win])}</p></div></div>'
+              + f'<div><h2 class="fear{" xl" if T.zname(c).startswith("Extreme") else ""}">{T.zname(c)}</h2><p class="deck">{T.deck("Market sentiment", c, [comp[d] for d in win])}</p></div></div>'
               f'<p class="summary">{why}</p>'
               f'<div class="metrics"><div>{pts(ch)}<small>Score · 2 weeks</small></div><div><strong>{markets[0]}</strong><small>{markets[1]}</small></div>'
               f'<div><strong>{streak} day{"s" if streak != 1 else ""}</strong><small>In zone · usually {usual}</small></div></div></section>')
