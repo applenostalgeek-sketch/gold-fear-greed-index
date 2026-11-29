@@ -1,7 +1,7 @@
 {
   "score": 41.9,
   "label": "Fear",
-  "timestamp": "2026-11-28T04:08:02Z",
+  "timestamp": "2026-11-29T04:07:42Z",
   "components": {
     "yield_curve": {
       "score": 57.2,
@@ -35,6 +35,12 @@
     }
   },
   "history": [
+    {
+      "date": "2026-11-29",
+      "score": 41.9,
+      "label": "Fear",
+      "price": 81.27
+    },
     {
       "date": "2026-11-28",
       "score": 41.9,
@@ -2215,12 +2221,6 @@
     },
     {
       "date": "2025-11-30",
-      "score": 54.7,
-      "label": "Neutral",
-      "price": 89.2
-    },
-    {
-      "date": "2025-11-29",
       "score": 54.7,
       "label": "Neutral",
       "price": 89.2
