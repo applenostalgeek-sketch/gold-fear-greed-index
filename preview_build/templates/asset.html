@@ -527,11 +527,7 @@ function draw() {
   const hit = (A, B) => !!(A && B && A[0] < B[2] && B[0] < A[2] && A[1] < B[3] && B[1] < A[3]);
   let rec = '', recBox = null;
   let recText = true;
-  if (RECORD && RECORD.since) {
-    const a = rows[0][0], b = rows.at(-1)[0], sp = full.filter(r => r[0] >= a && r[0] <= b);
-    const ext = sp.reduce((m, r) => (RECORD.low ? r[1] < m[1] : r[1] > m[1]) ? r : m);
-    if (Math.abs(Date.parse(ext[0]) - Date.parse(RECORD.since)) <= 31 * 864e5) recText = false;
-  }
+  // one rule on every page: the record text always shows; a Low/High text gives way only if it would overlap it
   if (RECORD) {
     const R = RECORD, xr = x([R.date]), yr = y(R.score);
     const inRange = R.since && R.since >= rows[0][0];
