@@ -487,12 +487,12 @@ def build_home(D, P, tpl):
     rows = [[d, round(comp[d], 1)] + [round(ser[a][d], 1) for a in T.A4] + mood.get(d, [None, 0]) for d in common if d >= start]
     home = {'rows': rows, 'full': [[d, round(comp[d], 1)] for d in win]}
     t = sub1(t, r'const HOME = \{.*?\};</script>', lambda m: 'const HOME = ' + json.dumps(home, separators=(',', ':')) + ';</script>', re.S)
-    t = logo_dots(t, D); t = stamp(t, D); t = menu(t, D, 'home'); t = modal(t, D, 'sentiment')
+    t = logo_dots(t, D); t = stamp(t, D); t = menu(t, D, 'home'); t = modal(t, D, 'all')
     return finish(t), dict(score=round(c, 1), why=why, ch=ch, streak=streak, usual=usual, markets=markets)
 
 
 def build_about(D, P, tpl):
-    t = logo_dots(tpl, D); t = menu(t, D, 'about'); t = modal(t, D, 'sentiment')
+    t = logo_dots(tpl, D); t = menu(t, D, 'about'); t = modal(t, D, 'all')
     return finish(t), {}
 
 
