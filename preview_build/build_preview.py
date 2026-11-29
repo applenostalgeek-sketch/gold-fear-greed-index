@@ -426,7 +426,7 @@ def build_home(D, P, tpl):
     cards = ''
     for a in T.A4:
         v = ser[a][day]; d = v - ser[a][prev]; zc = T.zcolor(v); wc = T.water(v)[0]
-        cards += (f'<a class="mc" href="{LIVE}{a}.html"><div class="mc-top"><span class="mc-name"><i style="background:{MC[a]}"></i>{T.NAME[a]}</span><span class="mc-arr">&#8250;</span></div>'
+        cards += (f'<a class="mc" href="{LIVE}{a}.html" style="--zc:{zc}"><div class="mc-top"><span class="mc-name"><i style="background:{MC[a]}"></i>{T.NAME[a]}</span><span class="mc-arr">&#8250;</span></div>'
                   f'<div class="mc-mid">{mini(v, wc, a)}<div><div class="mc-zone" style="color:{zc}">{T.zname(v)}</div>'
                   + (f'<div class="mc-move">{T.arrow(v, ser[a][prev])} ±0.0<span class="mc-t"> today</span></div></div></div>' if abs(d) < 0.05 else
                      f'<div class="mc-move" style="color:{"#22c55e" if d > 0 else "#ef4444"}">{T.arrow(v, ser[a][prev])} {"+" if d > 0 else "−"}{abs(d):.1f}<span class="mc-t"> today</span></div></div></div>')
