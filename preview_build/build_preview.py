@@ -142,12 +142,12 @@ def menu(t, D, current):
         v = D.score[a]; c = T.zcolor(v)
         cur = ' aria-current="page"' if a == current else ''
         return (f'<a href="{LIVE}{a}.html"{cur}><span class="mn-name">{T.NAME[a]}</span>'
-                f'<span class="mn-val" style="color:{c}">{round(v)}</span><span class="mn-zone" style="color:{c}">{T.zname(v).replace("Extreme ", "Ext. ")}</span></a>')
+                f'<span class="mn-val" style="color:{c}">{round(v)}</span><span class="mn-zone" style="color:{c}">{T.zname(v)}</span></a>')
     cc = T.zcolor(D.composite)
     panel = ('<div class="mpanel" id="mpanel" role="navigation" aria-label="Site navigation"><div class="mn-label">Markets</div>'
              + ''.join(item(a) for a in T.A4)
-             + f'<a class="mn-all" href="{LIVE}"><span class="mn-name"><span class="mn-dots"><i style="background:{cc}"></i><i style="background:{cc}"></i></span>Market sentiment</span>'
-             f'<span class="mn-val" style="color:{cc}">{round(D.composite)}</span><span class="mn-zone" style="color:{cc}">{T.zname(D.composite).replace("Extreme ", "Ext. ")}</span></a>'
+             + f'<a class="mn-all" href="{LIVE}"><span class="mn-name"><span class="mn-dots"><i style="background:{cc}"></i><i style="background:{cc}"></i></span>Market Sentiment</span>'
+             f'<span class="mn-val" style="color:{cc}">{round(D.composite)}</span><span class="mn-zone" style="color:{cc}">{T.zname(D.composite)}</span></a>'
              + f'<a class="mn-plain" href="{LIVE}about.html"' + (' aria-current="page"' if current == 'about' else '') + '>About</a>'
              '<a class="mn-alerts" href="#alerts">Set up alerts</a></div>')
     s0, s1 = block(t, '<div class="mpanel"')
@@ -162,12 +162,12 @@ def menu(t, D, current):
 
 def modal(t, D, preset):
     rows = ''
-    for k, n, sub in [('sentiment', 'Market sentiment', 'all four combined')] + [(a, T.NAME[a], '') for a in T.A4]:
+    for k, n, sub in [('sentiment', 'Market Sentiment', 'all four combined')] + [(a, T.NAME[a], '') for a in T.A4]:
         v = D.composite if k == 'sentiment' else D.score[k]; zc = T.zcolor(v)
         dot = (f'<span class="am-dots"><i style="background:{zc}"></i><i style="background:{zc}"></i></span>' if k == 'sentiment'
                else f'<i class="am-dot" style="background:{DOT[k]}"></i>')
         rows += (f'<label class="am-row">{dot}<span class="am-name">{n}' + (f'<small>{sub}</small>' if sub else '') + '</span>'
-                 f'<span class="am-val" style="color:{zc}">{round(v)}</span><span class="am-zone" style="color:{zc}">{T.zname(v).replace("Extreme ", "Ext. ")}</span>'
+                 f'<span class="am-val" style="color:{zc}">{round(v)}</span><span class="am-zone" style="color:{zc}">{T.zname(v)}</span>'
                  f'<input type="checkbox" class="am-sw" value="{k}" aria-label="{n} alerts"></label>')
     s0, s1 = block(t, '<div class="am-rows">')
     t = t[:s0] + '<div class="am-rows">' + rows + '</div>' + t[s1:]
@@ -189,6 +189,8 @@ def finish(t):
     for a in T.A4 + ['about']:
         body = body.replace(f'href="{LIVE}{a}.html"', f'href="/preview/{a}.html"')
     body = body.replace(f'href="{LIVE}"', 'href="/preview/"')
+    body = re.sub(r'\b[Ee]xtreme ([Ff])ear\b', 'Extreme Fear', body)
+    body = re.sub(r'\b[Ee]xtreme ([Gg])reed\b', 'Extreme Greed', body)
     body = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + BANNER, body, count=1)   # after the rewrite: its link stays live
     return t[:b] + body
 
@@ -329,7 +331,7 @@ def build_asset(K, D, P, tpl):
     rows_d = ''.join(f'<div class="dist-row"><span class="dist-lab">{lab}</span><div class="dist-bar" role="img" aria-label="{lab}: '
                      + ', '.join(f'{T.ZONES[z]} {shares[n][z]}%' for z in range(5) if shares[n][z]) + '">'
                      + ''.join(seg(shares[n][z], z) for z in range(5)) + '</div></div>' for n, lab in periods)
-    legend = ''.join(f'<span><i style="background:{T.COLORS[z]}"></i>{T.ZONES[z].capitalize() if z == 2 else T.ZONES[z][0] + T.ZONES[z][1:].lower()}</span>' for z in range(5))
+    legend = ''.join(f'<span><i style="background:{T.COLORS[z]}"></i>{T.ZONES[z]}</span>' for z in range(5))
     dist = (f'<section class="box dist" id="distCard"><div class="eyebrow">How unusual is this?</div><h2>Days in each zone</h2>'
             f'<p class="dist-say">{say}</p><div class="dist-rows">{rows_d}</div><div class="zlegend" aria-hidden="true">{legend}</div>'
             '<p class="chartfoot">Share of days spent in each zone. Five-year figures include history recalculated before 2026.</p></section>')
@@ -350,7 +352,7 @@ def build_asset(K, D, P, tpl):
     cc = T.zcolor(D.composite)
     rows_html = ('<div class="mks" id="marketRows">' + ''.join(mrow(a) for a in T.A4)
                  + f'<a class="mk mk-all" href="{LIVE}"><div class="mk-top"><span class="mk-dots"><i style="background:{cc}"></i><i style="background:{cc}"></i></span>'
-                 f'<span class="mk-name">Market sentiment</span><span class="mk-here">all four combined</span>'
+                 f'<span class="mk-name">Market Sentiment</span><span class="mk-here">all four combined</span>'
                  f'<span class="mk-val" style="color:{cc}">{round(D.composite)}</span><span class="mk-trend">{T.arrow(D.composite, D.composite_yesterday())}</span>'
                  f'<span class="mk-zone" style="color:{cc}">{T.zname(D.composite)}</span><span class="mk-arr">&#8250;</span></div></a></div>')
     s0, s1 = block(t, '<div class="mks" id="marketRows">'); t = t[:s0] + rows_html + t[s1:]
@@ -432,8 +434,9 @@ def build_home(D, P, tpl):
         v = ser[a][day]; d = v - ser[a][prev]; zc = T.zcolor(v); wc = T.water(v)[0]
         cards += (f'<a class="mc" href="{LIVE}{a}.html"><div class="mc-top"><span class="mc-name"><i style="background:{MC[a]}"></i>{T.NAME[a]}</span><span class="mc-arr">&#8250;</span></div>'
                   f'<div class="mc-mid">{mini(v, wc, a)}<div><div class="mc-zone" style="color:{zc}">{T.zname(v)}</div>'
-                  f'<div class="mc-move">{T.arrow(v, ser[a][prev])} {"+" if d > 0 else "−" if d < 0 else "±"}{abs(d):.1f}<span class="mc-t"> today</span></div></div></div>'
-                  f'{spark([ser[a][x] for x in common[-30:]], MC[a])}<div class="mc-foot">30 days</div></a>')
+                  + (f'<div class="mc-move mc-flat">Unchanged</div></div></div>' if abs(d) < 0.05 else
+                     f'<div class="mc-move" style="color:{"#22c55e" if d > 0 else "#ef4444"}">{T.arrow(v, ser[a][prev])} {"+" if d > 0 else "−"}{abs(d):.1f}<span class="mc-t"> today</span></div></div></div>')
+                  + f'{spark([ser[a][x] for x in common[-30:]], MC[a])}<div class="mc-foot">30 days</div></a>')
     s0, s1 = block(t, '<div class="mcgrid">'); t = t[:s0] + '<div class="mcgrid">' + cards + '</div>' + t[s1:]
     # context: only the AI text written for today
     s = D.summary; c0 = t.index('<section class="box context">'); c1 = t.index('</section>', c0) + len('</section>')

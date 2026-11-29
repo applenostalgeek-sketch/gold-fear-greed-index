@@ -280,40 +280,61 @@ def side(s):
     return 'F' if r <= 45 else 'G' if r >= 56 else 'N'
 
 
+def _plural(ks):
+    """Stocks and Bonds read as plurals, Gold and Crypto as singulars; a list is plural."""
+    return len(ks) > 1 or ks[0] in ('stocks', 'bonds')
+
+
+def _v(ks, singular, plural):
+    return plural if _plural(ks) else singular
+
+
 def _names(ks):
     n = [NAME[k] for k in ks]
     return n[0] if len(n) == 1 else ', '.join(n[:-1]) + ' and ' + n[-1]
 
 
 def home_why(day, prev, ser, win):
-    """ser[a][date] = score; win = the five-year list of common dates up to `day`."""
+    """ser[a][date] = score; win = the five-year list of common dates up to `day`.
+
+    Wording rules shared with the rest of the site: a zone is always named in full
+    ("Extreme Fear"), a group of zones says so ("Fear or Extreme Fear"), and counts of
+    markets use an adjective ("fearful") so they never contradict a card's zone name.
+    """
     s = {a: ser[a][day] for a in A4}; sd = {a: side(s[a]) for a in A4}
     c = sum(s.values()) / 4; cs = side(c)
-    nF = sum(1 for a in A4 if sd[a] == 'F'); nG = sum(1 for a in A4 if sd[a] == 'G')
+    fs = [a for a in A4 if sd[a] == 'F']; gs = [a for a in A4 if sd[a] == 'G']
     best = max(A4, key=lambda a: s[a]); worst = min(A4, key=lambda a: s[a])
+
+    def group_word(markets, sd_):
+        ext = any(zidx(s[a]) in (0, 4) for a in markets)
+        base = 'Fear' if sd_ == 'F' else 'Greed'
+        return f'{base} or Extreme {base}' if ext else base
+
     if cs in 'FG':
-        k = nF if cs == 'F' else nG; word = 'Fear' if cs == 'F' else 'Greed'
+        grp = fs if cs == 'F' else gs; k = len(grp); word = group_word(grp, cs)
         if k == 4:
             n = sum(1 for d in win if all(side(ser[a][d]) == cs for a in A4))
             why_ = f'All four markets are in {word}' + (f', an alignment seen on only <b>{n} days in five years</b>.' if n <= 90 else '.')
         elif k >= 2:
             other = best if cs == 'F' else worst
-            why_ = f'{NUM[k]} of four markets are in {word}; {NAME[other]} {"holds up best" if cs == "F" else "lags behind"} at <b>{round(s[other])}</b>.'
+            verb = _v([other], 'holds up best', 'hold up best') if cs == 'F' else _v([other], 'lags behind', 'lag behind')
+            why_ = f'{NUM[k]} of four markets are in {word}; {NAME[other]} {verb} at <b>{round(s[other])}</b>.'
         else:
             drag = worst if cs == 'F' else best
-            why_ = f'{NAME[drag]} {"drags the average down" if cs == "F" else "lifts the average"} at <b>{round(s[drag])}</b>.'
+            verb = _v([drag], 'drags the average down', 'drag the average down') if cs == 'F' else _v([drag], 'lifts the average', 'lift the average')
+            why_ = f'{NAME[drag]} {verb} at <b>{round(s[drag])}</b>.'
     else:
-        fs = [a for a in A4 if sd[a] == 'F']; gs = [a for a in A4 if sd[a] == 'G']
-        if fs and gs: why_ = f'Markets are split: {_names(fs)} in Fear, {_names(gs)} in Greed.'
-        elif fs: why_ = f'{_names(fs)} {"is" if len(fs) == 1 else "are"} in Fear; the rest are neutral or better.'
-        elif gs: why_ = f'{_names(gs)} {"is" if len(gs) == 1 else "are"} in Greed; the rest are neutral or lower.'
-        else: why_ = 'All four markets are neutral.'
+        if fs and gs: why_ = f'Markets are split: {_names(fs)} {_v(fs, "leans", "lean")} to fear, while {_names(gs)} {_v(gs, "leans", "lean")} to greed.'
+        elif fs: why_ = f'{_names(fs)} {_v(fs, "leans", "lean")} to fear; the other markets are Neutral.'
+        elif gs: why_ = f'{_names(gs)} {_v(gs, "leans", "lean")} to greed; the other markets are Neutral.'
+        else: why_ = 'All four markets are Neutral.'
     mv = max(A4, key=lambda a: abs(ser[a][day] - ser[a][prev])); dv = ser[mv][day] - ser[mv][prev]
     if abs(dv) >= 3:
         why_ += f' {NAME[mv]} {"rose" if dv > 0 else "fell"} <b>{_f(dv)} points since yesterday</b>, the biggest move of the day.'
-    if cs == 'F': markets = (f'{nF} of 4', 'Markets in Fear')
-    elif cs == 'G': markets = (f'{nG} of 4', 'Markets in Greed')
-    else: markets = (f'{nF} · {nG}', 'Markets in Fear · Greed')
+    if cs == 'F': markets = (f'{len(fs)} of 4', 'Markets fearful')
+    elif cs == 'G': markets = (f'{len(gs)} of 4', 'Markets greedy')
+    else: markets = (f'{len(fs)} · {len(gs)}', 'Fearful · greedy')
     return why_, markets
 
 
