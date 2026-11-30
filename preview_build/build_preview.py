@@ -154,9 +154,11 @@ def logo_dots(t, D):
 
 
 def stamp(t, D):
+    """Update time, on the reading card's title line."""
     s = dt.datetime.fromisoformat(D.stamp.replace('Z', '+00:00'))
-    return sub1(t, r'<time class="stamp"[^>]*>.*?</time>',
-                f'<time class="stamp" datetime="{D.stamp}">Updated {s.day} {s.strftime("%b %Y")} · {s.strftime("%H:%M")} UTC</time>', re.S)
+    tag = f'<time class="stamp" datetime="{D.stamp}"><span class="st-u">Updated </span>{s.day} {s.strftime("%b")} · {s.strftime("%H:%M")} UTC</time>'
+    return sub1(t, r'(<section class="box reader"[^>]*><div class="eyebrow label"><i class="dot"></i> Current reading)</div>',
+                lambda m: m.group(1) + tag + '</div>')
 
 
 def menu(t, D, current):
