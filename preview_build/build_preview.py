@@ -287,11 +287,10 @@ def build_asset(K, D, P, tpl):
             qs.append({"@type": "Question", "name": "How often is it updated — and can I download the history?", "acceptedAnswer": {"@type": "Answer",
                        "text": f"Once a day at 04:07 UTC, on the previous {A['session']} close. The full data is free and public: current score, all {A['ncomp']} components, one year of daily history — plus five years of aligned score-and-price history in open JSON. No key, no signup. " + DL_NOTE}})
         return head.replace(inner, '\n' + json.dumps(ld, indent=2, ensure_ascii=False) + '\n    ')
-    t = head_from_live(t, live, crumb_ld(f'{N} Fear & Greed Index', f'{LIVE}{K}.html'), faq_hook)
+    t = head_from_live(t, live, None, faq_hook)
     t = t.replace('<title>', '<meta name="robots" content="noindex">\n    <title>', 1) if 'name="robots"' not in t[:t.index('</head>')] else t
     # page identity
     if K != 'gold':
-        t = rep(t, '<b>Gold</b></div>', f'<b>{N}</b></div>')
         t = rep(t, '<h1>Gold Fear &amp; Greed Index</h1>', f'<h1>{N} Fear &amp; Greed Index</h1>')
         t = rep(t, '> Show gold price</label>', f'> {A["toggle"]}</label>')
         t = rep(t, '<b></b>GLD price</span>', f'<b></b>{A["ticker"]} price</span>')
