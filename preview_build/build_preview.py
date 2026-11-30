@@ -9,6 +9,7 @@ problems are written to <out>/check.json and printed, and the exit code is 0,
 so the daily site update can never be blocked by the preview.
 """
 import argparse
+from urllib.parse import quote
 import datetime as dt
 import html as H
 import json
@@ -466,7 +467,8 @@ def build_home(D, P, tpl):
         ctx = (f'<section class="box context"><div class="ctxhead"><h2 class="cardtitle" style="margin:0!important">Today\'s context</h2>'
                f'<span class="ctxdate">{D.run_day.strftime("%a")} {fmt_day(D.run_day)} · <span class="aitag">AI</span></span></div>'
                f'<ul class="cx-lines">{lines}</ul>'
-               '<p class="ctxnote">Written each morning by AI from the day\'s market data. May contain inaccuracies.</p></section>')
+               '<p class="ctxnote">Written each morning by AI from the day\'s market data. May contain inaccuracies.'
+               f'<a class="cx-tr" id="cxTranslate" href="https://translate.google.com/?sl=en&amp;text={quote(s["summary"])}&amp;op=translate" target="_blank" rel="noopener">Translate &#8599;</a></p></section>')
         t = t[:c0] + ctx + t[c1:]
     else:
         P.add('home', 'no AI context for today: block hidden')
