@@ -292,12 +292,11 @@ def build_asset(K, D, P, tpl):
     if K != 'gold':
         t = rep(t, '<b>Gold</b></div>', f'<b>{N}</b></div>')
         t = rep(t, '<h1>Gold Fear &amp; Greed Index</h1>', f'<h1>{N} Fear &amp; Greed Index</h1>')
-        t = rep(t, '<h2>Gold over time</h2>', f'<h2>{N} over time</h2>')
         t = rep(t, '> Show gold price</label>', f'> {A["toggle"]}</label>')
         t = rep(t, '<b></b>GLD price</span>', f'<b></b>{A["ticker"]} price</span>')
         t = rep(t, "GLD $'+current[2]", f"{A['ticker']} $'+current[2]")
         t = rep(t, 'GLD is priced in USD per share.', A['price_note'])
-        t = rep(t, '<h2>Gold sentiment alerts</h2>', f'<h2>{N} sentiment alerts</h2>')
+        t = rep(t, '<h2 class="cardtitle">Gold sentiment alerts</h2>', f'<h2 class="cardtitle">{N} sentiment alerts</h2>')
         t = rep(t, 'href="https://onoff.markets/gold.html#ctaSection"', f'href="https://onoff.markets/{K}.html#ctaSection"')
         t = rep(t, "How much of gold's daily price movement it shares with another market", f"How much of {A['bub']} daily price movement it shares with another market")
     t = sub1(t, r'(?:Six|Seven|Five) components, weighted by their share of the index\.', f'{A["ncomp"].capitalize()} components, weighted by their share of the index.')
@@ -350,7 +349,7 @@ def build_asset(K, D, P, tpl):
                      + ', '.join(f'{T.ZONES[z]} {shares[n][z]}%' for z in range(5) if shares[n][z]) + '">'
                      + ''.join(seg(shares[n][z], z) for z in range(5)) + '</div></div>' for n, lab in periods)
     legend = ''.join(f'<span><i style="background:{T.COLORS[z]}"></i>{T.ZONES[z]}</span>' for z in range(5))
-    dist = (f'<section class="box dist" id="distCard"><div class="eyebrow">How unusual is this?</div><h2>Days in each zone</h2>'
+    dist = (f'<section class="box dist" id="distCard"><h2 class="cardtitle">Days in each zone</h2>'
             f'<p class="dist-say">{say}</p><div class="dist-rows">{rows_d}</div><div class="zlegend" aria-hidden="true">{legend}</div>'
             '<p class="chartfoot">Share of days spent in each zone. Five-year figures include history recalculated before 2026.</p></section>')
     q0 = t.index('<section class="box dist" id="distCard">'); q1 = t.index('</section>', q0) + len('</section>'); t = t[:q0] + dist + t[q1:]
@@ -464,7 +463,7 @@ def build_home(D, P, tpl):
         MC_ = {'gold': '#FFD700', 'bonds': '#10b981', 'stocks': '#4A90E2', 'crypto': '#F7931A'}
         lines = ''.join('<li>' + ('<span class="cx-dots">' + ''.join(f'<i style="background:{MC_[m]}" title="{T.NAME[m]}"></i>' for m in ms) + '</span>' if ms else '')
                         + H.escape(x) + '</li>' for x, ms in T.context_lines(s['summary']))
-        ctx = (f'<section class="box context"><div class="ctxhead"><span class="eyebrow">Today\'s context</span>'
+        ctx = (f'<section class="box context"><div class="ctxhead"><h2 class="cardtitle" style="margin:0!important">Today\'s context</h2>'
                f'<span class="ctxdate">{D.run_day.strftime("%a")} {fmt_day(D.run_day)} · <span class="aitag">AI</span></span></div>'
                f'<ul class="cx-lines">{lines}</ul>'
                '<p class="ctxnote">Written each morning by AI from the day\'s market data. May contain inaccuracies.</p></section>')
