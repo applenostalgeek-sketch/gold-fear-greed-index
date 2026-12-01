@@ -2,55 +2,55 @@
   "built": [
     {
       "page": "gold",
-      "score": 26.5,
-      "since": "Nov 9",
-      "price": 334.4,
-      "ch": -12,
+      "score": 24.6,
+      "since": "Nov 10",
+      "price": 332.15,
+      "ch": -15,
       "streak": 1,
-      "usual": 4,
-      "why": "GLD fell 11.9% since Nov 9, taking the index’s largest component to zero. Elevated market volatility partly offsets that weakness."
+      "usual": 1,
+      "why": "GLD fell 10.1% since Nov 10, taking the index’s largest component to zero. Elevated market volatility partly offsets that weakness."
     },
     {
       "page": "bonds",
-      "score": 41.9,
-      "since": "Nov 6",
-      "price": 81.27,
-      "ch": 0,
-      "streak": 3,
+      "score": 44.4,
+      "since": "Nov 9",
+      "price": 81.51,
+      "ch": 3,
+      "streak": 4,
       "usual": 5,
-      "why": "Real yields are high at 2.73%, the biggest drag on the score."
+      "why": "Real yields are high at 2.79%, the biggest drag on the score."
     },
     {
       "page": "stocks",
-      "score": 44.2,
-      "since": "Nov 9",
-      "price": 728.32,
-      "ch": -10,
-      "streak": 13,
+      "score": 43.8,
+      "since": "Nov 10",
+      "price": 732.92,
+      "ch": -2,
+      "streak": 14,
       "usual": 5,
-      "why": "The S&P 500 fell 3.2% since Nov 9, the biggest drag on the score. Broad market participation partly offsets that weakness."
+      "why": "The S&P 500 fell 2.3% since Nov 10, the biggest drag on the score."
     },
     {
       "page": "crypto",
-      "score": 37.2,
-      "since": "Nov 16",
-      "price": 60378.59,
-      "ch": 7,
-      "streak": 9,
+      "score": 37.4,
+      "since": "Nov 17",
+      "price": 60477.01,
+      "ch": 8,
+      "streak": 10,
       "usual": 4,
-      "why": "Bitcoin fell 22% over 30 days, the biggest drag on the score. Contained volatility partly offsets that weakness."
+      "why": "Bitcoin fell 22.7% over 30 days, the biggest drag on the score. Contained volatility partly offsets that weakness."
     },
     {
       "page": "home",
       "score": 37.5,
-      "ch": -4,
-      "streak": 18,
+      "ch": -2,
+      "streak": 19,
       "usual": 3,
       "markets": [
         "4 of 4",
         "Markets fearful"
       ],
-      "why": "All four markets are in Fear, an alignment seen on only 27 days in five years."
+      "why": "All four markets are in Fear or Extreme Fear, an alignment seen on only 28 days in five years."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-11-30",
+  "run_day": "2026-12-01",
   "scores": {
-    "gold": 26.5,
-    "bonds": 41.9,
-    "stocks": 44.2,
-    "crypto": 37.2
+    "gold": 24.6,
+    "bonds": 44.4,
+    "stocks": 43.8,
+    "crypto": 37.4
   },
   "composite": 37.5
 }
