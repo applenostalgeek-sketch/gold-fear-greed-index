@@ -111,6 +111,22 @@ def back_value(series, day, days=14, slack=3):
     return back_point(series, day, days, slack)[1]
 
 
+def change_since(now, series, start, slack=3):
+    """Score change since `start` (the date the components measure from), captioned 'since 10 Nov'."""
+    for k in range(slack + 1):
+        d = (start - dt.timedelta(days=k)).isoformat()
+        if d in series:
+            ch = round(now - series[d])
+            return f'<div>{pts(ch)}<small>since {fmt_day(start)}</small></div>', ch
+    return None
+
+
+def since_detail(d, since):
+    """'GLD 14d: -10.1%' -> 'GLD since 10 Nov: -10.1%' (windows that start at the components' date; a 14-day volatility stays as is)."""
+    if d.lstrip().startswith('Vol '): return d
+    return re.sub(r'\(14d\)', f'(since {since})', re.sub(r' 14d(?=[:,]|$)', f' since {since}', d))
+
+
 def change_cell(now, series, day, days, label_since):
     """A coloured change in points and its caption: 'since 15 Nov' (short term) or 'over 90 days'."""
     d, old = back_point(series, day, days)
@@ -304,12 +320,12 @@ def build_asset(K, D, P, tpl):
     t = sub1(t, r'(?:Six|Seven|Five) components, weighted by their share of the index\.', f'{A["ncomp"].capitalize()} components, weighted by their share of the index.')
     # figures
     by = D.long[K]; ds = sorted(by)[-1826:]; v = [by[d]['score'] for d in ds]
-    close = T.last_close(D.run_day, A['crypto']); since = T.short_date(T.sessions_back(close, A['back'], A['crypto']))
+    close = T.last_close(D.run_day, A['crypto']); start = T.sessions_back(close, A['back'], A['crypto']); since = T.short_date(start)
     why = T.why(K, C, sc, since)
     scores = {d: r['score'] for d, r in by.items()}
-    c14 = change_cell(sc, scores, D.run_day.isoformat(), 14, True)
+    c14 = change_since(sc, scores, start)
     c90 = change_cell(sc, scores, D.run_day.isoformat(), 90, False)
-    if c14 is None: P.add(K, 'no score about 14 days back')
+    if c14 is None: P.add(K, f'no score near {start}')
     if c90 is None: P.add(K, 'no score about 90 days back')
     ch = c14[1] if c14 else None
     streak, usual = T.zone_run(v)
@@ -356,7 +372,7 @@ def build_asset(K, D, P, tpl):
             '<p class="chartfoot">Share of days spent in each zone. Five-year figures include history recalculated before 2026.</p></section>')
     q0 = t.index('<section class="box dist" id="distCard">'); q1 = t.index('</section>', q0) + len('</section>'); t = t[:q0] + dist + t[q1:]
     # what drives the score
-    rows = ''.join(f'<tr><td><div class="name">{A["names"].get(k, k)}</div><div class="detail">{H.escape(en_detail(c.get("detail") or ""))}</div></td>'
+    rows = ''.join(f'<tr><td><div class="name">{A["names"].get(k, k)}</div><div class="detail">{H.escape(since_detail(en_detail(c.get("detail") or ""), since))}</div></td>'
                    f'<td class="num">{round(c["weight"] * 100)}%</td><td class="barcell"><span class="bar"><i style="width:{c["score"]}%"></i></span></td>'
                    f'<td class="num val">{c["score"]:g}</td></tr>' for k, c in C.items())
     tb0 = t.index('<tbody>', t.index('What drives the score?')) + len('<tbody>'); tb1 = t.index('</tbody>', tb0); t = t[:tb0] + rows + t[tb1:]
@@ -423,7 +439,7 @@ def build_home(D, P, tpl):
     comp = {d: sum(ser[a][d] for a in T.A4) / 4 for d in common}
     win = common[-1826:]; c = comp[day]
     why, markets = T.home_why(day, prev, ser, win)
-    c14 = change_cell(c, comp, day, 14, True)
+    c14 = change_since(c, comp, T.sessions_back(T.last_close(D.run_day), 13))
     c90 = change_cell(c, comp, day, 90, False)
     ch = c14[1] if c14 else 0
     streak, usual = T.zone_run([comp[d] for d in win])

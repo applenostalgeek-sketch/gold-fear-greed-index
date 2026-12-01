@@ -4,10 +4,12 @@
 
 Read-only on the repository: works in a temporary folder. Days before 2026-02-21 lack prices
 in the saved data, so "no price" is expected for them."""
+import datetime as dt
 import subprocess, json, os, sys, shutil, re, collections, html as H
 import tempfile
 REPO=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S=tempfile.mkdtemp(prefix='preview-audit-'); START=sys.argv[1] if len(sys.argv)>1 else '2026-02-21'
 sys.path.insert(0, REPO+'/preview_build'); import texts as T
+BACK={'gold':13,'stocks':13,'bonds':14,'crypto':13}
 A=['gold','bonds','stocks','crypto']
 files=[f'{a}-fear-greed.json' for a in A]+[f'history-5y-{a}.json' for a in A]+[f'correlations-{a}.json' for a in A]+['market-summary.json']
 log=subprocess.run(['git','-C',REPO,'log','--format=%H %cs','--','data/gold-fear-greed.json'],capture_output=True,text=True).stdout.split('\n')
@@ -77,6 +79,20 @@ for d in days:
         dy=s-hist[a][-2]['score']; arr=re.search(r'<text x="143"[^>]*>([^<]+)</text>',t).group(1)
         exp='&#8593;' if dy>2 else '&#8595;' if dy<-2 else '&#8594;'
         if H.unescape(arr)!=H.unescape(exp): flag('gauge arrow', d, a, f'{arr} vs {exp} ({dy:+.1f})')
+        # one start date per card (sentence, figure, component details); figure = score now - score at that date
+        rd=re.search(r'<section class="box reader".*?</section>',t,re.S).group(0)
+        dets=H.unescape(' '.join(re.findall(r'<div class="detail">([^<]*)',t)))
+        dates=set(re.findall(r'since (\d{1,2} [A-Z][a-z]{2})\b', vis(rd)+' '+dets))
+        if len(dates)!=1: flag('one start date per card', d, a, str(dates))
+        crypto=a=='crypto'
+        start=T.sessions_back(T.last_close(dt.date.fromisoformat(d), crypto), BACK[a], crypto)
+        sdict={r['date'][:10]:r['score'] for r in hist[a]}
+        old=next((sdict[(start-dt.timedelta(days=k)).isoformat()] for k in range(4) if (start-dt.timedelta(days=k)).isoformat() in sdict), None)
+        mm=re.search(r'<strong style="color:#[0-9a-f]+">([−+±])(\d+) pts?</strong><small>since ([^<]+)</small>',rd)
+        if not mm or old is None: flag('change figure missing', d, a, '')
+        else:
+            got=int(mm.group(2))*(-1 if mm.group(1)=='−' else 1)
+            if got!=round(s-old) or mm.group(3)!=T.short_date(start): flag('change figure', d, a, f'{mm.groups()} vs {round(s-old)} since {T.short_date(start)}')
         # distribution: sentence matches the bars
         say=vis(re.search(r'<p class="dist-say">(.*?)</p>',t,re.S).group(1))
         mm=re.search(r'spent (\d+)% of the last (30|90) days in (Fear or Extreme Fear|Greed or Extreme Greed|Neutral), against (\d+)%',say)
@@ -100,6 +116,17 @@ for d in days:
         if t.count('you are here')!=1 or not re.search(rf'class="mk here" href="/preview/{a}.html"',t): flag('you are here', d, a, '')
     t=pages.get('index')
     if t:
+        start=T.sessions_back(T.last_close(dt.date.fromisoformat(d)), 13)
+        rd=re.search(r'<section class="box reader".*?</section>',t,re.S).group(0)
+        mm=re.search(r'<strong style="color:#[0-9a-f]+">([−+±])(\d+) pts?</strong><small>since ([^<]+)</small>',rd)
+        cd={}
+        for a in A:
+            for r in hist[a]: cd.setdefault(r['date'][:10],{})[a]=r['score']
+        old=next((sum(cd[x].values())/4 for k in range(4) for x in [(start-dt.timedelta(days=k)).isoformat()] if len(cd.get(x,{}))==4), None)
+        if not mm or old is None: flag('home change figure missing', d, 'home', '')
+        else:
+            got=int(mm.group(2))*(-1 if mm.group(1)=='−' else 1)
+            if got!=round(comp-old) or mm.group(3)!=T.short_date(start): flag('home change figure', d, 'home', f'{mm.groups()} vs {round(comp-old)} since {T.short_date(start)}')
         g=re.search(r'class="fear(?: xl)?">([^<]+)</h2>',t)
         if g.group(1)!=T.zname(comp): flag('home zone name', d, 'home', f'{g.group(1)} vs {T.zname(comp)} ({comp:.2f})')
         summ=vis(re.search(r'<p class="summary">(.*?)</p>',t,re.S).group(1))

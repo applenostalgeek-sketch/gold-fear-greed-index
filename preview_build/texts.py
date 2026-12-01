@@ -66,7 +66,7 @@ def sessions_back(close, back, crypto=False):
     return d
 
 
-def short_date(d): return d.strftime('%b ') + str(d.day)
+def short_date(d): return f'{d.day} ' + d.strftime('%b')   # '10 Nov', the site's date style
 
 
 # --------------------------------------------------------------------------- helpers

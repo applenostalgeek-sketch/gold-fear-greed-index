@@ -3,19 +3,19 @@
     {
       "page": "gold",
       "score": 24.6,
-      "since": "Nov 10",
+      "since": "10 Nov",
       "price": 332.15,
-      "ch": -15,
+      "ch": -28,
       "streak": 1,
       "usual": 1,
-      "why": "GLD fell 10.1% since Nov 10, taking the index’s largest component to zero. Elevated market volatility partly offsets that weakness."
+      "why": "GLD fell 10.1% since 10 Nov, taking the index’s largest component to zero. Elevated market volatility partly offsets that weakness."
     },
     {
       "page": "bonds",
       "score": 44.4,
-      "since": "Nov 9",
+      "since": "9 Nov",
       "price": 81.51,
-      "ch": 3,
+      "ch": -15,
       "streak": 4,
       "usual": 5,
       "why": "Real yields are high at 2.79%, the biggest drag on the score."
@@ -23,17 +23,17 @@
     {
       "page": "stocks",
       "score": 43.8,
-      "since": "Nov 10",
+      "since": "10 Nov",
       "price": 732.92,
-      "ch": -2,
+      "ch": -3,
       "streak": 14,
       "usual": 5,
-      "why": "The S&P 500 fell 2.3% since Nov 10, the biggest drag on the score."
+      "why": "The S&P 500 fell 2.3% since 10 Nov, the biggest drag on the score."
     },
     {
       "page": "crypto",
       "score": 37.4,
-      "since": "Nov 17",
+      "since": "17 Nov",
       "price": 60477.01,
       "ch": 8,
       "streak": 10,
@@ -43,7 +43,7 @@
     {
       "page": "home",
       "score": 37.5,
-      "ch": -2,
+      "ch": -13,
       "streak": 19,
       "usual": 3,
       "markets": [
