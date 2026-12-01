@@ -70,6 +70,7 @@ Every number on the site comes from public JSON files, refreshed daily. No accou
 | [`/data/gold-fear-greed.json`](https://onoff.markets/data/gold-fear-greed.json) | Today's score, label, each component (score, weight, detail) and 365 days of history. Same for `bonds`, `stocks`, `crypto` |
 | [`/data/history-5y-gold.json`](https://onoff.markets/data/history-5y-gold.json) | 5 years of daily `date`, `score`, `label`, `price`. Same for `bonds`, `stocks`, `crypto` |
 | [`/data/market-summary.json`](https://onoff.markets/data/market-summary.json) | The five scores of the day and the short daily context |
+| [`/data/correlations-gold.json`](https://onoff.markets/data/correlations-gold.json) | How much each market's daily price moves overlap with the other three, over rolling 90-trading-day windows for the past 12 months ("Moving with the market"). Same for `bonds`, `stocks`, `crypto` |
 
 Notes:
 - Values before early 2026 were **reconstructed** with the same formulas; they were not published live at the time.
@@ -98,7 +99,7 @@ If you use the data, a link to [onoff.markets](https://onoff.markets) is appreci
 | Duration Risk / TLT | 30% | Direct 14-day TLT ETF performance (x12 multiplier) |
 | Yield Curve Shape | 20% | 10Y-2Y Treasury spread from FRED (structural signal) |
 | Credit Quality | 20% | HYG vs LQD performance (credit spreads) |
-| Real Rates | 15% | 10-Year TIPS yields from FRED (x10 multiplier) |
+| Real Rates | 15% | 10-Year TIPS yield from FRED: 50 - (yield - 1.5) x 20 |
 | Bond Volatility | 10% | 5-day vs 30-day TLT vol (MOVE proxy, x60) |
 | Equity vs Bonds | 5% | TLT vs SPY relative performance (x8) |
 
@@ -108,19 +109,19 @@ If you use the data, a link to [onoff.markets](https://onoff.markets) is appreci
 | Price Strength | 20% | Direct 14-day SPY performance (x8 multiplier) |
 | VIX | 20% | Continuous linear formula: 90 - (VIX-10) x 3.2 |
 | Momentum | 15% | SPY RSI(14) 70% + MA50 position 30% |
-| Market Participation | 15% | RSP vs SPY (x18 multiplier, equal vs cap-weight) |
-| Junk Bonds | 10% | HYG vs TLT (credit risk appetite) |
-| Safe Haven | 10% | TLT momentum inverted (flight-to-safety signal) |
-| Sector Rotation | 10% | QQQ vs XLP (tech vs defensive, x5 multiplier) |
+| Market Participation | 15% | RSP vs SPY over 14 days (x10, equal vs cap-weight) |
+| Junk Bonds | 10% | HYG vs TLT over 14 days (credit risk appetite, x10) |
+| Safe Haven | 10% | 14-day TLT change, inverted (flight-to-safety signal, x8) |
+| Sector Rotation | 10% | QQQ vs XLP over 14 days (tech vs defensive, x3) |
 
 ### Crypto (5 Components)
 | Component | Weight | Description |
 |-----------|--------|-------------|
-| Context | 30% | 30-day BTC price trend (x2.0 multiplier, centered at 50) |
+| Context | 30% | 30-day BTC price change (x1.7, capped at 0 and 100, centered at 50) |
 | RSI & Moving Averages | 20% | BTC RSI direct (60%) + MA position (40%) |
 | Bitcoin Dominance | 20% | BTC vs ETH performance (inverted, x3.0) |
-| Volume Trend | 15% | 7d vs 30d volume ratio, direction-adjusted (x50) |
-| Volatility | 15% | 14-day annualized vol (inverted, 40-80% thresholds) |
+| Volume Trend | 15% | 7d vs 30d volume ratio: rising volume follows the price direction (x50), falling volume lowers the score (x30) |
+| Volatility | 15% | 14-day annualized vol (inverted: 25% or less = 100, 80% or more = 0) |
 
 Full methodology with detailed explanations available on each asset page ([Gold](https://onoff.markets/gold.html), [Bonds](https://onoff.markets/bonds.html), [Stocks](https://onoff.markets/stocks.html), [Crypto](https://onoff.markets/crypto.html)).
 
@@ -151,6 +152,14 @@ gold-fear-greed-index/
 ├── bonds_fear_greed.py         # Bonds index calculator
 ├── stocks_fear_greed.py        # Stocks index calculator
 ├── crypto_fear_greed.py        # Crypto index calculator
+├── price_source.py             # Published price: Yahoo, then Alpha Vantage
+├── incidents.py                # Emails the owner when a data source fails
+├── append_5y.py                # Adds the day to the 5-year history
+├── correlation.py              # "Moving with the market" overlaps
+├── generate_summary.py         # Short daily context written with Claude
+├── send_alerts.py              # Alert emails (Resend)
+├── generate_share_card.py      # Daily share image
+├── inject_scores.py            # Writes the day's scores into the HTML for search engines
 ├── generate_insights.py        # 5-year insights generator
 ├── rebuild_5y.py               # 5-year history rebuild
 ├── index.html                  # Homepage (market sentiment + cross-asset chart)
@@ -159,6 +168,9 @@ gold-fear-greed-index/
 ├── stocks.html                 # Stocks index page
 ├── crypto.html                 # Crypto index page
 ├── about.html                  # Story, data sources, FAQ
+├── what-is-fear-and-greed.html # Guide: what a fear & greed index is
+├── how-to-use-sentiment.html   # Guide: using sentiment in practice
+├── widget.html                 # Small score card for embedding (?asset=gold|bonds|stocks|crypto)
 ├── shared.css                  # Shared styles (nav, footer, mobile menu)
 ├── chart.css                   # Chart styles (toolbar, tooltip, canvas)
 ├── asset.css                   # Asset page styles (hero, bar, components, methodology)
@@ -167,7 +179,13 @@ gold-fear-greed-index/
 ├── data/
 │   ├── *-fear-greed.json       # Today's score, components and 365 days of history
 │   ├── history-5y-*.json       # 5-year aligned score+price history
-│   └── insights-5y-*.json     # Pre-computed correlation & stats
+│   ├── correlations-*.json     # "Moving with the market" overlaps
+│   └── insights-5y-*.json      # Pre-computed stats
+├── netlify/functions/
+│   ├── trigger-index.js        # Starts the daily run at 04:07 UTC
+│   ├── watchdog.js             # Checks the day was run and published, restarts what is missing
+│   ├── subscribe.js            # Alert sign-up
+│   └── unsub.js                # One-click unsubscribe from alert emails
 ├── .github/
 │   └── workflows/
 │       └── update-index.yml    # Daily automation (04:07 UTC)
@@ -176,7 +194,7 @@ gold-fear-greed-index/
 
 ### Frontend Architecture
 
-The frontend uses a **shared component system** to avoid code duplication across 7 HTML pages:
+The frontend uses a **shared component system** to avoid code duplication across the HTML pages:
 
 - **`shared.css`** + **`chart.css`** + **`asset.css`**: Layered CSS loaded by each page as needed
 - **`shared.js`**: Common utilities (`getColor()`, `scoreToY()`, zones, mobile menu, `updateLogoDots()`)
@@ -202,7 +220,7 @@ Each asset page only defines its unique config:
 Each asset page includes:
 - Full meta tags (Open Graph, Twitter Card)
 - JSON-LD `WebApplication` structured data
-- JSON-LD `FAQPage` schema with 3 targeted questions per asset
+- JSON-LD `FAQPage` schema (6 questions on the gold page, 4 on the others)
 - Complete methodology section for crawlability
 
 The about page includes a JSON-LD `FAQPage` schema with 6 general questions.
@@ -240,7 +258,7 @@ export FRED_API_KEY="your_api_key_here"
 ```bash
 # Individual indices
 python gold_fear_greed.py
-python bonds_fear_greed.py --FRED_API_KEY="your_key"
+python bonds_fear_greed.py --fred-api-key "your_key"   # or the FRED_API_KEY variable
 python stocks_fear_greed.py
 python crypto_fear_greed.py
 
@@ -263,11 +281,15 @@ The site is static and hosted on **Netlify**, which redeploys on every push to `
 
 Once a day at **04:07 UTC**, a Netlify scheduled function starts the GitHub Actions workflow (`update-index.yml`); a GitHub cron at 04:37 UTC is a backup and stands down if the day is already published. The workflow:
 
-1. Calculates the 4 indices (and their published prices)
-2. Appends the day to the 5-year history and recomputes cross-asset correlations
-3. Writes a short daily context with Claude (labelled as AI-generated on the site)
-4. Emails subscribers when an index swings sharply or hits a new 6-month high or low
-5. Commits the JSON files to `main`, which triggers the Netlify deploy
+1. Calculates the 4 indices (and their published prices), one after the other
+2. Emails the owner if a data source failed
+3. Appends the day to the 5-year history and recomputes the "Moving with the market" overlaps
+4. Writes a short daily context with Claude (labelled as AI-generated on the site)
+5. Emails subscribers when an index swings sharply or hits a new 6-month high or low
+6. Builds the share image and writes the day's scores into the pages for search engines
+7. Commits the files to `main`, which triggers the Netlify deploy
+
+A Netlify watchdog checks later in the morning that the day was run and published, and restarts what is missing.
 
 **Manual trigger**: Actions tab > "Update Gold, Stocks, Crypto & Bonds Fear & Greed Indices" > Run workflow
 
@@ -281,8 +303,9 @@ Once a day at **04:07 UTC**, a Netlify scheduled function starts the GitHub Acti
 
 | Source | Limit | Usage |
 |--------|-------|-------|
-| Yahoo Finance | Unlimited | ~15-20 calls/day |
-| FRED API | 120 req/min | ~5 calls/day |
+| Yahoo Finance | Unofficial, rate-limited without notice | One index at a time, never in parallel |
+| FRED API | 120 req/min | A few calls a day |
+| Alpha Vantage | Free tier, low daily quota | Only when Yahoo fails |
 
 ---
 
