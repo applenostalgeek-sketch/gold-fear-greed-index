@@ -316,7 +316,6 @@ def build_asset(K, D, P, tpl):
         t = rep(t, 'GLD is priced in USD per share.', A['price_note'])
         t = rep(t, '<h2 class="cardtitle">Gold sentiment alerts</h2>', f'<h2 class="cardtitle">{N} sentiment alerts</h2>')
         t = rep(t, 'href="https://onoff.markets/gold.html#ctaSection"', f'href="https://onoff.markets/{K}.html#ctaSection"')
-    t = sub1(t, r'(?:Six|Seven|Five) components, weighted by their share of the index\.', f'{A["ncomp"].capitalize()} components, weighted by their share of the index.')
     # figures
     by = D.long[K]; ds = sorted(by)[-1826:]; v = [by[d]['score'] for d in ds]
     close = T.last_close(D.run_day, A['crypto']); start = T.sessions_back(close, A['back'], A['crypto']); since = T.short_date(start)
