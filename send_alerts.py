@@ -424,7 +424,7 @@ EMAIL_HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta
 {lines}
   <tr><td style="padding-top:28px;"><a href="https://onoff.markets/" style="display:inline-block;background:#18181b;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:11px 20px;border-radius:8px;">See today's readings &rarr;</a></td></tr>
   <tr><td style="padding-top:40px;font-size:12px;line-height:1.7;color:#a1a1aa;">Fear &amp; greed in gold, stocks, bonds and crypto, every morning. A thermometer, not advice.<br>
-    <a href="https://onoff.markets/" style="color:#71717a;">Change alerts</a> &middot; <a href="{unsub}" style="color:#71717a;">Unsubscribe</a></td></tr>
+    <a href="https://onoff.markets/#alerts" style="color:#71717a;">Change alerts</a> &middot; <a href="{unsub}" style="color:#71717a;">Unsubscribe</a></td></tr>
 </table></td></tr></table></body></html>"""
 
 
