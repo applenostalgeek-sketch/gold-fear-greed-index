@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LG19C5SPCF"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-LG19C5SPCF');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About & Methodology - OnOff.Markets Fear & Greed Indices</title>
+    <link rel="canonical" href="https://onoff.markets/about.html">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Learn about OnOff.Markets: the story, methodology, and transparent calculations behind our Gold, Bonds, Stocks and Crypto Fear & Greed Indices.">
+    <meta name="keywords" content="fear greed methodology, market sentiment analysis, gold stocks crypto indices, transparent calculations">
+    <meta name="author" content="OnOff.Markets">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onoff.markets/about.html">
+    <meta property="og:title" content="About & Methodology - OnOff.Markets">
+    <meta property="og:description" content="Transparent market sentiment tools built by a self-taught French developer frustrated with opaque financial data.">
+    <meta property="og:image" content="https://onoff.markets/og-about.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://onoff.markets/about.html">
+    <meta name="twitter:title" content="About & Methodology - OnOff.Markets">
+    <meta name="twitter:description" content="Building transparent market sentiment tools">
+    <meta name="twitter:image" content="https://onoff.markets/og-about.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How accurate is the Fear and Greed Index?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Very accurate at what it's designed for: measuring current market sentiment from real market data, with every component and weight published. What it does not do is predict what happens next — sentiment describes the present, not the future. These are analytical tools designed to complement, not replace, fundamental analysis."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why does the index sometimes react slowly to major news?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Most components use 14-day windows to capture sustained sentiment shifts rather than panic reactions. The overall index typically takes 2-4 days to fully reflect sudden events. This is intentional — we track structural sentiment trends, not headlines."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is this better than CNN's Fear and Greed Index?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "CNN's index only covers US stocks. OnOff.Markets provides four separate indices for Bonds, Gold, Stocks, and Crypto, enabling comprehensive cross-asset sentiment analysis. Our methodology is fully documented and transparent, unlike CNN's proprietary calculations."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I access historical data via API?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, freely: no key, no account, and readable from any website (CORS). /data/gold-fear-greed.json holds today's score, each component and 365 days of history; /data/history-5y-gold.json holds 5 years of daily scores and prices. The same files exist for bonds, stocks and crypto, updated daily at 04:07 UTC. Values before early 2026 were reconstructed with the same formulas."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why are there different numbers of components for each index?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Each asset class has unique market dynamics requiring tailored indicators. Gold uses 6 components, Bonds uses 6, Stocks uses 7, and Crypto uses 5. More components doesn't mean better — it means more relevant. Each index is optimized for its specific market."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I use this data in my own tools?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes — all data is open via public JSON endpoints, updated daily, with no key. Common use cases: live dashboards, research and backtesting on 5 years of daily history, and your own alerts on zone changes or extremes across four asset classes. Note: these indices measure sentiment — they don't tell you when to buy or sell."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0a0a0a">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="shared.css">
+
+    <style>
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: #999;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Section Styles */
+        .section {
+            margin: 80px 0;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #fff;
+        }
+
+        .section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 40px 0 20px 0;
+            color: #fff;
+        }
+
+        .section p {
+            font-size: 1rem;
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .section ul {
+            margin: 16px 0 16px 32px;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+        }
+
+        /* Component Box */
+        .component-box {
+            background: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            border-left: 4px solid #666;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .component-box.gold {
+            border-left-color: #FFD700;
+        }
+
+        .component-box.stocks {
+            border-left-color: #4A90E2;
+        }
+
+        .component-box.crypto {
+            border-left-color: #F7931A;
+        }
+
+        .component-box h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .component-box p {
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .component-box ul {
+            margin: 12px 0 0 24px;
+            color: #ccc;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .contact-section h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .contact-section p {
+            font-size: 1rem;
+            color: #999;
+            margin-bottom: 24px;
+        }
+
+        .contact-section a {
+            display: inline-block;
+            background: #FFD700;
+            color: #0a0a0a;
+            padding: 12px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .contact-section a:hover {
+            background: #ffd70099;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+
+            .section h2 {
+                font-size: 1.5rem;
+            }
+
+            .contact-section {
+                padding: 32px 20px;
+            }
+
+            .component-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span>On</span>
+                <span class="logo-dots">●●</span>
+                <span>Off</span>
+                <span class="logo-suffix">.Markets</span>
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="gold.html">Gold</a>
+                <a href="bonds.html">Bonds</a>
+                <a href="stocks.html">Stocks</a>
+                <a href="crypto.html">Crypto</a>
+                <a href="about.html" class="active">About</a>
+                <button class="alert-btn">🔔 Alerts</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>About & Methodology</h1>
+            <p>
+                The story behind OnOff.Markets and the transparent calculations powering our Fear & Greed Indices.
+            </p>
+        </div>
+
+        <!-- Who Section -->
+        <div class="section">
+            <h2>The Story</h2>
+            <p>
+                OnOff.Markets is an independent alternative to black-box sentiment indices. Built for traders and investors who want to understand <em>exactly</em> what drives the numbers—not just see them.
+            </p>
+            <p>
+                The project started with a simple frustration: every sentiment tool claimed to measure "fear & greed," but none explained <em>how</em>. Vague methodology. Hidden calculations. "Proprietary algorithms." Zero transparency.
+            </p>
+            <p>
+                So I built what I wanted to see: <strong>multi-asset sentiment indices with complete methodology transparency</strong>. Every component explained. Every weight published. Every data source cited. Updated daily via automated workflows.
+            </p>
+            <p>
+                First Gold, then Stocks, then Crypto, then Bonds. Once all four were live, I realized I had something unique: a <strong>Market Sentiment Indicator</strong> — the simple average of all four indices — showing the overall mood across asset classes at a glance. That's the core insight behind OnOff.Markets.
+            </p>
+            <p>
+                <strong>No subscriptions. No paywalls. No proprietary secrets.</strong> Just transparent quantitative analysis, updated every morning at 04:07 UTC.
+            </p>
+
+            <h3>Who's behind this?</h3>
+            <p>
+                I'm <strong>Jonathan</strong>, a self-taught developer based near Paris. I have a day job outside finance, and I spend my free time building things: music, vintage computers, and this site.
+            </p>
+            <p>
+                I'm more creative than engineer, more curious than specialist. OnOff.Markets exists because I wanted transparent market sentiment tools, couldn't find any, so I learned to build them myself.
+            </p>
+        </div>
+
+        <!-- What We Built -->
+        <div class="section" id="what-is">
+            <h2>What is Fear & Greed?</h2>
+            <p>
+                Markets are driven by two fundamental emotions: <strong>fear</strong> and <strong>greed</strong>. When fear dominates, investors sell, cut risk and look for safety. When greed takes over, they chase gains and take on more risk.
+            </p>
+            <p>
+                Our indices quantify this psychology across four asset classes—Gold (safe haven), Bonds (risk-off), Stocks (growth), and Crypto (speculation)—by analyzing multiple technical and sentiment indicators. Each index scores from 0 to 100:
+            </p>
+            <ul>
+                <li><strong>0-25 (Extreme Fear):</strong> Panic selling, deeply pessimistic positioning</li>
+                <li><strong>26-45 (Fear):</strong> Cautious sentiment, defensive positioning</li>
+                <li><strong>46-55 (Neutral):</strong> Balanced market, no extreme bias</li>
+                <li><strong>56-75 (Greed):</strong> Optimistic sentiment, risk appetite rising</li>
+                <li><strong>76-100 (Extreme Greed):</strong> Euphoria, FOMO, stretched optimism</li>
+            </ul>
+            <p>
+                <strong>Key insight:</strong> Extreme readings are rare — most days, markets sit somewhere in the middle. When an index reaches Extreme Fear or Extreme Greed, it tells you the current mood is unusual by historical standards, and unusual conditions deserve your attention. What happens next varies by asset and by cycle — which is exactly why we built this as a <strong>thermometer of market emotion</strong>, not a buy/sell signal. Knowing the temperature is the point.
+            </p>
+        </div>
+
+        <!-- How Traders Use This -->
+        <div class="section" id="use-cases">
+            <h2>How Traders Use This</h2>
+
+            <div class="component-box gold">
+                <h4>🌡️ Reading Extreme Zones</h4>
+                <p>
+                    <strong>Spotting unusual conditions:</strong> Extreme zones flag abnormal crowd behavior — capitulation-style selling in Extreme Fear, euphoric chasing in Extreme Greed. Many investors use these readings as a prompt to slow down and re-examine their assumptions: when everyone leans the same way, conditions are rarely "normal". How markets resolve from extremes differs by asset and by cycle, so treat the reading as context for your decisions, not as an instruction.
+                </p>
+            </div>
+
+            <div class="component-box stocks">
+                <h4>🛡️ Risk Management</h4>
+                <p>
+                    <strong>Cross-asset monitoring:</strong> Track sentiment across Gold, Bonds, Stocks, and Crypto to identify broader market regime shifts.
+                </p>
+                <p>
+                    <strong>Risk-off pattern:</strong> Gold rising + Stocks/Crypto falling = defensive rotation.<br>
+                    <strong>Risk-on pattern:</strong> Crypto/Stocks rising + Gold falling = risk appetite returning.
+                </p>
+                <p>
+                    Compare the four asset cards side by side, and the market mood strip under the homepage chart, to see these flows day by day.
+                </p>
+            </div>
+
+            <div class="component-box crypto">
+                <h4>🔌 Open Data</h4>
+                <p><strong>Free JSON files, no key, no account, readable from any website:</strong></p>
+                <ul>
+                    <li>Dashboards and bots (today's scores and every component)</li>
+                    <li>Research and backtesting (5 years of daily history per index)</li>
+                    <li>Your own alerts (the files refresh every morning)</li>
+                </ul>
+                <p style="margin-top: 12px;">
+                    <strong>Documentation:</strong> the <a href="https://github.com/applenostalgeek-sketch/gold-fear-greed-index#open-data-free-no-key" style="color: #F7931A; text-decoration: underline;">Open Data section on GitHub</a>. Something missing? Email <a href="mailto:contact@onoff.markets" style="color: #F7931A; text-decoration: underline;">contact@onoff.markets</a>.
+                </p>
+            </div>
+        </div>
+
+        <!-- Data Sources -->
+        <div class="section" id="sources">
+            <h2>Data Sources, Fallbacks & Transparency</h2>
+            <p>All data is sourced from public, free APIs with intelligent fallback mechanisms:</p>
+
+            <h3>Primary Data Sources</h3>
+            <ul>
+                <li><strong>Yahoo Finance (Primary):</strong> All price, volume, and technical data (GLD, GC=F, SPY, RSP, QQQ, XLP, HYG, LQD, TLT, SHY, ^VIX, ^TNX, ^IRX, the dollar index DX-Y.NYB, BTC-USD, ETH-USD)</li>
+                <li><strong>FRED (Federal Reserve):</strong> Treasury yields (DGS2, DGS10) and TIPS real yields (DFII10)</li>
+                <li><strong>CBOE:</strong> VIX volatility index via Yahoo Finance ticker ^VIX</li>
+                <li><strong>Alpha Vantage:</strong> backup source for the published prices when Yahoo fails</li>
+            </ul>
+
+            <h3>Data Reliability & Fallback Strategy</h3>
+            <div class="component-box" style="border-left-color: #4A90E2; margin-top: 16px;">
+                <h4>🔄 When a Source Fails</h4>
+                <p>
+                    Each component has its own data source. When one fails, this is what happens:
+                </p>
+                <ul>
+                    <li><strong>Real rates (Gold and Bonds):</strong> FRED (DFII10) → Yahoo 10-year Treasury yield (^TNX) as an approximation</li>
+                    <li><strong>Bonds yield curve:</strong> FRED (10-year minus 2-year) → Yahoo (^TNX minus ^IRX, a rougher approximation)</li>
+                    <li><strong>Any other component:</strong> if its data cannot be fetched at all, it scores 50 (neutral) for that day and keeps its weight. This is rare, and the day's detail says "Data unavailable".</li>
+                </ul>
+                <p style="margin-top: 12px;">
+                    <strong>Weekends and holidays:</strong> gold, stocks and bonds repeat their last close; crypto trades every day, so its index moves every day.
+                </p>
+            </div>
+
+            <div class="component-box" style="border-left-color: #f59e0b; margin-top: 24px;">
+                <h4>📡 Price Data Protection</h4>
+                <p>
+                    The price shown next to each index comes from Yahoo's Chart API, then Yahoo's Quote API, then Alpha Vantage. If all three fail, the previous day's price is kept rather than a wrong one published. All outputs are sanitized to prevent invalid data from reaching the site.
+                </p>
+            </div>
+
+            <div class="component-box" style="border-left-color: #22c55e; margin-top: 24px;">
+                <h4>🔓 Open Source</h4>
+                <p>
+                    The full calculation code is public under the MIT license: <a href="https://github.com/applenostalgeek-sketch/gold-fear-greed-index" style="color: #22c55e; text-decoration: underline; font-weight: 600;">github.com/applenostalgeek-sketch/gold-fear-greed-index</a>. Every formula on this site can be checked line by line.
+                </p>
+            </div>
+
+            <p style="margin-top: 24px;">
+                <strong>Update Schedule:</strong> All indices updated <strong>daily at 04:07 UTC</strong>, on the previous session's close, via an automated GitHub Actions workflow. Each index keeps 365 days of history in its own file, and 5 years in a separate history file.
+            </p>
+
+            <p style="margin-top: 16px;">
+                <strong>Transparency Commitment:</strong> No proprietary data sources. All calculations are transparent and independently verifiable. Fallback logic documented and testable.
+            </p>
+        </div>
+
+        <!-- FAQ -->
+        <div class="section" id="faq">
+            <h2>Frequently Asked Questions</h2>
+
+            <h3>How accurate is the Fear and Greed Index?</h3>
+            <p>
+                Very accurate at what it's designed for: <strong>measuring current market sentiment from real market data.</strong> Each index tracks its underlying market closely, every component is published, and every weight is documented — you can verify the whole calculation yourself. What these indices do <em>not</em> do is predict what happens next: sentiment describes the present, not the future. They are analytical tools designed to complement—not replace—fundamental analysis and risk management.
+            </p>
+
+            <h3>Why does the index sometimes react slowly to major news?</h3>
+            <p>
+                Most components use 14-day windows to capture sustained sentiment shifts rather than panic reactions. Some faster signals exist (VIX z-score, RSI, crypto volume 7-day), but the overall index typically takes 2-4 days to fully reflect sudden events. This is intentional—we track structural sentiment trends, not headlines. For day trading signals, other tools may be more appropriate.
+            </p>
+
+            <h3>Is this better than CNN's Fear and Greed Index?</h3>
+            <p>
+                CNN's index only covers US stocks. We provide <strong>four separate indices</strong> for Bonds, Gold, Stocks, and Crypto, enabling comprehensive cross-asset sentiment analysis. Our methodology is fully documented and transparent, unlike CNN's proprietary calculations. The Market Sentiment score is the simple average of all four indices — when three out of four markets are in Fear, the composite reflects that reality.
+            </p>
+
+            <h3>Can I access historical data via API?</h3>
+            <p>
+                Yes, freely: no key, no account, and readable from any website. <code>/data/gold-fear-greed.json</code> holds today's score, each component and 365 days of history; <code>/data/history-5y-gold.json</code> holds 5 years of daily scores and prices. The same files exist for bonds, stocks and crypto, updated daily at 04:07 UTC.
+            </p>
+            <p>
+                Values before early 2026 were reconstructed with the same formulas, not published live at the time. Full documentation is in the <a href="https://github.com/applenostalgeek-sketch/gold-fear-greed-index#open-data-free-no-key" style="color: #4A90E2; text-decoration: underline;">Open Data section on GitHub</a>.
+            </p>
+
+            <h3>Why are there different numbers of components for each index?</h3>
+            <p>
+                Each asset class has unique market dynamics requiring tailored indicators:
+            </p>
+            <ul>
+                <li><strong>Gold (6 components):</strong> Safe haven behavior tracked via GLD price momentum (25%), RSI/MA mean-reversion (20%), Gold vs S&amp;P500 safe-haven flow (20%), dollar strength (10%), real rates (10%), and VIX z-score with tanh normalization (15%). Captures flight-to-safety dynamics including cross-asset allocation signals.</li>
+                <li><strong>Bonds (6 components):</strong> Bond market sentiment focuses purely on fixed income indicators—duration risk / TLT demand (30%), yield curve shape (20%), credit quality spreads HYG vs LQD (20%), real yields (15%), bond volatility (10%), and equity vs bonds rotation (5%). Zero overlap with equity markets ensures independent measurement.</li>
+                <li><strong>Stocks (7 components):</strong> Equity sentiment captures price strength (20%), VIX (20%), RSI momentum (15%), market participation (15%), junk bond demand (10%), safe haven demand (10%), and sector rotation (10%). Multi-faceted approach with both technical and cross-asset signals.</li>
+                <li><strong>Crypto (5 components):</strong> 30-day trend context (30%), RSI/MA momentum (20%), Bitcoin dominance vs ETH (20%), volume trend (15%), and volatility (15%). Calibrated for crypto's unique volatility profile with direction-adjusted volume as a price-independent signal.</li>
+            </ul>
+            <p>
+                More components doesn't mean better—it means more relevant. Each index is optimized for its specific market.
+            </p>
+
+            <h3>Can I use this data in my own tools?</h3>
+            <p>
+                Absolutely — all data is open. Common use cases include:
+            </p>
+            <ul>
+                <li><strong>Live dashboards:</strong> Embed current scores via the public JSON endpoints</li>
+                <li><strong>Research &amp; backtesting:</strong> 5 years of daily history per index</li>
+                <li><strong>Alerting &amp; monitoring:</strong> Build your own alerts on zone changes or extremes across four asset classes</li>
+            </ul>
+            <p>
+                Data is accessible via JSON endpoints (e.g., <code>/data/bonds-fear-greed.json</code>), updated daily at 04:07 UTC. One honest note: these indices measure sentiment — they don't tell you when to buy or sell. If you build a strategy on top of them, backtest it thoroughly, and keep in mind that sentiment behaves differently on each asset class.
+            </p>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <h2>Let's Connect</h2>
+            <p>
+                Questions? Feedback? Want to discuss methodology, partnerships, or API early access?
+            </p>
+            <a href="mailto:contact@onoff.markets">contact@onoff.markets</a>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p class="disclaimer">
+                <strong>Disclaimer:</strong> This index is provided for informational purposes only and does not constitute financial advice.
+                Investments carry risks. Consult a financial advisor before making any investment decisions.
+            </p>
+            <p class="credits">
+                Sources: Yahoo Finance, FRED | Updated Daily | <a href="mailto:contact@onoff.markets">Contact</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>updateLogoDots();</script>
+    <script src="alert-signup.js"></script>
+</body>
+</html>
