@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LG19C5SPCF"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-LG19C5SPCF');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fear & Greed Index Today - Daily Market Sentiment | OnOff.Markets</title>
+    <link rel="canonical" href="https://onoff.markets/">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Market sentiment is 37 (fear). Gold 23, Bonds 40, Stocks 48, Crypto 37. Fear &amp; Greed across 4 asset classes, updated daily.">
+    <meta name="keywords" content="market sentiment, fear and greed index, gold sentiment, bonds sentiment, crypto fear greed, stock market sentiment, market fear greed">
+    <meta name="author" content="OnOff.Markets">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onoff.markets/">
+    <meta property="og:title" content="OnOff.Markets - Fear & Greed Index">
+    <meta property="og:description" content="Are investors fearful or greedy? Daily Fear & Greed indices for Gold, Bonds, Stocks and Crypto.">
+    <meta property="og:image" content="https://onoff.markets/og-home.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://onoff.markets/">
+    <meta name="twitter:title" content="OnOff.Markets - Fear & Greed Index">
+    <meta name="twitter:description" content="Are investors fearful or greedy? Daily indices for Gold, Bonds, Stocks and Crypto.">
+    <meta name="twitter:image" content="https://onoff.markets/og-home.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "OnOff.Markets — Fear & Greed Index",
+        "url": "https://onoff.markets",
+        "description": "Market sentiment is 37 (fear). Gold 23, Bonds 40, Stocks 48, Crypto 37. Fear & Greed across 4 asset classes, updated daily.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "dateModified": "2026-12-02",
+        "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+        },
+        "publisher": {
+                "@type": "Organization",
+                "name": "OnOff.Markets",
+                "url": "https://onoff.markets",
+                "logo": "https://onoff.markets/android-chrome-512x512.png"
+        }
+}
+    </script>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0a0a0a">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="chart.css?v=2">
+    <link rel="stylesheet" href="gauge.css">
+
+    <style>
+        /* === HEADER === */
+        .header {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .subtitle a {
+            color: #666;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            transition: color 0.2s;
+        }
+
+        .subtitle a:hover { color: #fff; }
+
+        /* === HERO === */
+        .hero {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-top: 16px;
+        }
+
+        .updated {
+            font-size: 0.7rem;
+            color: #444;
+            margin-top: 6px;
+            font-weight: 400;
+        }
+
+        /* === INSIGHT BOX === */
+        .insight-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-left: 3px solid #fff;
+            padding: 24px 28px;
+            margin: 0 0 32px 0;
+            border-radius: 12px;
+            transition: border-color 1s ease, background-color 1s ease;
+        }
+
+        .insight-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .insight-icon { font-size: 1.1rem; }
+
+        h2.insight-title {
+            font-size: 0.75rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .section-heading {
+            font-size: 0.75rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+        }
+
+        .insight-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #ccc;
+            font-weight: 400;
+        }
+
+        /* === AI CONTEXT (inside insight box) === */
+        .context-section {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .context-label {
+            font-size: 0.75rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+        .context-icon { font-size: 1.1rem; vertical-align: middle; margin-right: 6px; }
+        .context-text { font-size: 0.92rem; color: #aaa; line-height: 1.6; }
+        .context-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 8px; font-size: 0.68rem; color: #444;
+        }
+
+        /* === ASSET CARDS === */
+        .assets {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 0 0 0 0;
+        }
+
+        .asset-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 20px 16px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+        }
+
+        .asset-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .share-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.3;
+            transition: opacity 0.2s ease;
+            color: #888;
+            border-radius: 6px;
+        }
+
+        .asset-card:hover .share-btn {
+            opacity: 1;
+        }
+
+        .share-btn:hover {
+            color: #ccc;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .share-btn svg {
+            width: 13px;
+            height: 13px;
+        }
+
+
+        .asset-name {
+            font-size: 0.7rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        /* Mini circle gauge in each card */
+        .asset-circle-wrap {
+            width: 90px;
+            height: 90px;
+            margin: 6px 0;
+        }
+
+        .asset-circle-wrap svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .mini-outline {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.06);
+            stroke-width: 1.5;
+            transition: stroke 0.8s ease;
+        }
+
+        .mini-score-text {
+            font-family: 'Space Grotesk', -apple-system, sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            fill: #fff;
+        }
+
+        .asset-trend {
+            font-size: 0.7rem;
+            color: #555;
+            margin-top: -2px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .trend-line {
+            color: #555;
+        }
+
+        .asset-label {
+            font-size: 0.65rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .asset-sparkline {
+            height: 32px;
+            width: 100%;
+            margin-top: 2px;
+        }
+
+
+        /* === INLINE CTA === */
+        .cta-section {
+            margin: 40px 0 0 0;
+        }
+
+        .cta-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #eee;
+            margin-bottom: 6px;
+        }
+
+        .cta-sub {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .cta-form input[type="email"] {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .cta-form input[type="email"]:focus {
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .cta-form input[type="email"]::placeholder {
+            color: #555;
+        }
+
+        .cta-form button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            background: #fff;
+            color: #0a0a0a;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+        }
+
+        .cta-form button:hover { opacity: 0.85; }
+        .cta-form button:disabled { opacity: 0.5; cursor: default; }
+
+        .cta-msg {
+            font-size: 0.8rem;
+            margin-top: 12px;
+            min-height: 1.2em;
+        }
+
+        .cta-msg.success { color: #22c55e; }
+        .cta-msg.error { color: #ef4444; }
+
+        .cta-customize-btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #555;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .cta-customize-btn:hover {
+            color: #999;
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+
+
+        /* === CHART === */
+        .history-section {
+            margin: 56px 0;
+        }
+
+        .history-section h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .chart-toggles {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .chart-toggle-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid #1a1a1a;
+            background: transparent;
+            color: #555;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chart-toggle-btn.active {
+            border-color: var(--toggle-color);
+            color: var(--toggle-color);
+            background: color-mix(in srgb, var(--toggle-color) 8%, transparent);
+        }
+
+        .chart-toggle-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--toggle-color);
+            opacity: 0.4;
+        }
+
+        .chart-toggle-btn.active .chart-toggle-dot { opacity: 1; }
+        .mood-key { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0 30px 14px; font-size: 0.7rem; color: #666; }
+        .mood-key i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 7px; vertical-align: 2px; }
+        .mood-key-note { color: #4a4a4a; }
+        .mood-key-title { color: #888; margin-right: -6px; }
+
+        /* === METHODOLOGY === */
+        .methodology-section {
+            margin: 0 0 60px 0;
+        }
+
+        .methodology-section h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .methodology-section p {
+            font-size: 0.9rem;
+            color: #999;
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        .methodology-section h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 24px 0 12px;
+            color: #ddd;
+        }
+
+        .methodology-section ul {
+            margin: 12px 0 12px 28px;
+            color: #999;
+            line-height: 1.8;
+            font-size: 0.9rem;
+        }
+
+        .methodology-section li { margin-bottom: 6px; }
+
+        .formula-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-left: 3px solid #444;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 16px 0;
+        }
+
+        /* === MOBILE === */
+        @media (max-width: 768px) {
+            .tagline { font-size: 0.85rem; }
+            .assets { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .asset-circle-wrap { width: 80px; height: 80px; }
+            .mini-score-text { font-size: 24px; }
+            .insight-box { padding: 18px 20px; }
+            .insight-text { font-size: 0.9rem; }
+            .context-text { font-size: 0.85rem; }
+            .chart-toggles { justify-content: center; }
+            .chart-toggle-btn { font-size: 0.7rem; padding: 5px 10px; }
+            .cta-box { padding: 24px 18px; }
+            .cta-form { flex-direction: column; }
+            .cta-form button { width: 100%; }
+            .cta-customize-btn { margin-top: 8px; font-size: 0.7rem; }
+            .cta-title { font-size: 0.95rem; }
+            .cta-sub { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span>On</span>
+                <span class="logo-dots">●●</span>
+                <span>Off</span>
+                <span class="logo-suffix">.Markets</span>
+            </a>
+
+            <button class="mobile-menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links">
+                <a href="gold.html">Gold</a>
+                <a href="bonds.html">Bonds</a>
+                <a href="stocks.html">Stocks</a>
+                <a href="crypto.html">Crypto</a>
+                <a href="about.html">About</a>
+                <button class="alert-btn">🔔 Alerts</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Market Sentiment</h1>
+            <div class="tagline">Are investors fearful or greedy today?</div>
+            <div class="updated" id="updated">Updated: December 02, 2026</div>
+        </div>
+
+        <!-- Hero Score: Circle Gauge -->
+        <div class="hero">
+            <div class="circle-container" id="circle-container">
+                <svg class="circle-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <clipPath id="circle-clip">
+                            <circle cx="100" cy="100" r="90" />
+                        </clipPath>
+                        <linearGradient id="fill-gradient" x1="0" y1="1" x2="0" y2="0">
+                            <stop offset="0%" id="grad-stop-1" stop-color="#fff" />
+                            <stop offset="100%" id="grad-stop-2" stop-color="#fff" stop-opacity="0.67" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="circle-outline" cx="100" cy="100" r="90" />
+                    <g clip-path="url(#circle-clip)">
+                        <rect x="0" y="0" width="200" height="200" fill="#0a0a14" />
+                        <path id="wave-deep" d="" fill="url(#fill-gradient)" opacity="0.15" />
+                        <path id="wave-mid" d="" fill="url(#fill-gradient)" opacity="0.3" />
+                        <rect id="water-fill" x="0" y="200" width="200" height="200" fill="url(#fill-gradient)" />
+                        <path id="wave" d="" fill="url(#fill-gradient)" opacity="0.6" />
+                    </g>
+                    <text x="100" y="82" class="circle-score-text" id="score" text-anchor="middle" dominant-baseline="central">37</text>
+                    <text id="sentimentArrow" class="circle-arrow" x="138" y="82" text-anchor="start" dominant-baseline="central"></text>
+                    <text x="100" y="107" class="circle-suffix" text-anchor="middle" dominant-baseline="central">/100</text>
+                    <text x="100" y="155" class="circle-label" id="label" text-anchor="middle" dominant-baseline="central">FEAR</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Insight Box -->
+        <div class="insight-box">
+            <div class="insight-header">
+                <span class="insight-icon">💡</span>
+                <h2 class="insight-title">What's happening</h2>
+            </div>
+            <div class="insight-text" id="insight">Tuesday&#x27;s close saw the dollar push to a fresh 104.75 and real 10-year yields hold near 2.78 percent, a combination that hit gold and long bonds simultaneously rather than driving the usual flight to safety. Volatility stayed above its seasonal average, keeping crypto pinned well below its 200-day trend while equities showed firmer breadth despite still-soft price action.</div>
+            <div class="context-section" id="contextBox" style="display:none;">
+                <div class="context-label"><span class="context-icon">📰</span>Context</div>
+                <div class="context-text" id="contextText"></div>
+                <div class="context-footer">
+                    <span class="context-disclaimer">AI-generated daily context. May contain inaccuracies.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Asset Cards with Mini Circles -->
+        <h2 class="section-heading">Asset Breakdown</h2>
+        <div class="assets">
+            <a href="gold.html" class="asset-card">
+                <button class="share-btn" data-asset="gold" data-url="https://onoff.markets/gold.html" data-name="Gold" title="Share">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                </button>
+                <span class="asset-name">Gold</span>
+                <div class="asset-circle-wrap">
+                    <svg viewBox="0 0 100 100">
+                        <defs>
+                            <clipPath id="mini-clip-gold"><circle cx="50" cy="50" r="45"/></clipPath>
+                            <linearGradient id="mini-grad-gold" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0%" class="mini-stop1-gold" stop-color="#fff"/>
+                                <stop offset="100%" class="mini-stop2-gold" stop-color="#fff" stop-opacity="0.5"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="mini-outline" cx="50" cy="50" r="45" id="goldOutline"/>
+                        <g clip-path="url(#mini-clip-gold)">
+                            <rect x="0" y="0" width="100" height="100" fill="#0a0a14"/>
+                            <rect id="goldFill" x="0" y="100" width="100" height="100" fill="url(#mini-grad-gold)"/>
+                            <path id="goldWave" d="" fill="url(#mini-grad-gold)" opacity="0.5"/>
+                        </g>
+                        <text x="50" y="50" class="mini-score-text" id="goldValue" text-anchor="middle" dominant-baseline="central">23</text>
+                    </svg>
+                </div>
+                <div class="asset-trend" id="goldTrend"></div>
+                <div class="asset-label" id="goldLabel">--</div>
+                <canvas class="asset-sparkline" id="goldSparkline"></canvas>
+            </a>
+
+            <a href="bonds.html" class="asset-card">
+                <button class="share-btn" data-asset="bonds" data-url="https://onoff.markets/bonds.html" data-name="Bonds" title="Share">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                </button>
+                <span class="asset-name">Bonds</span>
+                <div class="asset-circle-wrap">
+                    <svg viewBox="0 0 100 100">
+                        <defs>
+                            <clipPath id="mini-clip-bonds"><circle cx="50" cy="50" r="45"/></clipPath>
+                            <linearGradient id="mini-grad-bonds" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0%" class="mini-stop1-bonds" stop-color="#fff"/>
+                                <stop offset="100%" class="mini-stop2-bonds" stop-color="#fff" stop-opacity="0.5"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="mini-outline" cx="50" cy="50" r="45" id="bondsOutline"/>
+                        <g clip-path="url(#mini-clip-bonds)">
+                            <rect x="0" y="0" width="100" height="100" fill="#0a0a14"/>
+                            <rect id="bondsFill" x="0" y="100" width="100" height="100" fill="url(#mini-grad-bonds)"/>
+                            <path id="bondsWave" d="" fill="url(#mini-grad-bonds)" opacity="0.5"/>
+                        </g>
+                        <text x="50" y="50" class="mini-score-text" id="bondsValue" text-anchor="middle" dominant-baseline="central">40</text>
+                    </svg>
+                </div>
+                <div class="asset-trend" id="bondsTrend"></div>
+                <div class="asset-label" id="bondsLabel">--</div>
+                <canvas class="asset-sparkline" id="bondsSparkline"></canvas>
+            </a>
+
+            <a href="stocks.html" class="asset-card">
+                <button class="share-btn" data-asset="stocks" data-url="https://onoff.markets/stocks.html" data-name="Stocks" title="Share">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                </button>
+                <span class="asset-name">Stocks</span>
+                <div class="asset-circle-wrap">
+                    <svg viewBox="0 0 100 100">
+                        <defs>
+                            <clipPath id="mini-clip-stocks"><circle cx="50" cy="50" r="45"/></clipPath>
+                            <linearGradient id="mini-grad-stocks" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0%" class="mini-stop1-stocks" stop-color="#fff"/>
+                                <stop offset="100%" class="mini-stop2-stocks" stop-color="#fff" stop-opacity="0.5"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="mini-outline" cx="50" cy="50" r="45" id="stocksOutline"/>
+                        <g clip-path="url(#mini-clip-stocks)">
+                            <rect x="0" y="0" width="100" height="100" fill="#0a0a14"/>
+                            <rect id="stocksFill" x="0" y="100" width="100" height="100" fill="url(#mini-grad-stocks)"/>
+                            <path id="stocksWave" d="" fill="url(#mini-grad-stocks)" opacity="0.5"/>
+                        </g>
+                        <text x="50" y="50" class="mini-score-text" id="stocksValue" text-anchor="middle" dominant-baseline="central">48</text>
+                    </svg>
+                </div>
+                <div class="asset-trend" id="stocksTrend"></div>
+                <div class="asset-label" id="stocksLabel">--</div>
+                <canvas class="asset-sparkline" id="stocksSparkline"></canvas>
+            </a>
+
+            <a href="crypto.html" class="asset-card">
+                <button class="share-btn" data-asset="crypto" data-url="https://onoff.markets/crypto.html" data-name="Crypto" title="Share">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                </button>
+                <span class="asset-name">Crypto</span>
+                <div class="asset-circle-wrap">
+                    <svg viewBox="0 0 100 100">
+                        <defs>
+                            <clipPath id="mini-clip-crypto"><circle cx="50" cy="50" r="45"/></clipPath>
+                            <linearGradient id="mini-grad-crypto" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0%" class="mini-stop1-crypto" stop-color="#fff"/>
+                                <stop offset="100%" class="mini-stop2-crypto" stop-color="#fff" stop-opacity="0.5"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="mini-outline" cx="50" cy="50" r="45" id="cryptoOutline"/>
+                        <g clip-path="url(#mini-clip-crypto)">
+                            <rect x="0" y="0" width="100" height="100" fill="#0a0a14"/>
+                            <rect id="cryptoFill" x="0" y="100" width="100" height="100" fill="url(#mini-grad-crypto)"/>
+                            <path id="cryptoWave" d="" fill="url(#mini-grad-crypto)" opacity="0.5"/>
+                        </g>
+                        <text x="50" y="50" class="mini-score-text" id="cryptoValue" text-anchor="middle" dominant-baseline="central">37</text>
+                    </svg>
+                </div>
+                <div class="asset-trend" id="cryptoTrend"></div>
+                <div class="asset-label" id="cryptoLabel">--</div>
+                <canvas class="asset-sparkline" id="cryptoSparkline"></canvas>
+            </a>
+        </div>
+
+        <!-- Inline Alert CTA -->
+        <section class="cta-section" id="ctaSection">
+            <div class="cta-box">
+                <div class="cta-text">
+                    <div class="cta-title">Get notified when markets shift</div>
+                    <div class="cta-sub">When a market swings sharply or hits a new 6-month high or low. A few emails a month, never spam.</div>
+                </div>
+                <form class="cta-form" id="ctaForm">
+                    <input type="email" id="ctaEmail" placeholder="your@email.com" autocomplete="email" required>
+                    <button type="submit" id="ctaSubmit">Subscribe</button>
+                </form>
+                <div class="cta-msg" id="ctaMsg"></div>
+                <button class="cta-customize-btn" id="ctaCustomize">Customize your alerts</button>
+            </div>
+        </section>
+
+        <!-- Historical Chart -->
+        <section class="history-section">
+            <h2>Historical Trend</h2>
+            <div class="chart-wrapper">
+                <div class="chart-toolbar">
+                    <div class="chart-toggles">
+                        <button class="chart-toggle-btn active" data-series="sentiment" style="--toggle-color: #ffffff;">
+                            <span class="chart-toggle-dot"></span> Sentiment
+                        </button>
+                        <button class="chart-toggle-btn active" data-series="gold" style="--toggle-color: #FFD700;">
+                            <span class="chart-toggle-dot"></span> Gold
+                        </button>
+                        <button class="chart-toggle-btn active" data-series="bonds" style="--toggle-color: #10b981;">
+                            <span class="chart-toggle-dot"></span> Bonds
+                        </button>
+                        <button class="chart-toggle-btn active" data-series="stocks" style="--toggle-color: #4A90E2;">
+                            <span class="chart-toggle-dot"></span> Stocks
+                        </button>
+                        <button class="chart-toggle-btn active" data-series="crypto" style="--toggle-color: #F7931A;">
+                            <span class="chart-toggle-dot"></span> Crypto
+                        </button>
+                    </div>
+                    <div class="period-selector">
+                        <button class="period-btn" data-period="30">30D</button>
+                        <button class="period-btn active" data-period="90">90D</button>
+                        <button class="period-btn" data-period="365">1Y</button>
+                        <button class="period-btn" data-period="1095">3Y</button>
+                        <button class="chart-expand-btn" id="chartExpand" aria-label="Expand chart" title="Expand">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button class="chart-close-btn" id="chartClose" aria-label="Close">&times;</button>
+                <div class="chart-canvas-box">
+                    <canvas id="historyChart"></canvas>
+                    <div class="chart-tooltip" id="chartTooltip">
+                        <div class="chart-tooltip-date" id="tooltipDate"></div>
+                        <div id="tooltipRows"></div>
+                    </div>
+                </div>
+                <div class="mood-key">
+                    <span class="mood-key-title">Market mood:</span>
+                    <span><i style="background:#4A90E2"></i>Offense</span>
+                    <span><i style="background:#FFD700"></i>Defense</span>
+                    <span><i style="background:#9aa0ad"></i>Neither</span>
+                    <span class="mood-key-note">5-day average · paler = close to switching</span>
+                </div>
+                <div class="chart-rotate-hint">Rotate your phone for more width</div>
+            </div>
+        </section>
+
+        <!-- How the Sentiment Score is Calculated -->
+        <section class="methodology-section">
+            <h2>How the Sentiment Score is Calculated</h2>
+            <p>
+                The score above is the simple average of our four Fear &amp; Greed indices — Gold, Stocks, Crypto, and Bonds. When most markets are fearful, the composite reflects it. When optimism is broad, it shows.
+            </p>
+
+            <h3>Formula</h3>
+            <div class="formula-box">
+                <p style="font-family: 'Courier New', monospace; font-size: 0.95rem; color: #ccc; margin: 0; line-height: 2;">
+                    Market Sentiment = (Gold + Stocks + Crypto + Bonds) / 4
+                </p>
+            </div>
+            <p>
+                The simple average of all four indices. Below 50, fear dominates across markets. Above 50, optimism prevails. When three out of four markets are in Fear, the composite reflects that reality — no single asset can mask broad market stress.
+            </p>
+
+            <h3>Interpretation</h3>
+            <ul>
+                <li><strong>0-25 (Extreme Fear):</strong> Broad distress across all asset classes — rare</li>
+                <li><strong>26-45 (Fear):</strong> Negative sentiment dominates — most markets under pressure, investors cautious</li>
+                <li><strong>46-55 (Neutral):</strong> No strong conviction — markets balanced, waiting for a clearer signal</li>
+                <li><strong>56-75 (Greed):</strong> Broad optimism — most markets showing positive sentiment and risk appetite</li>
+                <li><strong>76-100 (Extreme Greed):</strong> Euphoric sentiment across asset classes — broad FOMO, potential warning sign</li>
+            </ul>
+
+            <p style="font-size: 0.85rem; color: #666; margin-top: 20px;">
+                Each individual index has its own methodology — see <a href="gold.html" style="color: #FFD700;">Gold</a>, <a href="bonds.html" style="color: #10b981;">Bonds</a>, <a href="stocks.html" style="color: #4A90E2;">Stocks</a>, <a href="crypto.html" style="color: #F7931A;">Crypto</a>. Full details on the <a href="about.html" style="color: #999;">About page</a>.
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p class="disclaimer">
+                <strong>Disclaimer:</strong> This index is provided for informational purposes only and does not constitute financial advice.
+                Investments carry risks. Consult a financial advisor before making any investment decisions.
+            </p>
+            <p class="credits">
+                Sources: Yahoo Finance, FRED | Updated Daily | <a href="mailto:contact@onoff.markets">Contact</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        let gold, stocks, crypto, bonds;
+        let history5y = null;   // full-calendar series, shared by the percentile and the chart
+
+        async function loadData() {
+            try {
+                const [goldRes, stocksRes, cryptoRes, bondsRes,
+                       gold5yRes, stocks5yRes, crypto5yRes, bonds5yRes] = await Promise.all([
+                    fetch('data/gold-fear-greed.json'),
+                    fetch('data/stocks-fear-greed.json'),
+                    fetch('data/crypto-fear-greed.json'),
+                    fetch('data/bonds-fear-greed.json'),
+                    fetch('data/history-5y-gold.json').catch(() => null),
+                    fetch('data/history-5y-stocks.json').catch(() => null),
+                    fetch('data/history-5y-crypto.json').catch(() => null),
+                    fetch('data/history-5y-bonds.json').catch(() => null)
+                ]);
+
+                gold = await goldRes.json();
+                stocks = await stocksRes.json();
+                crypto = await cryptoRes.json();
+                bonds = await bondsRes.json();
+
+                // Compute composite 5Y percentile
+                let composite5yPct = null;
+                try {
+                    const h5y = await Promise.all([gold5yRes, stocks5yRes, crypto5yRes, bonds5yRes].map(r => r && r.ok ? r.json() : null));
+                    history5y = { gold: h5y[0], stocks: h5y[1], crypto: h5y[2], bonds: h5y[3] };
+                    if (h5y.every(d => d && d.history && d.history.length >= 100)) {
+                        const maps = h5y.map(d => Object.fromEntries(d.history.map(e => [e.date, e.score])));
+                        const commonDates = Object.keys(maps[0]).filter(dt => maps.every(m => m[dt] != null));
+                        if (commonDates.length >= 100) {
+                            const composites = commonDates.map(dt => maps.reduce((sum, m) => sum + m[dt], 0) / 4);
+                            const current = (gold.score + stocks.score + crypto.score + bonds.score) / 4;
+                            const below = composites.filter(s => s < current).length;
+                            composite5yPct = Math.round(below / composites.length * 100);
+                        }
+                    }
+                } catch (e) { /* silent fail */ }
+
+                updateUI(gold, stocks, crypto, bonds, composite5yPct);
+                updateHistoryChart(90);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+
+        function getTrendArrow(history) {
+            if (!history || history.length < 2) return '';
+            const sorted = [...history].sort((a, b) => new Date(b.date) - new Date(a.date));
+            const today = sorted[0].score;
+            const yesterday = sorted[1].score;
+            const diff = today - yesterday;
+            if (diff > 2) return '↑';
+            if (diff < -2) return '↓';
+            return '→';
+        }
+
+        function drawSparkline(canvasId, history, color) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas || !history || history.length < 2) return;
+            const ctx = canvas.getContext('2d');
+            const sorted = [...history].sort((a, b) => new Date(a.date) - new Date(b.date)).slice(-14);
+            canvas.width = canvas.offsetWidth * 2;
+            canvas.height = canvas.offsetHeight * 2;
+            ctx.scale(2, 2);
+            const w = canvas.offsetWidth;
+            const h = canvas.offsetHeight;
+            const pad = 2;
+            const scores = sorted.map(s => s.score);
+            const min = Math.min(...scores) - 5;
+            const max = Math.max(...scores) + 5;
+            const range = max - min || 1;
+
+            // Gradient fill
+            const gradient = ctx.createLinearGradient(0, 0, 0, h);
+            gradient.addColorStop(0, color + '20');
+            gradient.addColorStop(1, color + '00');
+            ctx.beginPath();
+            scores.forEach((s, i) => {
+                const x = pad + (i / (scores.length - 1)) * (w - pad * 2);
+                const y = pad + (1 - (s - min) / range) * (h - pad * 2);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            const lastX = pad + (w - pad * 2);
+            ctx.lineTo(lastX, h);
+            ctx.lineTo(pad, h);
+            ctx.closePath();
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // Stroke line
+            ctx.beginPath();
+            scores.forEach((s, i) => {
+                const x = pad + (i / (scores.length - 1)) * (w - pad * 2);
+                const y = pad + (1 - (s - min) / range) * (h - pad * 2);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // End dot
+            const lastScore = scores[scores.length - 1];
+            const dotX = pad + (w - pad * 2);
+            const dotY = pad + (1 - (lastScore - min) / range) * (h - pad * 2);
+            ctx.beginPath();
+            ctx.arc(dotX, dotY, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+        }
+
+        function updateUI(gold, stocks, crypto, bonds, composite5yPct) {
+            // Market Sentiment — simple average of all 4 indices
+            const position = (gold.score + stocks.score + crypto.score + bonds.score) / 4;
+
+            // Update score with trend arrow
+            const scoreEl = document.getElementById('score');
+            // Calculate yesterday's sentiment for trend arrow
+            let sentimentArrow = '';
+            const allHistories = [gold.history, stocks.history, crypto.history, bonds.history];
+            if (allHistories.every(h => h && h.length >= 2)) {
+                const dateMap = {};
+                [gold, stocks, crypto, bonds].forEach((asset, idx) => {
+                    const sorted = [...asset.history].sort((a, b) => new Date(b.date) - new Date(a.date));
+                    const key = ['gold','stocks','crypto','bonds'][idx];
+                    sorted.slice(0, 2).forEach(p => {
+                        if (!dateMap[p.date]) dateMap[p.date] = {};
+                        dateMap[p.date][key] = p.score;
+                    });
+                });
+                const dates = Object.keys(dateMap).sort().reverse();
+                const todayData = dateMap[dates[0]];
+                const yesterdayData = dateMap[dates[1]];
+                if (todayData && yesterdayData && todayData.gold != null && todayData.stocks != null && todayData.crypto != null && todayData.bonds != null && yesterdayData.gold != null && yesterdayData.stocks != null && yesterdayData.crypto != null && yesterdayData.bonds != null) {
+                    const yesterdayPosition = (yesterdayData.gold + yesterdayData.stocks + yesterdayData.crypto + yesterdayData.bonds) / 4;
+                    const diff = position - yesterdayPosition;
+                    if (diff > 2) sentimentArrow = '↑';
+                    else if (diff < -2) sentimentArrow = '↓';
+                    else sentimentArrow = '→';
+                }
+            }
+            scoreEl.textContent = Math.round(position);
+
+            // Sentiment trend arrow — position dynamically after score
+            const arrowEl = document.getElementById('sentimentArrow');
+            if (arrowEl && sentimentArrow) {
+                arrowEl.textContent = sentimentArrow;
+                const scoreWidth = scoreEl.getComputedTextLength ? scoreEl.getComputedTextLength() : 60;
+                arrowEl.setAttribute('x', 100 + scoreWidth / 2 + 6);
+            }
+
+            // Rounded score for all label/color decisions (matches displayed value)
+            const rounded = Math.round(position);
+
+            // Update logo dots
+            const logoDots = document.querySelector('.logo-dots');
+            let dotsColor;
+            if (rounded <= 25) dotsColor = "#ef4444";
+            else if (rounded <= 45) dotsColor = "#f59e0b";
+            else if (rounded <= 55) dotsColor = "#ffffff";
+            else if (rounded <= 75) dotsColor = "#22c55e";
+            else dotsColor = "#06b6d4";
+            if (logoDots) logoDots.style.color = dotsColor;
+
+            // Timestamp
+            if (crypto.timestamp) {
+                const date = new Date(crypto.timestamp);
+                // Shown in UTC with the zone written: in the visitor's own zone, New York read
+                // 'Nov 23, 11:10 PM' for the Nov 24 run, as if the data were a day old.
+                const timeText = 'Updated: ' + date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) + ' \u00b7 ' + date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
+                document.getElementById('updated').textContent = timeText;
+            }
+
+            // Labels & colors (same 5-zone system)
+            let label, color, glow;
+            if (rounded <= 25) {
+                label = "EXTREME FEAR"; color = "#ef4444"; glow = "glow-red";
+            } else if (rounded <= 45) {
+                label = "FEAR"; color = "#f59e0b"; glow = "glow-orange";
+            } else if (rounded <= 55) {
+                label = "NEUTRAL"; color = "#ffffff"; glow = "glow-white";
+            } else if (rounded <= 75) {
+                label = "GREED"; color = "#22c55e"; glow = "glow-green";
+            } else {
+                label = "EXTREME GREED"; color = "#06b6d4"; glow = "glow-cyan";
+            }
+
+            // Update circle fill
+            const CIRCLE_TOP = 10, CIRCLE_BOTTOM = 190, CIRCLE_RANGE = 180;
+            circleTargetFillY = CIRCLE_BOTTOM - (position / 100) * CIRCLE_RANGE;
+            document.getElementById('grad-stop-1').setAttribute('stop-color', color);
+            document.getElementById('grad-stop-2').setAttribute('stop-color', color);
+            document.querySelector('.circle-outline').style.stroke = color;
+            document.querySelector('.circle-outline').style.strokeOpacity = 0.25;
+            document.getElementById('circle-container').className = 'circle-container ' + glow;
+            scoreEl.style.fill = rounded > 50 ? '#fff' : '#f0f0f5';
+
+            document.getElementById('label').textContent = label;
+
+            // Insight box styling
+            const insightBox = document.querySelector('.insight-box');
+            insightBox.style.borderLeftColor = color;
+            const r = parseInt(color.slice(1,3), 16);
+            const g = parseInt(color.slice(3,5), 16);
+            const b = parseInt(color.slice(5,7), 16);
+            insightBox.style.backgroundColor = `rgba(${r}, ${g}, ${b}, 0.07)`;
+
+            // Insight text — data-driven from scores and history
+            const assets = [
+                { name: 'Gold', score: gold.score, history: gold.history || [] },
+                { name: 'Stocks', score: stocks.score, history: stocks.history || [] },
+                { name: 'Crypto', score: crypto.score, history: crypto.history || [] },
+                { name: 'Bonds', score: bonds.score, history: bonds.history || [] }
+            ];
+            const highest = assets.reduce((a, b) => a.score > b.score ? a : b);
+            const lowest = assets.reduce((a, b) => a.score < b.score ? a : b);
+            const gap = Math.round(highest.score - lowest.score);
+
+            // Compute deltas
+            assets.forEach(a => {
+                a.delta1d = a.history.length > 1 ? Math.round(a.score - a.history[1].score) : 0;
+                a.delta7d = a.history.length > 6 ? Math.round(a.score - a.history[6].score) : 0;
+            });
+            const biggestDaily = assets.reduce((a, b) => Math.abs(a.delta1d) > Math.abs(b.delta1d) ? a : b);
+            const biggestWeekly = assets.reduce((a, b) => Math.abs(a.delta7d) > Math.abs(b.delta7d) ? a : b);
+
+            // Zone grouping
+            const getLabel = s => s <= 25 ? 'Extreme Fear' : s <= 45 ? 'Fear' : s <= 55 ? 'Neutral' : s <= 75 ? 'Greed' : 'Extreme Greed';
+            const fearAssets = assets.filter(a => Math.round(a.score) <= 45);
+            const greedAssets = assets.filter(a => Math.round(a.score) >= 55);
+            const neutralAssets = assets.filter(a => Math.round(a.score) > 45 && Math.round(a.score) < 55);
+
+            let insight = '';
+
+            // Primary phrase: risk-on/risk-off narrative + convergence
+            const strongRiskOff = bonds.score > 60 || gold.score > 60;
+            const strongRiskOn = stocks.score > 60 || crypto.score > 60;
+
+            if (fearAssets.length === 4) {
+                insight = 'All four markets are aligned in Fear — a rare signal of broad risk aversion across asset classes.';
+            } else if (fearAssets.length === 3) {
+                const outlier = assets.find(a => a.score >= 46);
+                insight = outlier
+                    ? `Three markets in Fear — broad risk aversion. Only ${outlier.name} is holding up.`
+                    : `Three markets are in Fear — broad selling pressure across asset classes.`;
+            } else if (greedAssets.length === 4) {
+                insight = 'All four markets are showing Greed — broad optimism across asset classes.';
+            } else if (greedAssets.length === 3) {
+                const outlier = assets.find(a => a.score < 55);
+                insight = outlier
+                    ? `Three markets in Greed — broad risk appetite. Only ${outlier.name} is lagging.`
+                    : `Three markets are showing Greed — strong optimism across asset classes.`;
+            } else if (rounded <= 25) {
+                insight = `Markets are in full panic mode. ${lowest.name} faces the heaviest selling pressure, while ${highest.name} is the most sought-after asset right now.`;
+            } else if (rounded <= 45) {
+                if (strongRiskOff) {
+                    insight = `Investors are playing it safe. ${highest.name} is attracting the most interest, while ${lowest.name} faces the heaviest selling pressure.`;
+                } else {
+                    insight = `Caution is the dominant mood. ${lowest.name} is under the most pressure while ${highest.name} holds relatively better.`;
+                }
+            } else if (rounded <= 55) {
+                const allNeutral = neutralAssets.length === 4;
+                if (allNeutral) {
+                    insight = 'No strong conviction in any direction. All four markets are near neutral — investors are waiting for a clearer signal.';
+                } else {
+                    insight = `Mixed signals. ${highest.name} leads with the most buying interest while ${lowest.name} faces the most pressure.`;
+                }
+            } else if (rounded <= 75) {
+                if (strongRiskOn) {
+                    insight = `Risk appetite is growing. ${highest.name} is attracting the most confidence, while ${lowest.name} is losing interest.`;
+                } else {
+                    insight = `Optimism is building slowly. ${highest.name} leads the way, though the shift toward risk is gradual.`;
+                }
+            } else {
+                const euphoria = crypto.score > 75 && stocks.score > 75;
+                if (euphoria) {
+                    insight = `Full euphoria mode. ${highest.name} is seeing the most aggressive buying while ${lowest.name} is being ignored.`;
+                } else {
+                    insight = `Strong risk appetite across markets. ${highest.name} is attracting the heaviest buying interest while ${lowest.name} is being neglected.`;
+                }
+            }
+
+            // Add biggest mover if significant
+            if (Math.abs(biggestDaily.delta1d) >= 5) {
+                const verb = biggestDaily.delta1d > 0 ? 'surged' : 'dropped';
+                insight += ` ${biggestDaily.name} ${verb} ${Math.abs(biggestDaily.delta1d)} pts today.`;
+            } else if (Math.abs(biggestWeekly.delta7d) >= 8) {
+                const dir = biggestWeekly.delta7d > 0 ? 'up' : 'down';
+                insight += ` ${biggestWeekly.name} ${dir} ${Math.abs(biggestWeekly.delta7d)} pts this week.`;
+            }
+
+            // Add divergence gap if large
+            if (gap >= 25) {
+                insight += ` ${highest.name} and ${lowest.name} are ${gap} points apart.`;
+            }
+
+            // Add 5Y percentile context only when historically significant
+            if (composite5yPct != null) {
+                let pctText = null;
+                if (composite5yPct <= 10) pctText = 'Sentiment is near 5-year lows.';
+                else if (composite5yPct <= 15) pctText = 'Sentiment is historically low.';
+                else if (composite5yPct >= 90) pctText = 'Sentiment is near 5-year highs.';
+                else if (composite5yPct >= 85) pctText = 'Sentiment is historically high.';
+                if (pctText) insight += ' ' + pctText;
+            }
+
+            document.getElementById('insight').textContent = insight;
+
+            // AI Context [Beta]
+            fetch('data/market-summary.json')
+                .then(r => r.json())
+                .then(data => {
+                    if (data.summary && data.summary.length > 20) {
+                        document.getElementById('contextText').textContent = data.summary;
+                        document.getElementById('contextBox').style.display = 'block';
+                    }
+                })
+                .catch(() => {}); // Silent fail — context is optional
+
+            // Update asset cards with mini circles
+            function updateCard(prefix, assetData, assetKey) {
+                const score = Math.round(assetData.score);
+                const c = getColor(score);
+
+                // Score text inside mini circle
+                document.getElementById(prefix + 'Value').textContent = score;
+                document.getElementById(prefix + 'Value').style.fill = score > 50 ? '#fff' : '#f0f0f5';
+
+                // Mini circle fill level (circle: top=5, bottom=95, range=90)
+                const fillY = 95 - (assetData.score / 100) * 90;
+                const fillEl = document.getElementById(prefix + 'Fill');
+                if (fillEl) {
+                    fillEl.setAttribute('y', fillY);
+                    fillEl.style.transition = 'y 1s cubic-bezier(0.4, 0, 0.2, 1)';
+                }
+
+                // Mini circle gradient color
+                document.querySelectorAll('.mini-stop1-' + prefix).forEach(el => el.setAttribute('stop-color', c));
+                document.querySelectorAll('.mini-stop2-' + prefix).forEach(el => el.setAttribute('stop-color', c));
+
+                // Mini circle outline
+                const outline = document.getElementById(prefix + 'Outline');
+                if (outline) {
+                    outline.style.stroke = c;
+                    outline.style.strokeOpacity = 0.2;
+                }
+
+                // Trend arrow
+                const arrow = getTrendArrow(assetData.history);
+                const trendEl = document.getElementById(prefix + 'Trend');
+                if (trendEl && arrow) {
+                    trendEl.textContent = arrow + ' ' + assetData.label;
+                } else if (trendEl) {
+                    trendEl.textContent = assetData.label;
+                }
+
+                document.getElementById(prefix + 'Label').style.display = 'none';
+                drawSparkline(prefix + 'Sparkline', assetData.history, c);
+
+                // Store fill Y for wave animation
+                miniCircleFills[prefix] = 95 - (assetData.score / 100) * 90;
+            }
+
+            updateCard('gold', gold, 'gold');
+            updateCard('bonds', bonds, 'bonds');
+            updateCard('stocks', stocks, 'stocks');
+            updateCard('crypto', crypto, 'crypto');
+        }
+
+        // ========== CIRCLE WAVE ANIMATION ==========
+        let circleWaveOffset = 0;
+        let circleTargetFillY = 200;
+        let circleCurrentFillY = 200;
+        const miniCircleFills = { gold: 100, bonds: 100, stocks: 100, crypto: 100 };
+        const miniCircleCurrent = { gold: 100, bonds: 100, stocks: 100, crypto: 100 };
+
+        function buildWave(baseY, amp, freq, offset, maxY) {
+            maxY = maxY || 200;
+            let d = `M 0 ${baseY}`;
+            for (let x = 0; x <= maxY; x += 5) {
+                d += ` L ${x} ${baseY + Math.sin((x / freq) + offset) * amp}`;
+            }
+            return d + ` L ${maxY} ${maxY} L 0 ${maxY} Z`;
+        }
+
+        function animateCircle() {
+            circleWaveOffset += 0.03;
+            circleCurrentFillY += (circleTargetFillY - circleCurrentFillY) * 0.04;
+            const y = circleCurrentFillY;
+            const t = circleWaveOffset;
+
+            // Hero circle: 3 layers
+            const wave = document.getElementById('wave');
+            if (wave) wave.setAttribute('d', buildWave(y, 3, 30, t));
+            const mid = document.getElementById('wave-mid');
+            if (mid) mid.setAttribute('d', buildWave(y + 6, 4, 45, t * 0.7 + 2));
+            const deep = document.getElementById('wave-deep');
+            if (deep) deep.setAttribute('d', buildWave(y + 14, 5, 60, t * 0.4 + 4.5));
+
+            // Mini circles: single gentle wave each (viewBox 0-100)
+            ['gold', 'bonds', 'stocks', 'crypto'].forEach((key, i) => {
+                miniCircleCurrent[key] += (miniCircleFills[key] - miniCircleCurrent[key]) * 0.04;
+                const waveEl = document.getElementById(key + 'Wave');
+                if (waveEl) {
+                    const my = miniCircleCurrent[key];
+                    // Each mini circle gets a slightly phase-shifted wave
+                    let d = `M 0 ${my}`;
+                    for (let x = 0; x <= 100; x += 4) {
+                        d += ` L ${x} ${my + Math.sin((x / 15) + t * 0.8 + i * 1.5) * 2}`;
+                    }
+                    d += ' L 100 100 L 0 100 Z';
+                    waveEl.setAttribute('d', d);
+                }
+            });
+
+            requestAnimationFrame(animateCircle);
+        }
+        animateCircle();
+
+        loadData();
+
+        // ========== CHART (rebuilt from scratch) ==========
+        let currentPeriod = 30;
+        let chartData = {}; // stored for tooltip access
+
+        const seriesConfig = {
+            sentiment: { color: '#ffffff', width: 3, label: 'Sentiment' },
+            gold:      { color: '#FFD700', width: 1.5, label: 'Gold' },
+            bonds:     { color: '#10b981', width: 1.5, label: 'Bonds' },
+            stocks:    { color: '#4A90E2', width: 1.5, label: 'Stocks' },
+            crypto:    { color: '#F7931A', width: 1.5, label: 'Crypto' }
+        };
+
+        function isSeriesVisible(name) {
+            const btn = document.querySelector(`.chart-toggle-btn[data-series="${name}"]`);
+            return btn && btn.classList.contains('active');
+        }
+
+        // One series per asset for every period: the 5Y files (already fetched for
+        // the percentile) hold a published value for all 1826 calendar days, and
+        // the 1Y file is laid on top since it is the released record. Reading a
+        // single source means 90D and 5Y can never disagree about a given date.
+        const longSeriesCache = {};
+        function longSeries(key, short, long) {
+            if (!longSeriesCache[key]) {
+                const byDate = new Map();
+                (long?.history || []).forEach(r => byDate.set(r.date, r));
+                (short?.history || []).forEach(r => byDate.set(r.date, r));
+                longSeriesCache[key] = [...byDate.keys()].sort().map(d => byDate.get(d));
+            }
+            return longSeriesCache[key];
+        }
+
+        // Offense / defense: stocks+crypto vs gold, 5-day averages over trading days
+        // (the stocks price moved), carried over weekends and holidays. clarity =
+        // points to the nearest divider (50 on either axis): over 5 years half the
+        // days sit under 5 points, so the strip pales instead of pretending.
+        const MOOD = {
+            offense: { color: '#4A90E2', label: 'Playing offense' },
+            defense: { color: '#FFD700', label: 'Playing defense' },
+            buying:  { color: '#9aa0ad', label: 'Buying everything' },
+            selling: { color: '#9aa0ad', label: 'Selling everything' }
+        };
+        function moodByDate() {
+            const S = longSeries('stocks', stocks, history5y?.stocks);
+            const C = new Map(longSeries('crypto', crypto, history5y?.crypto).map(r => [r.date, r.score]));
+            const G = new Map(longSeries('gold', gold, history5y?.gold).map(r => [r.date, r.score]));
+            const out = {}, win = [];
+            let prevPrice = null, last = null;
+            S.forEach(r => {
+                const c = C.get(r.date), g = G.get(r.date);
+                const trading = prevPrice !== null && r.price != null && r.price !== prevPrice;
+                if (r.price != null) prevPrice = r.price;
+                if (trading && c != null && g != null) {
+                    win.push([(r.score + c) / 2, g]);
+                    if (win.length > 5) win.shift();
+                    const risk = win.reduce((a, e) => a + e[0], 0) / win.length;
+                    const gl = win.reduce((a, e) => a + e[1], 0) / win.length;
+                    const key = risk >= 50 ? (gl >= 50 ? 'buying' : 'offense') : (gl >= 50 ? 'defense' : 'selling');
+                    last = { key, clarity: Math.min(Math.abs(risk - 50), Math.abs(gl - 50)) };
+                }
+                if (last) out[r.date] = last;
+            });
+            return out;
+        }
+
+        function prepareChartData(days) {
+            const cutoff = new Date();
+            cutoff.setDate(cutoff.getDate() - days);
+            const cutoffStr = cutoff.toISOString().slice(0, 10);
+            const filterByDate = (h) => (h || []).filter(p => p.date >= cutoffStr);
+
+            const g = filterByDate(longSeries('gold', gold, history5y?.gold));
+            const s = filterByDate(longSeries('stocks', stocks, history5y?.stocks));
+            const c = filterByDate(longSeries('crypto', crypto, history5y?.crypto));
+            const b = filterByDate(longSeries('bonds', bonds, history5y?.bonds));
+
+            // Build unified date map (date -> { gold, stocks, crypto, bonds })
+            const dateMap = {};
+            [g, s, c, b].forEach((arr, idx) => {
+                const key = ['gold','stocks','crypto','bonds'][idx];
+                arr.forEach(p => {
+                    if (!dateMap[p.date]) dateMap[p.date] = {};
+                    dateMap[p.date][key] = p.score;
+                });
+            });
+
+            const dates = Object.keys(dateMap).sort();
+
+            // Compute sentiment for dates where all 4 assets exist
+            dates.forEach(date => {
+                const d = dateMap[date];
+                if (d.gold != null && d.stocks != null && d.crypto != null && d.bonds != null) {
+                    d.sentiment = (d.gold + d.stocks + d.crypto + d.bonds) / 4;
+                }
+            });
+
+            chartData = { dateMap, dates, mood: moodByDate() };
+            return chartData;
+        }
+
+
+        // "Lowest / highest since" line on the Sentiment curve. Drawn when the
+        // composite is the lowest (or highest) it has been for at least 90 days,
+        // and kept 7 days after that record, anchored to the record day.
+        // Measured on 4 years of history: visible on ~21 % of days, so it marks an
+        // event rather than becoming part of the furniture. The search never goes
+        // further back than this chart's longest range (3Y), so the line never
+        // points at a date nobody can see. Describes the past only — no forecast.
+        const RECORD_MIN_DAYS = 90, RECORD_KEEP = 7, RECORD_LIMIT_DAYS = 1095;
+        function recordLimitStart() {
+            const c = new Date();
+            c.setDate(c.getDate() - RECORD_LIMIT_DAYS);
+            return c.toISOString().slice(0, 10);
+        }
+        let recordCache;
+        function sentimentRecord() {
+            if (recordCache !== undefined) return recordCache;
+            const src = { gold, stocks, crypto, bonds };
+            const maps = Object.keys(src).map(k => new Map(longSeries(k, src[k], history5y?.[k]).map(r => [r.date, r.score])));
+            const limit = recordLimitStart();
+            const dates = [...maps[0].keys()].filter(d => d >= limit && maps.every(m => m.has(d))).sort();
+            const comp = dates.map(d => maps.reduce((s, m) => s + m.get(d), 0) / 4);
+            const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+            recordCache = null;
+            for (let i = dates.length - 1; i >= Math.max(0, dates.length - RECORD_KEEP); i--) {
+                for (const low of [true, false]) {
+                    let k = i - 1;
+                    while (k >= 0 && (low ? comp[k] > comp[i] : comp[k] < comp[i])) k--;
+                    const gap = k >= 0 ? days(dates[k], dates[i]) : Infinity;
+                    if (gap >= RECORD_MIN_DAYS) {
+                        recordCache = { date: dates[i], score: comp[i], since: k >= 0 ? dates[k] : null, low };
+                        return recordCache;
+                    }
+                }
+            }
+            return recordCache;
+        }
+        function drawRecord(ctx, data, pad, plotW, plotH) {
+            if (!isSeriesVisible('sentiment')) return;
+            const rec = sentimentRecord();
+            if (!rec) return;
+            const total = data.dates.length;
+            const ri = data.dates.indexOf(rec.date);
+            if (ri < 0) return;
+            const xr = indexToX(ri, total, pad, plotW), y = scoreToY(rec.score, pad, plotH);
+            const ki = rec.since ? data.dates.indexOf(rec.since) : -1;
+            const inRange = ki >= 0;
+            const xk = inRange ? indexToX(ki, total, pad, plotW) : pad.left;
+            const fmt = (d, year) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US',
+                Object.assign({ month: 'short', day: 'numeric', timeZone: 'UTC' }, year ? { year: 'numeric' } : {}));
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.lineWidth = 1.2;
+            ctx.setLineDash([2, 3]);
+            ctx.beginPath(); ctx.moveTo(xk, y); ctx.lineTo(xr, y); ctx.stroke();
+            ctx.setLineDash([]);
+            if (inRange) {
+                ctx.beginPath(); ctx.arc(xk, y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'; ctx.fill();
+            }
+            ctx.beginPath(); ctx.arc(xr, y, 7, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+            const sticky = rec.date !== data.dates[total - 1];   // record kept from an earlier day
+            let word = rec.low ? 'Lowest' : 'Highest';
+            if (sticky) word = word.toLowerCase();
+            let txt = rec.since ? word + ' since ' + fmt(rec.since, true) : word + ' in 3 years';
+            if (sticky) txt = fmt(rec.date) + ' · ' + txt;
+            if (!inRange && data.dates[0] > recordLimitStart()) txt = '← ' + txt;
+            ctx.font = '600 11px -apple-system, BlinkMacSystemFont, sans-serif';
+            const tw = ctx.measureText(txt).width;
+            let tx = (inRange ? xk : pad.left) + 4;
+            if (tx + tw > xr - 12) tx = Math.max(pad.left, xr - 12 - tw);
+            const ty = rec.low ? y + 17 : y - 9;
+            ctx.fillStyle = 'rgba(10, 10, 20, 0.8)';
+            ctx.fillRect(tx - 4, ty - 11, tw + 8, 15);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.textAlign = 'left';
+            ctx.fillText(txt, tx, ty);
+            ctx.restore();
+        }
+
+        function drawChart() {
+            const canvas = document.getElementById('historyChart');
+            const { ctx, w, h, pad, plotW, plotH } = getChartLayout(canvas);
+            const data = chartData;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // 1. Zone bands (full width)
+            zones.forEach(zone => {
+                const yTop = scoreToY(zone.to, pad, plotH);
+                const yBot = scoreToY(zone.from, pad, plotH);
+                ctx.fillStyle = zone.color;
+                ctx.fillRect(pad.left, yTop, plotW, yBot - yTop);
+            });
+
+            // 2. Zone labels on right edge
+            zoneLabels.forEach(zl => {
+                const y = scoreToY(zl.score, pad, plotH) + 4;
+                ctx.fillStyle = zl.color;
+                ctx.font = '10px -apple-system, sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText(zl.text, pad.left + plotW - 6, y);
+            });
+
+            // 3. Subtle horizontal separators at zone boundaries
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+            ctx.lineWidth = 1;
+            [25, 45, 55, 75].forEach(score => {
+                const y = scoreToY(score, pad, plotH);
+                ctx.beginPath();
+                ctx.moveTo(pad.left, y);
+                ctx.lineTo(pad.left + plotW, y);
+                ctx.stroke();
+            });
+
+            // 4. 50 line slightly more visible
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+            ctx.setLineDash([4, 4]);
+            const y50 = scoreToY(50, pad, plotH);
+            ctx.beginPath();
+            ctx.moveTo(pad.left, y50);
+            ctx.lineTo(pad.left + plotW, y50);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // 5. Draw series (assets thin first, then sentiment thick on top)
+            const drawOrder = ['gold', 'bonds', 'stocks', 'crypto', 'sentiment'];
+            const totalDates = data.dates.length;
+            // Five series can share this canvas, so past ~1 point per pixel the four
+            // asset lines thin down and fade while the white composite keeps its
+            // weight: at 5Y you read the overall mood, with the assets as context.
+            // Every point is still drawn — only the pen adapts.
+            const density = totalDates / Math.max(1, plotW);
+            const dense = density > 1.2;
+
+            drawOrder.forEach(name => {
+                if (!isSeriesVisible(name)) return;
+                const cfg = seriesConfig[name];
+                const isComposite = name === 'sentiment';
+
+                ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = isComposite ? cfg.color : cfg.color + (dense ? '99' : 'CC');
+                ctx.lineWidth = isComposite
+                    ? (density > 3 ? 2 : cfg.width)
+                    : (density > 3 ? 0.9 : dense ? 1.1 : cfg.width);
+                ctx.beginPath();
+                const pts = [];
+                data.dates.forEach((date, i) => {
+                    const score = data.dateMap[date]?.[name];
+                    if (score == null) return;
+                    pts.push({ x: indexToX(i, totalDates, pad, plotW), y: scoreToY(score, pad, plotH) });
+                });
+                if (!pts.length) return;
+                let lastX = pts[pts.length - 1].x, lastY = pts[pts.length - 1].y;
+                if (dense || pts.length < 3) {
+                    pts.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y));
+                } else {
+                    // Catmull-Rom as bezier, control points clamped inside each
+                    // segment so smoothing can never invent a peak.
+                    ctx.moveTo(pts[0].x, pts[0].y);
+                    for (let i = 0; i < pts.length - 1; i++) {
+                        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+                        const lo = Math.min(p1.y, p2.y), hi = Math.max(p1.y, p2.y);
+                        const c1y = Math.max(lo, Math.min(hi, p1.y + (p2.y - p0.y) / 6));
+                        const c2y = Math.max(lo, Math.min(hi, p2.y - (p3.y - p1.y) / 6));
+                        ctx.bezierCurveTo(p1.x + (p2.x - p0.x) / 6, c1y, p2.x - (p3.x - p1.x) / 6, c2y, p2.x, p2.y);
+                    }
+                }
+                ctx.stroke();
+
+                // End dot
+                if (lastX != null) {
+                    ctx.beginPath();
+                    ctx.arc(lastX, lastY, name === 'sentiment' ? 4 : 3, 0, Math.PI * 2);
+                    ctx.fillStyle = cfg.color;
+                    ctx.fill();
+                }
+            });
+
+            drawRecord(ctx, data, pad, plotW, plotH);
+
+            // Offense / defense strip, just under the plot.
+            if (data.mood) {
+                const total = data.dates.length;
+                const yS = pad.top + plotH + 5, hS = 5;
+                const step = plotW / Math.max(1, total - 1);
+                data.dates.forEach((date, i) => {
+                    const m = data.mood[date];
+                    if (!m) return;
+                    const x0 = Math.round(Math.max(pad.left, indexToX(i, total, pad, plotW) - step / 2));
+                    const x1 = Math.round(Math.min(pad.left + plotW, indexToX(i, total, pad, plotW) + step / 2));
+                    ctx.globalAlpha = 0.2 + 0.8 * Math.min(1, m.clarity / 10);
+                    ctx.fillStyle = MOOD[m.key].color;
+                    ctx.fillRect(x0, yS, Math.max(1, x1 - x0), hS);
+                });
+                ctx.globalAlpha = 1;
+            }
+
+            // Date labels (horizontal, clean)
+            if (data.dates && data.dates.length > 0) {
+                const total = data.dates.length;
+                const numLabels = Math.min(total, w < 500 ? 4 : 6);
+                ctx.fillStyle = '#555';
+                ctx.font = '10px -apple-system, sans-serif';
+                for (let i = 0; i < numLabels; i++) {
+                    const idx = i === numLabels - 1 ? total - 1 : Math.round(i * (total - 1) / (numLabels - 1));
+                    const x = indexToX(idx, total, pad, plotW);
+                    const date = new Date(data.dates[idx]);
+                    const label = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+                    if (i === 0) ctx.textAlign = 'left';
+                    else if (i === numLabels - 1) ctx.textAlign = 'right';
+                    else ctx.textAlign = 'center';
+                    ctx.fillText(label, x, h - 8);
+                }
+            }
+        }
+
+        // Tooltip
+        function handleChartHover(e) {
+            const canvas = document.getElementById('historyChart');
+            const tooltip = document.getElementById('chartTooltip');
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const x = clientX - rect.left;
+            const box = canvas.parentElement;
+            const pad = { left: 30, right: 30 };
+            const plotW = box.clientWidth - pad.left - pad.right;
+
+            if (!chartData.dates || chartData.dates.length < 2) return;
+
+            const ratio = Math.max(0, Math.min(1, (x - pad.left) / plotW));
+            const idx = Math.round(ratio * (chartData.dates.length - 1));
+            const targetDate = chartData.dates[idx];
+            if (!targetDate) return;
+
+            // Show tooltip
+            const date = new Date(targetDate);
+            document.getElementById('tooltipDate').textContent = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+            let rows = '';
+            ['sentiment', 'gold', 'bonds', 'stocks', 'crypto'].forEach(name => {
+                if (!isSeriesVisible(name)) return;
+                const score = chartData.dateMap[targetDate]?.[name];
+                if (score == null) return;
+                const cfg = seriesConfig[name];
+                rows += `<div class="chart-tooltip-row">
+                    <span class="chart-tooltip-name" style="color:${cfg.color}">${cfg.label}</span>
+                    <span class="chart-tooltip-val" style="color:${cfg.color}">${Math.round(score)}</span>
+                </div>`;
+            });
+            const m = chartData.mood?.[targetDate];
+            if (m) {
+                rows += `<div class="chart-tooltip-row" style="margin-top:6px;padding-top:6px;border-top:1px solid #222">
+                    <span class="chart-tooltip-name" style="color:#aaa">${MOOD[m.key].label}</span>
+                    <span class="chart-tooltip-val" style="color:${MOOD[m.key].color}">●</span>
+                </div>`;
+            }
+            document.getElementById('tooltipRows').innerHTML = rows;
+
+            // Position tooltip (flip side if near right edge)
+            const tooltipLeft = x > rect.width * 0.6 ? 20 : rect.width - 180;
+            tooltip.style.left = tooltipLeft + 'px';
+            tooltip.style.display = 'block';
+
+            // Draw crosshair line
+            drawChart();
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            ctx.save();
+            ctx.scale(1/dpr, 1/dpr);
+            const lineX = (pad.left + ratio * plotW) * dpr;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath();
+            ctx.moveTo(lineX, 16 * dpr);
+            ctx.lineTo(lineX, (box.clientHeight - 28) * dpr);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+        }
+
+        function updateHistoryChart(days) {
+            prepareChartData(days);
+            drawChart();
+        }
+
+        // Expand: five series at 3Y/5Y need pixels more than anything else.
+        // A CSS overlay rather than the Fullscreen API, which iPhone Safari lacks.
+        function setChartExpanded(on) {
+            const wrap = document.querySelector('.chart-wrapper');
+            if (!wrap) return;
+            wrap.classList.toggle('expanded', on);
+            document.body.classList.toggle('chart-locked', on);
+            requestAnimationFrame(drawChart);
+        }
+        const expandBtn = document.getElementById('chartExpand');
+        if (expandBtn) expandBtn.addEventListener('click', () => setChartExpanded(true));
+        const closeBtn = document.getElementById('chartClose');
+        if (closeBtn) closeBtn.addEventListener('click', () => setChartExpanded(false));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setChartExpanded(false); });
+        window.addEventListener('orientationchange', () => setTimeout(drawChart, 250));
+
+        // Toggle buttons
+        document.querySelectorAll('.chart-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('active');
+                drawChart();
+            });
+        });
+
+        // Period buttons
+        document.querySelectorAll('.period-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+                button.classList.add('active');
+                currentPeriod = parseInt(button.dataset.period);
+                updateHistoryChart(currentPeriod);
+            });
+        });
+
+        // Tooltip events
+        const chartCanvas = document.getElementById('historyChart');
+        chartCanvas.addEventListener('mousemove', handleChartHover);
+        chartCanvas.addEventListener('mouseleave', () => { hideTooltip(); drawChart(); });
+        chartCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); handleChartHover(e); }, { passive: false });
+        chartCanvas.addEventListener('touchend', () => { hideTooltip(); drawChart(); });
+
+        // Customize → open alert popup
+        document.getElementById('ctaCustomize').addEventListener('click', function() {
+            document.getElementById('alertOverlay').classList.add('active');
+        });
+
+        // Inline CTA subscribe
+        document.getElementById('ctaForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('ctaEmail').value.trim();
+            const btn = document.getElementById('ctaSubmit');
+            const msg = document.getElementById('ctaMsg');
+            if (!email || !email.includes('@')) {
+                msg.textContent = 'Please enter a valid email.';
+                msg.className = 'cta-msg error';
+                return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'Subscribing...';
+            msg.textContent = '';
+            msg.className = 'cta-msg';
+            try {
+                const res = await fetch('/.netlify/functions/subscribe', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, sentiment: true, gold: true, stocks: true, bonds: true, crypto: true })
+                });
+                if (res.ok) {
+                    msg.textContent = "You're in! You'll receive alerts when sentiment zones change.";
+                    msg.className = 'cta-msg success';
+                    document.getElementById('ctaEmail').value = '';
+                    if (typeof gtag === 'function') gtag('event', 'alert_subscribe', { event_category: 'alerts', event_label: 'all', signup_location: 'home_cta' });
+                } else {
+                    const data = await res.json();
+                    msg.textContent = data.error || 'Something went wrong. Please try again.';
+                    msg.className = 'cta-msg error';
+                }
+            } catch (err) {
+                msg.textContent = 'Network error. Please try again.';
+                msg.className = 'cta-msg error';
+            }
+            btn.disabled = false;
+            btn.textContent = 'Subscribe';
+        });
+
+        // Resize
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => drawChart(), 200);
+        });
+
+        // Share buttons on asset cards — direct share on click
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const url  = this.dataset.url;
+                const name = this.dataset.name;
+                if (navigator.share) {
+                    navigator.share({ title: `${name} Fear & Greed Index`, url });
+                } else {
+                    navigator.clipboard.writeText(url);
+                }
+            });
+        });
+
+    </script>
+    <script src="alert-signup.js"></script>
+</body>
+</html>

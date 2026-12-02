@@ -22,8 +22,26 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 import texts as T  # noqa: E402
+sys.path.insert(0, str(REPO))
+import inject_scores as IS  # noqa: E402  (today's meta description, same wording as before)
 
 LIVE = 'https://onoff.markets/'
+# Parts taken from the old pages (head texts, FAQ, method, bubbles) are read from
+# frozen copies, so the generator never reads its own output once it replaces them.
+SRC = Path(__file__).resolve().parent / 'frozen'
+MODE = {'live': False}   # --live: real addresses, no banner, no noindex, analytics on
+# Every generated page carries this; inject_scores.py leaves such pages alone.
+MARK = '<meta name="generator" content="onoff-pages">'
+ICONS = ('<link rel="icon" type="image/x-icon" href="/favicon.ico">\n'
+         '    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">\n'
+         '    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n'
+         '    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
+         '    <link rel="manifest" href="/site.webmanifest">\n'
+         '    <meta name="theme-color" content="#0a0a0a">\n')
+ANALYTICS = ('<!-- Google Analytics -->\n'
+             '    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LG19C5SPCF"></script>\n'
+             '    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} '
+             "gtag('js', new Date()); gtag('config', 'G-LG19C5SPCF');</script>\n")
 DL_NOTE = ('Scores before 2026 were recalculated afterwards from historical prices, with the same method; '
            'from 2026 on, they are the scores published each morning.')
 
@@ -222,17 +240,29 @@ BANNER_CSS = ('.pv-bar{background:#2a2410;color:#efd078;font:12px var(--mono);te
 
 
 def finish(t):
-    """Preview-only touches: banner, internal links to the preview pages (body only; head keeps live URLs)."""
+    """Head extras on every page (marker, icons; analytics when live). Preview only: banner and links to /preview/."""
+    h = t.index('<meta charset="UTF-8">') + len('<meta charset="UTF-8">')   # the charset stays first in the head
+    t = t[:h] + '\n    ' + (ANALYTICS + '    ' if MODE['live'] else '') + MARK + '\n    ' + ICONS + t[h:]
+    b = t.index('<body')
+    body = t[b:]
+    body = re.sub(r'\b[Ee]xtreme ([Ff])ear\b', 'Extreme Fear', body)
+    body = re.sub(r'\b[Ee]xtreme ([Gg])reed\b', 'Extreme Greed', body)
+    t = t[:b] + body
+    if MODE['live']:
+        head = re.sub(r'<meta name="robots" content="[^"]*noindex[^"]*">\s*', '', t[:b])   # templates carry a preview noindex
+        return head + body
     t = t.replace('</style></head>', BANNER_CSS + '</style></head>', 1)
     b = t.index('<body')
     body = t[b:]
     for a in T.A4 + ['about']:
         body = body.replace(f'href="{LIVE}{a}.html"', f'href="/preview/{a}.html"')
     body = body.replace(f'href="{LIVE}"', 'href="/preview/"')
-    body = re.sub(r'\b[Ee]xtreme ([Ff])ear\b', 'Extreme Fear', body)
-    body = re.sub(r'\b[Ee]xtreme ([Gg])reed\b', 'Extreme Greed', body)
     body = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + BANNER, body, count=1)   # after the rewrite: its link stays live
     return t[:b] + body
+
+
+def set_meta_description(t, text):
+    return re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + H.escape(text) + m.group(2), t, count=1)
 
 
 def head_from_live(t, page_html, extra_ld=None, faq_hook=None):
@@ -276,7 +306,7 @@ def pts(ch):
 # --------------------------------------------------------------------------- asset page
 def build_asset(K, D, P, tpl):
     A = ASSETS[K]; N = A['Name']; t = tpl
-    live = (REPO / f'{K}.html').read_text()
+    live = (SRC / f'{K}.html').read_text()
     cur = D.cur[K]; C = cur['components']; sc = cur['score']; hs = D.hist[K]
     if K != 'gold':
         for a, b in [('#efd078', A['acc']), ('rgba(239,208,120', A['acc_rgba']), ('#79715a', A['ring1']),
@@ -306,7 +336,10 @@ def build_asset(K, D, P, tpl):
                        "text": f"Once a day at 04:07 UTC, on the previous {A['session']} close. The full data is free and public: current score, all {A['ncomp']} components, one year of daily history — plus five years of aligned score-and-price history in open JSON. No key, no signup. " + DL_NOTE}})
         return head.replace(inner, '\n' + json.dumps(ld, indent=2, ensure_ascii=False) + '\n    ')
     t = head_from_live(t, live, None, faq_hook)
-    t = t.replace('<title>', '<meta name="robots" content="noindex">\n    <title>', 1) if 'name="robots"' not in t[:t.index('</head>')] else t
+    if K in IS.ASSET_PAGES:   # today's numbers in the search snippet (gold brings almost all search clicks)
+        t = set_meta_description(t, IS.asset_meta(K, cur)[0])
+    if not MODE['live'] and 'name="robots"' not in t[:t.index('</head>')]:
+        t = t.replace('<title>', '<meta name="robots" content="noindex">\n    <title>', 1)
     # page identity
     if K != 'gold':
         t = rep(t, '<h1>Gold Fear &amp; Greed Index</h1>', f'<h1>{N} Fear &amp; Greed Index</h1>')
@@ -427,9 +460,13 @@ def build_asset(K, D, P, tpl):
 
 # --------------------------------------------------------------------------- home page
 def build_home(D, P, tpl):
-    t = tpl; live = (REPO / 'index.html').read_text()
+    t = tpl; live = (SRC / 'index.html').read_text()
     t = head_from_live(t, live)
-    if 'name="robots"' not in t[:t.index('</head>')]:
+    meta, app = IS.home_meta(round(D.composite), {a: round(D.score[a]) for a in T.A4}, D.run_day.isoformat())
+    t = set_meta_description(t, meta)
+    t = re.sub(r'<script type="application/ld\+json">\s*\{\s*"@context": "https://schema.org",\s*"@type": "WebApplication"[\s\S]*?</script>',
+               lambda m: '<script type="application/ld+json">\n' + json.dumps(app, indent=2, ensure_ascii=False) + '\n</script>', t, count=1)
+    if not MODE['live'] and 'name="robots"' not in t[:t.index('</head>')]:
         t = t.replace('<title>', '<meta name="robots" content="noindex">\n    <title>', 1)
     ser = {a: {d: r['score'] for d, r in D.long[a].items()} for a in T.A4}
     common = sorted(set.intersection(*[set(ser[a]) for a in T.A4]))
@@ -530,15 +567,20 @@ def check_page(name, html, info, D, P):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data', default=str(REPO / 'data')); ap.add_argument('--out', default=str(REPO / 'preview'))
+    ap.add_argument('--data', default=str(REPO / 'data'))
+    ap.add_argument('--out', help='folder for the pages (default: preview/, or the site root with --live)')
+    ap.add_argument('--check', help='where to write the build report (default: <out>/check.json, or data/pages-check.json with --live)')
+    ap.add_argument('--live', action='store_true', help='real pages: no banner, no noindex, links to the real addresses, analytics on')
     a = ap.parse_args()
-    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    MODE['live'] = a.live
+    out = Path(a.out or (REPO if a.live else REPO / 'preview')); out.mkdir(parents=True, exist_ok=True)
+    check = Path(a.check or (REPO / 'data' / 'pages-check.json' if a.live else out / 'check.json'))
     P = Problems(); report = {'built': [], 'problems': P}
     try:
         D = Data(a.data)
     except Exception as e:
         P.add('data', f'cannot read data files: {e}')
-        (out / 'check.json').write_text(json.dumps(report, indent=2)); print(json.dumps(report, indent=2)); return 0
+        check.write_text(json.dumps(report, indent=2)); print(json.dumps(report, indent=2)); return 0
     report['run_day'] = D.run_day.isoformat(); report['scores'] = {k: round(v, 1) for k, v in D.score.items()}
     report['composite'] = round(D.composite, 1)
     if D.run_day > T.CALENDAR_END - dt.timedelta(days=45): P.add('calendar', 'NYSE holiday table ends soon: extend texts.NYSE_HOLIDAYS')
@@ -557,8 +599,8 @@ def main():
                                     'why': re.sub(r'</?b>', '', info.get('why', '')).replace('&amp;', '&')})
         except Exception as e:
             P.add(name, 'build failed: ' + ''.join(traceback.format_exception_only(type(e), e)).strip())
-    (out / 'check.json').write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str))
-    print(f"preview: {len(report['built'])}/6 pages built for {report.get('run_day')}, {len(P)} problem(s)")
+    check.write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str))
+    print(f"{'live' if a.live else 'preview'}: {len(report['built'])}/6 pages built for {report.get('run_day')}, {len(P)} problem(s)")
     for p in P: print('  -', p['page'], ':', p['problem'])
     return 0
 

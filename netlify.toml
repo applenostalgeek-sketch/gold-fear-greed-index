@@ -95,6 +95,13 @@
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data:; frame-ancestors 'none'"
 
 [[headers]]
+  for = "/preview_build/*"
+  [headers.values]
+    # The page generator's templates and frozen copies of the old pages: public
+    # because Netlify publishes the whole repo, never meant as search results.
+    X-Robots-Tag = "noindex"
+
+[[headers]]
   for = "/data/*"
   [headers.values]
     # Crawlable (robots.txt) so Google can render the pages that read it, but

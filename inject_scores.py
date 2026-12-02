@@ -80,10 +80,14 @@ ASSET_METHODS = {
 }
 
 
-def inject_asset_page(asset, date_str):
-    path = Path(f"{asset}.html")
-    content = path.read_text(encoding="utf-8")
-    data = load_json(f"data/{asset}-fear-greed.json")
+# Pages written by preview_build/build_preview.py carry this marker. They already
+# contain today's numbers and their own meta description (built with the
+# functions below), so this script leaves them alone and only updates the sitemap.
+GENERATED = '<meta name="generator" content="onoff-pages">'
+
+
+def asset_meta(asset, data):
+    """(meta description, page sentence) for an asset page, from its data file."""
     score = round(data["score"])
 
     # Weekly change computed exactly as the page's own text does it
@@ -109,6 +113,17 @@ def inject_asset_page(asset, date_str):
     meta_desc = f"{lead} {method[0]} Updated daily."
     if len(meta_desc) > 155:
         meta_desc = f"{lead} {method[1]} Updated daily."
+    return meta_desc, sentence
+
+
+def inject_asset_page(asset, date_str):
+    path = Path(f"{asset}.html")
+    content = path.read_text(encoding="utf-8")
+    if GENERATED in content:
+        print(f"  {path}: written by the page generator, left as is")
+        return
+    meta_desc, sentence = asset_meta(asset, load_json(f"data/{asset}-fear-greed.json"))
+    score = round(load_json(f"data/{asset}-fear-greed.json")["score"])
     content = re.sub(
         r'(<meta name="description" content=")[^"]*(")',
         rf'\g<1>{html.escape(meta_desc)}\2',
@@ -123,9 +138,43 @@ def inject_asset_page(asset, date_str):
     print(f"Injected into {path}: {sentence}")
 
 
+def home_meta(sentiment_score, scores, today_str):
+    """(meta description, WebApplication structured data) for the home page."""
+    label_lower = get_label(sentiment_score).lower()
+    meta_desc = (
+        f"Market sentiment is {sentiment_score} ({label_lower}). "
+        f"Gold {scores['gold']}, Bonds {scores['bonds']}, "
+        f"Stocks {scores['stocks']}, Crypto {scores['crypto']}. "
+        f"Fear & Greed across 4 asset classes, updated daily."
+    )
+    structured = {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "OnOff.Markets \u2014 Fear & Greed Index",
+        "url": "https://onoff.markets",
+        "description": meta_desc,
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "dateModified": today_str,
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "OnOff.Markets",
+            "url": "https://onoff.markets",
+            "logo": "https://onoff.markets/android-chrome-512x512.png"
+        }
+    }
+    return meta_desc, structured
+
+
 def main():
     index_path = Path("index.html")
     content = index_path.read_text(encoding="utf-8")
+    generated_home = GENERATED in content
 
     today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
@@ -160,42 +209,13 @@ def main():
     if len(ai_summary) > 20:
         content = replace_element_content(content, "insight", ai_summary)
 
-    # Inject dynamic meta description with today's scores
-    label_lower = get_label(sentiment_score).lower()
-    meta_desc = (
-        f"Market sentiment is {sentiment_score} ({label_lower}). "
-        f"Gold {assets['gold']['score']}, Bonds {assets['bonds']['score']}, "
-        f"Stocks {assets['stocks']['score']}, Crypto {assets['crypto']['score']}. "
-        f"Fear & Greed across 4 asset classes, updated daily."
-    )
+    meta_desc, structured = home_meta(sentiment_score, {a: assets[a]['score'] for a in assets}, today_str)
     content = re.sub(
         r'(<meta name="description" content=")[^"]*(")',
         rf'\g<1>{html.escape(meta_desc)}\2',
         content, count=1
     )
 
-    # Inject scores into structured data
-    structured = {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "OnOff.Markets \u2014 Fear & Greed Index",
-        "url": "https://onoff.markets",
-        "description": meta_desc,
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "All",
-        "dateModified": today_str,
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "OnOff.Markets",
-            "url": "https://onoff.markets",
-            "logo": "https://onoff.markets/android-chrome-512x512.png"
-        }
-    }
     structured_json = json.dumps(structured, indent=8, ensure_ascii=False)
     content = re.sub(
         r'(<script type="application/ld\+json">)\s*\{[\s\S]*?\}\s*(</script>)',
@@ -203,7 +223,10 @@ def main():
         content, count=1
     )
 
-    index_path.write_text(content, encoding="utf-8")
+    if generated_home:
+        print("  index.html: written by the page generator, left as is")
+    else:
+        index_path.write_text(content, encoding="utf-8")
 
     for asset in ASSET_PAGES:
         inject_asset_page(asset, date_str)
