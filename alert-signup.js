@@ -25,7 +25,7 @@
             </div>
             <div id="alertUnsubView" style="display:none;">
                 <h3>Unsubscribe</h3>
-                <p class="subtitle">Enter your email to unsubscribe from all alerts.</p>
+                <p class="subtitle">Enter your email: we'll send you a link to confirm. Every alert email also has a one-click unsubscribe link.</p>
                 <input type="email" id="alertUnsubEmail" placeholder="your@email.com" autocomplete="email">
                 <button class="alert-submit" id="alertUnsubSubmit">Unsubscribe</button>
                 <p class="alert-message" id="alertUnsubMsg"></p>
@@ -170,7 +170,7 @@
             var data = await res.json();
 
             if (res.ok) {
-                unsubMsg.textContent = 'You\'ve been unsubscribed. You won\'t receive further alerts.';
+                unsubMsg.textContent = data.message || 'If this address is subscribed, we\'ve sent it an email to confirm.';
                 unsubMsg.className = 'alert-message success';
                 unsubEmail.value = '';
             } else {
