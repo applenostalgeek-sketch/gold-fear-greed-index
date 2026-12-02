@@ -27,9 +27,17 @@ const INDEX_WORKFLOW = 'update-index.yml';
 const TWEET_WORKFLOW = 'post-tweet.yml';
 const ASSETS = ['gold', 'stocks', 'bonds', 'crypto'];
 // The pages are written once a morning by preview_build/build_preview.py, each
-// showing its update time (<time class="stamp" datetime="...">). During the
-// redesign test they live under /preview/; at the switch this becomes '/'.
-const PAGES_BASE = '/preview/';
+// showing its update time (<time class="stamp" datetime="...">). site-mode.txt
+// says where: "new" = the real pages at the root, otherwise the /preview/ copies.
+async function pagesBase() {
+  try {
+    const res = await fetch(`${SITE}/site-mode.txt?t=${Date.now()}`, { headers: { 'Cache-Control': 'no-cache' } });
+    if (res.ok && (await res.text()).trim() === 'new') return '/';
+  } catch (err) {
+    console.log(`site-mode.txt unreadable (${err.message}) — checking /preview/`);
+  }
+  return '/preview/';
+}
 const PAGES = ['index.html', 'gold.html', 'stocks.html', 'bonds.html', 'crypto.html'];
 
 const todayUTC = () => new Date().toISOString().slice(0, 10);
@@ -248,6 +256,7 @@ async function check() {
   // re-run would rebuild the same way. Second pass only, so one mail at most.
   if (second) {
     const old = [];
+    const PAGES_BASE = await pagesBase();
     for (const page of PAGES) {
       try {
         const res = await fetch(`${SITE}${PAGES_BASE}${page}?t=${Date.now()}`, { headers: { 'Cache-Control': 'no-cache' } });

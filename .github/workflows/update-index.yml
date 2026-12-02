@@ -178,14 +178,21 @@ jobs:
         run: |
           python inject_scores.py
 
-      - name: Build the redesign preview (preview/, not linked, not indexed)
-        # One-week test of the new design on real data. It only writes preview/
-        # and preview/check.json; if it fails, the run stays green and the site
-        # updates exactly as before.
+      - name: Build the pages (site-mode.txt says which)
+        # site-mode.txt holds "old" or "new" and is the one switch between the
+        # two sites (preview_build/switch.py flips it, both ways).
+        #   old: the old pages stay in place; the new design is built into
+        #        preview/ (not linked, not indexed) with its report in preview/check.json.
+        #   new: the six pages are built at the site root, report in data/pages-check.json.
+        # It can never fail the run; the next step mails the owner if it went wrong.
         continue-on-error: true
         timeout-minutes: 3
         run: |
-          python preview_build/build_preview.py
+          if [ "$(cat site-mode.txt 2>/dev/null)" = "new" ]; then
+            python preview_build/build_preview.py --live
+          else
+            python preview_build/build_preview.py
+          fi
 
       - name: Mail the owner if the pages were not built
         # The build step above can never fail the run, so on its own a broken
@@ -199,20 +206,26 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           WATCHDOG_EMAIL: ${{ secrets.WATCHDOG_EMAIL }}
         run: |
-          python preview_build/report_build.py preview/check.json
+          if [ "$(cat site-mode.txt 2>/dev/null)" = "new" ]; then
+            python preview_build/report_build.py data/pages-check.json
+          else
+            python preview_build/report_build.py preview/check.json
+          fi
 
       - name: Check for changes
         id: git-check
         run: |
-          git diff --exit-code data/gold-fear-greed.json data/stocks-fear-greed.json data/crypto-fear-greed.json data/bonds-fear-greed.json data/previous-labels.json data/previous-scores.json data/etf-shares.json data/history-5y-gold.json data/history-5y-stocks.json data/history-5y-crypto.json data/history-5y-bonds.json data/market-summary.json data/correlations-gold.json data/correlations-stocks.json data/correlations-bonds.json data/correlations-crypto.json og-home.png og-gold.png og-bonds.png og-stocks.png og-crypto.png index.html gold.html sitemap.xml || echo "changed=true" >> $GITHUB_OUTPUT
+          if [ -n "$(git status --porcelain -- data/pages-check.json)" ]; then echo "changed=true" >> $GITHUB_OUTPUT; fi
+          git diff --exit-code data/gold-fear-greed.json data/stocks-fear-greed.json data/crypto-fear-greed.json data/bonds-fear-greed.json data/previous-labels.json data/previous-scores.json data/etf-shares.json data/history-5y-gold.json data/history-5y-stocks.json data/history-5y-crypto.json data/history-5y-bonds.json data/market-summary.json data/correlations-gold.json data/correlations-stocks.json data/correlations-bonds.json data/correlations-crypto.json og-home.png og-gold.png og-bonds.png og-stocks.png og-crypto.png index.html gold.html bonds.html stocks.html crypto.html about.html sitemap.xml || echo "changed=true" >> $GITHUB_OUTPUT
 
       - name: Commit and push changes
         if: steps.git-check.outputs.changed == 'true'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/gold-fear-greed.json data/stocks-fear-greed.json data/crypto-fear-greed.json data/bonds-fear-greed.json data/previous-labels.json data/previous-scores.json data/etf-shares.json data/history-5y-gold.json data/history-5y-stocks.json data/history-5y-crypto.json data/history-5y-bonds.json data/market-summary.json data/correlations-gold.json data/correlations-stocks.json data/correlations-bonds.json data/correlations-crypto.json og-home.png og-gold.png og-bonds.png og-stocks.png og-crypto.png index.html gold.html sitemap.xml
+          git add data/gold-fear-greed.json data/stocks-fear-greed.json data/crypto-fear-greed.json data/bonds-fear-greed.json data/previous-labels.json data/previous-scores.json data/etf-shares.json data/history-5y-gold.json data/history-5y-stocks.json data/history-5y-crypto.json data/history-5y-bonds.json data/market-summary.json data/correlations-gold.json data/correlations-stocks.json data/correlations-bonds.json data/correlations-crypto.json og-home.png og-gold.png og-bonds.png og-stocks.png og-crypto.png index.html gold.html bonds.html stocks.html crypto.html about.html sitemap.xml
           git add preview || true   # the preview never blocks the commit of the real data
+          git add data/pages-check.json 2>/dev/null || true   # exists once the new pages are live
           git commit -m "Update Gold, Stocks, Crypto & Bonds Fear & Greed Indices - $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push
 
