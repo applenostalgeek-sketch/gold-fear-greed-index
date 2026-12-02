@@ -61,7 +61,7 @@ for d in days:
         t=pages.get(a); 
         if not t: continue
         s=sc[a]; z=T.zname(s)
-        g=re.search(r'class="fear(?: xl)?">([^<]+)</h2>',t)
+        g=re.search(r'class="fear(?: xl)?">([^<]+)</(?:h2|p)>',t)
         if not g or g.group(1)!=z: flag('reader zone name', d, a, f'{g and g.group(1)} vs {z}')
         if f'style="--zc:{T.zcolor(s)}"' not in t: flag('reader zone colour', d, a, '')
         if f'>{round(s)}</text>' not in t: flag('gauge score', d, a, '')
@@ -127,7 +127,7 @@ for d in days:
         else:
             got=int(mm.group(2))*(-1 if mm.group(1)=='−' else 1)
             if got!=round(comp-old) or mm.group(3)!=T.short_date(start): flag('home change figure', d, 'home', f'{mm.groups()} vs {round(comp-old)} since {T.short_date(start)}')
-        g=re.search(r'class="fear(?: xl)?">([^<]+)</h2>',t)
+        g=re.search(r'class="fear(?: xl)?">([^<]+)</(?:h2|p)>',t)
         if g.group(1)!=T.zname(comp): flag('home zone name', d, 'home', f'{g.group(1)} vs {T.zname(comp)} ({comp:.2f})')
         summ=vis(re.search(r'<p class="summary">(.*?)</p>',t,re.S).group(1))
         cards={T.NAME[a]:T.zname(sc[a]) for a in A}

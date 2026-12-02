@@ -364,7 +364,7 @@ def build_asset(K, D, P, tpl):
     if not price: P.add(K, 'no price in the latest history entry')
     reader = (f'<section class="box reader" style="--zc:{T.zcolor(sc)}"><div class="eyebrow label"><i class="dot"></i> Current reading</div><div class="heroBody">'
               + gauge(f'{N} sentiment', sc, T.arrow(sc, hs[-2]['score']), A['ring1'], A['ring2'])
-              + f'<div><h2 class="fear{" xl" if T.zname(sc).startswith("Extreme") else ""}">{T.zname(sc)}</h2><p class="deck" id="deckTxt">{T.deck(A["subject"], sc, v)}</p></div></div>'
+              + f'<div><p class="fear{" xl" if T.zname(sc).startswith("Extreme") else ""}">{T.zname(sc)}</p><p class="deck" id="deckTxt">{T.deck(A["subject"], sc, v)}</p></div></div>'
               f'<p class="summary" id="whyTxt">{why}</p>'
               '<div class="metrics">' + (c14[0] if c14 else '<div><strong>–</strong><small>2 weeks</small></div>')
               + (c90[0] if c90 else '<div><strong>–</strong><small>90 days</small></div>')
@@ -437,7 +437,7 @@ def build_asset(K, D, P, tpl):
     # method and FAQ from the live page
     m_in = between(live, '<div class="methodology-body">', '\n                </div>\n            </details>')
     m_in = re.sub(r'href="about.html" style="color: #[0-9A-Fa-f]+;"', f'class="textlink" href="{LIVE}about.html"', m_in)
-    a0 = t.index('How this index is calculated</summary><div class="prose">') + len('How this index is calculated</summary><div class="prose">')
+    a0 = t.index('How this index is calculated</h2></summary><div class="prose">') + len('How this index is calculated</h2></summary><div class="prose">')
     a1 = t.index('</div></details>', a0); t = t[:a0] + m_in + '\n' + t[a1:]
     f_in = between(live, '<div class="faq-body">', '\n                </div>\n            </details>')
     if not re.search(r'<h3>What (is|does) the', f_in):
@@ -451,7 +451,7 @@ def build_asset(K, D, P, tpl):
         f_in += (f'\n            <h3>How often is it updated &mdash; and can I download the history?</h3>\n            <p>Once a day at 04:07 UTC, on the previous {A["session"]} close. '
                  f'The full data is free and public: current score, all {A["ncomp"]} components, one year of daily history &mdash; plus five years of aligned '
                  f'score-and-price history in open JSON: {links}. No key, no signup. {DL_NOTE}</p>\n')
-    a0 = t.index('Frequently asked questions</summary><div class="prose">') + len('Frequently asked questions</summary><div class="prose">')
+    a0 = t.index('Frequently asked questions</h2></summary><div class="prose">') + len('Frequently asked questions</h2></summary><div class="prose">')
     a1 = t.index('</div></details>', a0); t = t[:a0] + f_in + t[a1:]
     # shared parts
     t = logo_dots(t, D); t = stamp(t, D); t = menu(t, D, K); t = modal(t, D, K)
@@ -480,7 +480,7 @@ def build_home(D, P, tpl):
     streak, usual = T.zone_run([comp[d] for d in win])
     reader = (f'<section class="box reader" style="--zc:{T.zcolor(c)}"><div class="eyebrow label"><i class="dot"></i> Current reading</div><div class="heroBody">'
               + gauge('Market sentiment', c, T.arrow(c, comp[prev]), '#79715a', '#897342')
-              + f'<div><h2 class="fear{" xl" if T.zname(c).startswith("Extreme") else ""}">{T.zname(c)}</h2><p class="deck">{T.deck("Market sentiment", c, [comp[d] for d in win])}</p></div></div>'
+              + f'<div><p class="fear{" xl" if T.zname(c).startswith("Extreme") else ""}">{T.zname(c)}</p><p class="deck">{T.deck("Market sentiment", c, [comp[d] for d in win])}</p></div></div>'
               f'<p class="summary">{why}</p>'
               '<div class="metrics">' + (c14[0] if c14 else '<div><strong>–</strong><small>2 weeks</small></div>')
               + (c90[0] if c90 else '<div><strong>–</strong><small>90 days</small></div>')
