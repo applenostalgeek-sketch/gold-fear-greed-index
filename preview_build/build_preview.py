@@ -212,7 +212,7 @@ def modal(t, D, preset):
     s0, s1 = block(t, '<div class="am-rows">')
     t = t[:s0] + '<div class="am-rows">' + rows + '</div>' + t[s1:]
     t = sub1(t, r'PRESET="\w+"', f'PRESET="{preset}"')
-    return t.replace('Mockup — nothing was sent.', 'Preview — nothing was sent.')
+    return t
 
 
 BANNER = ('<div class="pv-bar">Preview of the new design · not indexed · '
