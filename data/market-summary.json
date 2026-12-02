@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-01",
-  "timestamp": "2026-12-01T04:09:36Z",
-  "session": "2026-11-30",
+  "date": "2026-12-02",
+  "timestamp": "2026-12-02T04:09:06Z",
+  "session": "2026-12-01",
   "is_new": true,
   "source": "ai",
-  "summary": "Monday's close showed the dollar extending its climb to 104.33, a fresh 14-day high, while real yields held near 2.79 percent, a combination that kept gold mired in extreme fear even as its RSI signaled oversold. Volatility stayed stubbornly above its seasonal average, driving money into staples and long bonds while equities drifted and bitcoin pushed deeper below its 200-day average.",
-  "tweet": "Dollar at 14-day highs and firm real yields kept gold in extreme fear Monday, while above-average volatility drove flows into staples and bonds, leaving bitcoin deeper below its 200-day average.",
+  "summary": "Tuesday's close saw the dollar push to a fresh 104.75 and real 10-year yields hold near 2.78 percent, a combination that hit gold and long bonds simultaneously rather than driving the usual flight to safety. Volatility stayed above its seasonal average, keeping crypto pinned well below its 200-day trend while equities showed firmer breadth despite still-soft price action.",
+  "tweet": "Dollar strength and real yields near 2.78% squeezed gold and bonds together Tuesday, while elevated vol kept crypto below its 200-day trend.",
   "scores": {
     "gold": {
-      "score": 24.6,
+      "score": 23.1,
       "label": "Extreme Fear"
     },
     "stocks": {
-      "score": 43.8,
-      "label": "Fear"
+      "score": 48.5,
+      "label": "Neutral"
     },
     "crypto": {
-      "score": 37.4,
+      "score": 36.7,
       "label": "Fear"
     },
     "bonds": {
-      "score": 44.4,
+      "score": 39.7,
       "label": "Fear"
     },
     "sentiment": {
-      "score": 37.6,
+      "score": 37.0,
       "label": "Fear"
     }
   }

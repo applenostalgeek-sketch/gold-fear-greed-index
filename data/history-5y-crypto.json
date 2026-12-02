@@ -1,10 +1,10 @@
 {
   "asset": "crypto",
-  "generated": "2026-12-01T04:07:50Z",
+  "generated": "2026-12-02T04:07:44Z",
   "total_days": 1826,
   "date_range": {
-    "start": "2021-12-02",
-    "end": "2026-12-01"
+    "start": "2021-12-03",
+    "end": "2026-12-02"
   },
   "score_stats": {
     "min": 11.1,
@@ -12,12 +12,6 @@
     "avg": 51.8
   },
   "history": [
-    {
-      "date": "2021-12-02",
-      "score": 48.7,
-      "label": "Neutral",
-      "price": 56477.82
-    },
     {
       "date": "2021-12-03",
       "score": 44.0,
@@ -10967,6 +10961,12 @@
       "score": 37.4,
       "label": "Fear",
       "price": 60477.01
+    },
+    {
+      "date": "2026-12-02",
+      "score": 36.7,
+      "label": "Fear",
+      "price": 59875.17
     }
   ]
 }
