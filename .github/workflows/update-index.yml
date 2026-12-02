@@ -187,6 +187,20 @@ jobs:
         run: |
           python preview_build/build_preview.py
 
+      - name: Mail the owner if the pages were not built
+        # The build step above can never fail the run, so on its own a broken
+        # build would leave yesterday's pages online without anyone knowing.
+        # This reads check.json and mails the owner when pages are missing,
+        # stale or reported a problem. Nothing wrong, nothing sent.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          WATCHDOG_EMAIL: ${{ secrets.WATCHDOG_EMAIL }}
+        run: |
+          python preview_build/report_build.py preview/check.json
+
       - name: Check for changes
         id: git-check
         run: |

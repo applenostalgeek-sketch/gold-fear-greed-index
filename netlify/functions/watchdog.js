@@ -26,6 +26,11 @@ const SITE = process.env.SITE_URL || 'https://onoff.markets';
 const INDEX_WORKFLOW = 'update-index.yml';
 const TWEET_WORKFLOW = 'post-tweet.yml';
 const ASSETS = ['gold', 'stocks', 'bonds', 'crypto'];
+// The pages are written once a morning by preview_build/build_preview.py, each
+// showing its update time (<time class="stamp" datetime="...">). During the
+// redesign test they live under /preview/; at the switch this becomes '/'.
+const PAGES_BASE = '/preview/';
+const PAGES = ['index.html', 'gold.html', 'stocks.html', 'bonds.html', 'crypto.html'];
 
 const todayUTC = () => new Date().toISOString().slice(0, 10);
 
@@ -235,6 +240,29 @@ async function check() {
       'The tweet, if it is also missing, will be released on the next pass once the data is live.',
     ]);
     return done(`index triggered: ${stale.join(',')}`);
+  }
+
+  // --- 1b. The pages. The data is fresh here; are the pages built from it? ---
+  // A failed page build leaves yesterday's pages online while the data files
+  // are current, so the check above cannot see it. Nothing is triggered: a
+  // re-run would rebuild the same way. Second pass only, so one mail at most.
+  if (second) {
+    const old = [];
+    for (const page of PAGES) {
+      try {
+        const res = await fetch(`${SITE}${PAGES_BASE}${page}?t=${Date.now()}`, { headers: { 'Cache-Control': 'no-cache' } });
+        const m = res.ok ? (await res.text()).match(/<time class="stamp" datetime="(\d{4}-\d{2}-\d{2})/) : null;
+        if (!m || m[1] !== today) old.push(`${page} (${m ? m[1] : res.ok ? 'no date found' : 'HTTP ' + res.status})`);
+      } catch (err) {
+        old.push(`${page} (${err.message})`);
+      }
+    }
+    if (old.length) {
+      await notify('OnOff watchdog: the pages show an old day', [
+        `Today's data (${today}) is published, but these pages are not up to date: <strong>${old.join(', ')}</strong>.`,
+        'The morning page build failed or was skipped. Re-run the daily workflow from GitHub Actions, or look at the "Build" step of today\'s run.',
+      ]);
+    }
   }
 
   // --- 2. The tweet. Only once today's numbers are actually published. ---

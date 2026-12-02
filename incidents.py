@@ -46,7 +46,7 @@ def _read():
         return []
 
 
-def _send(subject, rows):
+def _send(subject, rows, footer='Envoyé par le robot quotidien (incidents.py). Le site a été publié normalement.'):
     key = os.environ.get('RESEND_API_KEY')
     to = os.environ.get('WATCHDOG_EMAIL')
     if not key or not to:
@@ -71,7 +71,7 @@ def _send(subject, rows):
                 'html': (f'<div style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;'
                          f'max-width:520px;margin:0 auto;padding:32px;">{body}'
                          f'<p style="margin-top:24px;font-size:0.8rem;color:#999;">'
-                         f'Envoyé par le robot quotidien (incidents.py). Le site a été publié normalement.</p></div>'),
+                         f'{html.escape(footer)}</p></div>'),
             },
             timeout=20,
         )
