@@ -2,55 +2,55 @@
   "built": [
     {
       "page": "gold",
-      "score": 23.1,
-      "since": "11 Nov",
-      "price": 330.62,
-      "ch": -27,
-      "streak": 2,
-      "usual": 1,
-      "why": "GLD fell 9.5% since 11 Nov, taking the index’s largest component to zero."
+      "score": 30.1,
+      "since": "12 Nov",
+      "price": 335.41,
+      "ch": -14,
+      "streak": 1,
+      "usual": 4,
+      "why": "GLD fell 5.5% since 12 Nov, the biggest drag on the score."
     },
     {
       "page": "bonds",
-      "score": 39.7,
-      "since": "10 Nov",
-      "price": 79.88,
-      "ch": -18,
-      "streak": 5,
+      "score": 39.0,
+      "since": "11 Nov",
+      "price": 79.8,
+      "ch": -11,
+      "streak": 6,
       "usual": 5,
-      "why": "Long-term Treasuries (TLT) fell 1.2% since 10 Nov, the biggest drag on the score."
+      "why": "Long-term Treasuries (TLT) fell 1.4% since 11 Nov, the biggest drag on the score."
     },
     {
       "page": "stocks",
-      "score": 48.5,
-      "since": "11 Nov",
-      "price": 739.05,
-      "ch": -4,
-      "streak": 1,
+      "score": 48.2,
+      "since": "12 Nov",
+      "price": 738.86,
+      "ch": -8,
+      "streak": 2,
       "usual": 3,
-      "why": "The S&P 500 fell 2.7% since 11 Nov, the biggest drag on the score. A calm VIX pulls the other way."
+      "why": "The S&P 500 fell 2.4% since 12 Nov, the biggest drag on the score. Broad market participation pulls the other way."
     },
     {
       "page": "crypto",
-      "score": 36.7,
-      "since": "18 Nov",
-      "price": 59875.17,
-      "ch": 9,
-      "streak": 11,
+      "score": 36.8,
+      "since": "19 Nov",
+      "price": 59327.97,
+      "ch": 8,
+      "streak": 12,
       "usual": 4,
-      "why": "Bitcoin fell 21.9% over 30 days, the biggest drag on the score. Contained volatility partly offsets that weakness."
+      "why": "Bitcoin fell 23.3% over 30 days, the biggest drag on the score. Contained volatility partly offsets that weakness."
     },
     {
       "page": "home",
-      "score": 37.0,
-      "ch": -12,
-      "streak": 20,
+      "score": 38.5,
+      "ch": -9,
+      "streak": 21,
       "usual": 3,
       "markets": [
         "3 of 4",
         "Markets fearful"
       ],
-      "why": "Three of four markets are in Fear or Extreme Fear; Stocks hold up best at 48. Stocks rose 4.7 points since yesterday, the biggest move of the day."
+      "why": "Three of four markets are in Fear; Stocks hold up best at 48. Gold rose 7 points since yesterday, the biggest move of the day."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-02",
+  "run_day": "2026-12-03",
   "scores": {
-    "gold": 23.1,
-    "bonds": 39.7,
-    "stocks": 48.5,
-    "crypto": 36.7
+    "gold": 30.1,
+    "bonds": 39.0,
+    "stocks": 48.2,
+    "crypto": 36.8
   },
-  "composite": 37.0
+  "composite": 38.5
 }

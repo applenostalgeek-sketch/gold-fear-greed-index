@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-02",
-  "timestamp": "2026-12-02T04:09:06Z",
-  "session": "2026-12-01",
+  "date": "2026-12-03",
+  "timestamp": "2026-12-03T04:09:14Z",
+  "session": "2026-12-02",
   "is_new": true,
   "source": "ai",
-  "summary": "Tuesday's close saw the dollar push to a fresh 104.75 and real 10-year yields hold near 2.78 percent, a combination that hit gold and long bonds simultaneously rather than driving the usual flight to safety. Volatility stayed above its seasonal average, keeping crypto pinned well below its 200-day trend while equities showed firmer breadth despite still-soft price action.",
-  "tweet": "Dollar strength and real yields near 2.78% squeezed gold and bonds together Tuesday, while elevated vol kept crypto below its 200-day trend.",
+  "summary": "Wednesday's close extended the same dollar-and-real-yield squeeze on gold, with DXY near 105 and 10-year TIPS above 2.88% keeping bullion in fear territory even as its 14-day slide outpaced equities. Crypto stayed pinned near 23% off its 30-day high with volatility running hot, while stocks held neutral on firmer breadth despite price still below the 50-day average.",
+  "tweet": "Dollar and real-yield pressure keep gold and crypto in fear while stocks hover neutral on steadier breadth.",
   "scores": {
     "gold": {
-      "score": 23.1,
-      "label": "Extreme Fear"
+      "score": 30.1,
+      "label": "Fear"
     },
     "stocks": {
-      "score": 48.5,
+      "score": 48.2,
       "label": "Neutral"
     },
     "crypto": {
-      "score": 36.7,
+      "score": 36.8,
       "label": "Fear"
     },
     "bonds": {
-      "score": 39.7,
+      "score": 39.0,
       "label": "Fear"
     },
     "sentiment": {
-      "score": 37.0,
+      "score": 38.5,
       "label": "Fear"
     }
   }
