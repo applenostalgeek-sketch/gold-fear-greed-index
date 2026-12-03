@@ -1,6 +1,11 @@
 """
 collect_shares.py - Collect daily ETF shares outstanding for capital flow tracking.
 
+NOT RUN ANY MORE (removed from the daily workflow on 2026-12-03): yfinance returned the
+same frozen value every day from 2026-02-21 to 2026-12-02 (285 days, 0 change for all four
+ETFs), so data/etf-shares.json holds no flow information. GBTC is also no longer the ETF
+that carries bitcoin flows (IBIT does). Kept for reference only.
+
 Tracks shares outstanding for key ETFs representing each asset class:
   - GLD  (Gold)
   - TLT  (Bonds)

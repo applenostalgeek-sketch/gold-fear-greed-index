@@ -55,6 +55,14 @@
             },
             {
                 "@type": "Question",
+                "name": "Why do the indices mostly follow US markets?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Because US markets set the tone for most of the world and offer free, reliable daily data going back years, which every index needs to be rebuilt the same way over five years. Stocks use US indices (S&P 500, its equal-weight version, Nasdaq-100) and the VIX; bonds use US Treasuries; gold, a global asset priced in dollars, is read through GLD, the dollar and US real rates. Crypto is the one truly global index."
+                }
+            },
+            {
+                "@type": "Question",
                 "name": "Can I access historical data via API?",
                 "acceptedAnswer": {
                     "@type": "Answer",
@@ -358,7 +366,15 @@ a.mrow:hover .mrow-chev { color: #fff; transform: translateX(3px); }
                 Most components use 14-day windows to capture sustained sentiment shifts rather than panic reactions. Some faster signals exist (VIX z-score, RSI, crypto volume 7-day), but the overall index typically takes 2-4 days to fully reflect sudden events. This is intentional—we track structural sentiment trends, not headlines. For day trading signals, other tools may be more appropriate.
             </p></div></details><details class="fold"><summary><h3 class="sum">Is this better than CNN's Fear and Greed Index?</h3></summary><div class="prose"><p>
                 CNN's index only covers US stocks. We provide <strong>four separate indices</strong> for Bonds, Gold, Stocks, and Crypto, enabling comprehensive cross-asset sentiment analysis. Our methodology is fully documented and transparent, unlike CNN's proprietary calculations. The Market Sentiment score is the simple average of all four indices — when three out of four markets are in Fear, the composite reflects that reality.
-            </p></div></details><details class="fold"><summary><h3 class="sum">Can I access historical data via API?</h3></summary><div class="prose"><p>
+            </p></div></details><details class="fold"><summary><h3 class="sum">Why do the indices mostly follow US markets?</h3></summary><div class="prose"><p>
+                Because US markets set the tone for most of the world, and they offer free, reliable daily data going back years &mdash; which every index needs to be rebuilt the same way over five years.
+            </p>
+            <ul>
+                <li><strong>Stocks:</strong> US indices (S&amp;P 500, its equal-weight version, Nasdaq-100) and the VIX</li>
+                <li><strong>Bonds:</strong> US Treasuries (TLT and Federal Reserve data)</li>
+                <li><strong>Gold:</strong> a global asset priced in dollars, read through GLD, the dollar and US real rates</li>
+                <li><strong>Crypto:</strong> the one truly global index</li>
+            </ul></div></details><details class="fold"><summary><h3 class="sum">Can I access historical data via API?</h3></summary><div class="prose"><p>
                 Yes, freely: no key, no account, and readable from any website. <code>/data/gold-fear-greed.json</code> holds today's score, each component and 365 days of history; <code>/data/history-5y-gold.json</code> holds 5 years of daily scores and prices. The same files exist for bonds, stocks and crypto, updated daily at 04:07 UTC.
             </p>
             <p>
