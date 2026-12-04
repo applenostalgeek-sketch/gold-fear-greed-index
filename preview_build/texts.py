@@ -187,9 +187,20 @@ def crypto_phrase(k, c, span):
     return None
 
 
+def crypto_dominance_names(c):
+    """The component reads Ether beating Bitcoin as appetite for altcoins and the
+    reverse as a flight to Bitcoin. Those words hold only when the market goes the
+    way the story says: on 3 Dec 2026 Bitcoin alone crashed (-10%, Ether -2%) and
+    the page said 'Appetite for altcoins' on a day of fear. Say what happened instead."""
+    m = re.search(r'BTC ([+-]?[\d.]+)% vs ETH ([+-]?[\d.]+)%', c.get('detail') or '')
+    eth = float(m.group(2)) if m else None
+    return ('Appetite for altcoins' if eth is None or eth > 0 else 'Ether falling less than Bitcoin',
+            'A flight to Bitcoin' if eth is None or eth < 0 else 'Bitcoin outpacing Ether')
+
+
 CRYPTO_COUNTER = {'context': ('Gains over the past month', 'Losses over the past month'),
                   'momentum': ('Solid momentum', 'Weak momentum'),
-                  'dominance': ('Appetite for altcoins', 'A flight to Bitcoin'),
+                  'dominance': crypto_dominance_names,
                   'volume': ('Buying volume', 'Selling volume'),
                   'volatility': ('Contained volatility', 'High volatility')}
 CRYPTO_PLURAL = {'Gains over the past month', 'Losses over the past month'}
@@ -227,7 +238,8 @@ def why(asset, comps, score, since):
         out.append(ph + (' — ' if ',' in ph else ', ') + tail + '.')
     if counter:
         k, c, _ = counter
-        name = counter_names[k][0] if c['score'] > 50 else counter_names[k][1]
+        names = counter_names[k](c) if callable(counter_names[k]) else counter_names[k]
+        name = names[0] if c['score'] > 50 else names[1]
         pl = name in plural
         out.append(f"{name} {'pull' if pl else 'pulls'} the other way." if neutral else
                    f"{name} partly {'offset' if pl else 'offsets'} that {'weakness' if dirn < 0 else 'strength'}.")
