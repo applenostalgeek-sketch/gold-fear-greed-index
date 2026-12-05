@@ -1,40 +1,46 @@
 {
-  "score": 44.6,
-  "label": "Fear",
-  "timestamp": "2026-12-04T04:07:44Z",
+  "score": 46.9,
+  "label": "Neutral",
+  "timestamp": "2026-12-05T04:07:59Z",
   "components": {
     "yield_curve": {
-      "score": 56.3,
+      "score": 56.6,
       "weight": 0.2,
-      "detail": "Courbe: +0.21% (10Y-2Y)"
+      "detail": "Courbe: +0.22% (10Y-2Y)"
     },
     "duration_risk": {
-      "score": 52.3,
+      "score": 67.1,
       "weight": 0.3,
-      "detail": "TLT 14j: +0.2%"
+      "detail": "TLT 14j: +1.4%"
     },
     "credit_quality": {
-      "score": 34.7,
+      "score": 26.3,
       "weight": 0.2,
-      "detail": "HYG vs LQD: -0.8%"
+      "detail": "HYG vs LQD: -1.2%"
     },
     "real_rates": {
-      "score": 21.8,
+      "score": 21.0,
       "weight": 0.15,
-      "detail": "TIPS 10Y: +2.91%"
+      "detail": "TIPS 10Y: +2.95%"
     },
     "bond_volatility": {
-      "score": 38.9,
+      "score": 25.7,
       "weight": 0.1,
-      "detail": "Vol TLT 5j: 15.5% vs 30j: 13.1%"
+      "detail": "Vol TLT 5j: 17.0% vs 30j: 12.1%"
     },
     "equity_vs_bonds": {
-      "score": 70.5,
+      "score": 89.3,
       "weight": 0.05,
-      "detail": "TLT vs SPY: +2.6%"
+      "detail": "TLT vs SPY: +4.9%"
     }
   },
   "history": [
+    {
+      "date": "2026-12-05",
+      "score": 46.9,
+      "label": "Neutral",
+      "price": 80.51
+    },
     {
       "date": "2026-12-04",
       "score": 44.6,
@@ -2215,12 +2221,6 @@
     },
     {
       "date": "2025-12-06",
-      "score": 49.9,
-      "label": "Neutral",
-      "price": 87.49
-    },
-    {
-      "date": "2025-12-05",
       "score": 49.9,
       "label": "Neutral",
       "price": 87.49

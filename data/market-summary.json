@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-04",
-  "timestamp": "2026-12-04T04:29:42Z",
-  "session": "2026-12-03",
+  "date": "2026-12-05",
+  "timestamp": "2026-12-05T04:10:37Z",
+  "session": "2026-12-04",
   "is_new": true,
   "source": "ai",
-  "summary": "Thursday's close showed the dollar holding near 105 on the DXY with 10-year TIPS yields around 2.91%, a real-yield backdrop that kept gold pinned below its 50-day average and underperforming equities. Bitcoin's slide to roughly 35% below its 30-day high with RSI near 22 drove crypto deeper into fear, while broader equity breadth held steadier than the index-level pullback.",
-  "tweet": "Firm dollar and high real yields capped gold Thursday while bitcoin's 30-day plunge and RSI near 22 pulled crypto deeper into fear.",
+  "summary": "Friday's close reflected a firmer dollar and higher real yields, which kept gold pinned below its 50-day average even as equities softened under elevated volatility. The standout move was crypto's deepening unwind, with bitcoin extending its 30-day slide past 40% and pushing the market into extreme fear. Risk appetite stayed cautious across asset classes into the weekend.",
+  "tweet": "Friday's close: a stronger dollar and higher real yields squeezed gold while bitcoin's deepening slide drove crypto into extreme fear.",
   "scores": {
     "gold": {
-      "score": 34.4,
+      "score": 43.0,
       "label": "Fear"
     },
     "stocks": {
-      "score": 48.3,
-      "label": "Neutral"
+      "score": 45.4,
+      "label": "Fear"
     },
     "crypto": {
-      "score": 29.4,
-      "label": "Fear"
+      "score": 24.0,
+      "label": "Extreme Fear"
     },
     "bonds": {
-      "score": 44.6,
-      "label": "Fear"
+      "score": 46.9,
+      "label": "Neutral"
     },
     "sentiment": {
-      "score": 39.2,
+      "score": 39.8,
       "label": "Fear"
     }
   }
