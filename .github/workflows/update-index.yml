@@ -125,6 +125,16 @@ jobs:
         run: |
           python bonds_fear_greed.py
 
+      - name: Shadow mode, candidate bonds formula (not shown on the site)
+        # Computes the candidate formula C2 next to the official bonds index so it
+        # can be judged on new days before it replaces anything (calibration/).
+        # Runs after the official calculation and can never fail the run.
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          python calibration/shadow_bonds.py
+
       - name: Mail the owner about data incidents
         # One mail listing every fallback the four scripts needed today (price
         # from Alpha Vantage, price held from yesterday, providers disagreeing).
@@ -222,6 +232,7 @@ jobs:
           git add data/gold-fear-greed.json data/stocks-fear-greed.json data/crypto-fear-greed.json data/bonds-fear-greed.json data/previous-labels.json data/previous-scores.json data/history-5y-gold.json data/history-5y-stocks.json data/history-5y-crypto.json data/history-5y-bonds.json data/market-summary.json data/correlations-gold.json data/correlations-stocks.json data/correlations-bonds.json data/correlations-crypto.json og-home.png og-gold.png og-bonds.png og-stocks.png og-crypto.png index.html gold.html bonds.html stocks.html crypto.html about.html sitemap.xml
           git add preview || true   # the preview never blocks the commit of the real data
           git add data/pages-check.json 2>/dev/null || true   # exists once the new pages are live
+          git add calibration/shadow-bonds.json 2>/dev/null || true   # shadow mode, never blocks the commit
           git commit -m "Update Gold, Stocks, Crypto & Bonds Fear & Greed Indices - $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push
 

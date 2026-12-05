@@ -1,0 +1,402 @@
+{
+ "saved": "2026-12-05",
+ "what": "published indices before any calibration",
+ "results": {
+  "crypto": {
+   "n": 21,
+   "reached": 21,
+   "worst": 17,
+   "xn": 10,
+   "xreached": 10,
+   "episodes": {
+    "2022-01-22 Bitcoin -31.0% in 30 days (z -2.0)": [
+     true,
+     true
+    ],
+    "2022-03-29 Bitcoin +25.9% in 30 days (z +1.7)": [
+     true,
+     true
+    ],
+    "2022-05-12 Terra/Luna collapse": [
+     true,
+     true
+    ],
+    "2022-06-30 Bitcoin -37.8% in 30 days (z -2.5)": [
+     true,
+     true
+    ],
+    "2022-11-09 FTX collapse": [
+     true,
+     true
+    ],
+    "2022-11-28 Bitcoin -22.1% in 30 days (z -1.4)": [
+     true,
+     true
+    ],
+    "2023-01-29 Bitcoin +43.2% in 30 days (z +2.8)": [
+     true,
+     false
+    ],
+    "2023-04-10 Bitcoin +43.7% in 30 days (z +2.8)": [
+     true,
+     false
+    ],
+    "2023-11-10 Bitcoin +38.9% in 30 days (z +2.5)": [
+     true,
+     true
+    ],
+    "2024-03-04 Bitcoin +58.9% in 30 days (z +3.8)": [
+     true,
+     false
+    ],
+    "2024-07-05 Bitcoin -20.3% in 30 days (z -1.3)": [
+     true,
+     true
+    ],
+    "2024-08-05 Yen carry-trade unwind, global sell-off": [
+     true,
+     true
+    ],
+    "2024-11-22 Bitcoin +49.0% in 30 days (z +3.2)": [
+     true,
+     false
+    ],
+    "2025-04-07 US tariff shock": [
+     true,
+     true
+    ],
+    "2025-05-08 Bitcoin +35.4% in 30 days (z +2.3)": [
+     true,
+     true
+    ],
+    "2025-10-10 Largest liquidation day in crypto history": [
+     true,
+     true
+    ],
+    "2025-11-25 Bitcoin -23.7% in 30 days (z -1.5)": [
+     true,
+     true
+    ],
+    "2026-02-05 Bitcoin -33.1% in 30 days (z -2.2)": [
+     true,
+     true
+    ],
+    "2026-06-06 Bitcoin -24.9% in 30 days (z -1.6)": [
+     true,
+     true
+    ],
+    "2026-08-27 Bitcoin +26.2% in 30 days (z +1.7)": [
+     true,
+     true
+    ],
+    "2026-12-05 Bitcoin -44.9% in 30 days (z -2.9)": [
+     true,
+     true
+    ]
+   },
+   "prop_falls": 0.7619047619047619,
+   "prop_rises": 0.11904761904761904,
+   "calm_extreme": 0.0024813895781637717,
+   "extreme_time": 0.07721796276013143,
+   "zone_changes_per_year": 64.04383561643836,
+   "alerts_per_year": 4.8032876712328765,
+   "zones": [
+    0.038335158817086525,
+    0.2617743702081051,
+    0.28203723986856516,
+    0.37897042716319823,
+    0.03888280394304491
+   ]
+  },
+  "stocks": {
+   "n": 20,
+   "reached": 10,
+   "worst": 9,
+   "xn": 11,
+   "xreached": 2,
+   "episodes": {
+    "2022-01-27 S&P 500 (SPY) -9.6% in 30 days (z -2.2)": [
+     false,
+     false
+    ],
+    "2022-02-24 Russia invades Ukraine": [
+     true,
+     true
+    ],
+    "2022-04-07 S&P 500 (SPY) +8.1% in 30 days (z +1.8)": [
+     true,
+     true
+    ],
+    "2022-05-19 S&P 500 (SPY) -12.5% in 30 days (z -2.8)": [
+     false,
+     false
+    ],
+    "2022-08-13 S&P 500 (SPY) +13.0% in 30 days (z +2.9)": [
+     false,
+     false
+    ],
+    "2022-10-12 S&P 500 (SPY) -12.9% in 30 days (z -2.9)": [
+     false,
+     false
+    ],
+    "2022-11-11 S&P 500 (SPY) +11.8% in 30 days (z +2.7)": [
+     false,
+     false
+    ],
+    "2023-02-02 S&P 500 (SPY) +9.4% in 30 days (z +2.1)": [
+     false,
+     false
+    ],
+    "2023-03-13 Silicon Valley Bank failure": [
+     true,
+     true
+    ],
+    "2023-06-15 S&P 500 (SPY) +7.9% in 30 days (z +1.8)": [
+     true,
+     true
+    ],
+    "2023-10-03 S&P 500 (SPY) -6.2% in 30 days (z -1.4)": [
+     false,
+     false
+    ],
+    "2023-11-26 S&P 500 (SPY) +10.9% in 30 days (z +2.5)": [
+     false,
+     false
+    ],
+    "2024-08-05 S&P 500 (SPY) -6.7% in 30 days (z -1.5)": [
+     true,
+     true
+    ],
+    "2024-08-05 Yen carry-trade unwind, VIX spike": [
+     true,
+     true
+    ],
+    "2024-12-18 Hawkish Fed, S&P -3% in a day": [
+     true,
+     true
+    ],
+    "2025-04-08 S&P 500 (SPY) -13.5% in 30 days (z -3.1)": [
+     true,
+     true
+    ],
+    "2025-05-08 S&P 500 (SPY) +13.8% in 30 days (z +3.1)": [
+     true,
+     false
+    ],
+    "2026-03-28 S&P 500 (SPY) -8.5% in 30 days (z -1.9)": [
+     true,
+     true
+    ],
+    "2026-04-28 S&P 500 (SPY) +12.8% in 30 days (z +2.9)": [
+     false,
+     false
+    ],
+    "2026-11-21 S&P 500 (SPY) -10.8% in 30 days (z -2.4)": [
+     false,
+     false
+    ]
+   },
+   "prop_falls": 0.40476190476190477,
+   "prop_rises": 0.30952380952380953,
+   "calm_extreme": 0.0,
+   "extreme_time": 0.008214676889375685,
+   "zone_changes_per_year": 46.832054794520545,
+   "alerts_per_year": 8.005479452054795,
+   "zones": [
+    0.004381161007667032,
+    0.1768893756845564,
+    0.26944140197152244,
+    0.5454545454545454,
+    0.0038335158817086527
+   ]
+  },
+  "bonds": {
+   "n": 20,
+   "reached": 12,
+   "worst": 12,
+   "xn": 7,
+   "xreached": 0,
+   "episodes": {
+    "2022-01-18 long Treasuries (TLT) -7.1% in 30 days (z -1.7)": [
+     false,
+     false
+    ],
+    "2022-05-02 long Treasuries (TLT) -11.3% in 30 days (z -2.7)": [
+     false,
+     false
+    ],
+    "2022-07-14 long Treasuries (TLT) +6.3% in 30 days (z +1.5)": [
+     true,
+     true
+    ],
+    "2022-09-28 UK gilt crisis, global bond rout": [
+     true,
+     true
+    ],
+    "2022-10-21 long Treasuries (TLT) -13.6% in 30 days (z -3.3)": [
+     false,
+     false
+    ],
+    "2022-12-07 long Treasuries (TLT) +17.6% in 30 days (z +4.2)": [
+     false,
+     false
+    ],
+    "2023-01-01 long Treasuries (TLT) -6.8% in 30 days (z -1.6)": [
+     true,
+     true
+    ],
+    "2023-03-02 long Treasuries (TLT) -6.7% in 30 days (z -1.6)": [
+     true,
+     true
+    ],
+    "2023-03-13 SVB failure, flight to Treasuries": [
+     true,
+     true
+    ],
+    "2023-04-05 long Treasuries (TLT) +7.3% in 30 days (z +1.8)": [
+     true,
+     true
+    ],
+    "2023-08-18 long Treasuries (TLT) -8.7% in 30 days (z -2.1)": [
+     false,
+     false
+    ],
+    "2023-10-19 long Treasuries (TLT) -10.5% in 30 days (z -2.5)": [
+     false,
+     false
+    ],
+    "2023-12-15 long Treasuries (TLT) +12.7% in 30 days (z +3.1)": [
+     false,
+     false
+    ],
+    "2024-08-23 long Treasuries (TLT) +7.9% in 30 days (z +1.9)": [
+     true,
+     true
+    ],
+    "2024-12-06 long Treasuries (TLT) +5.0% in 30 days (z +1.2)": [
+     true,
+     true
+    ],
+    "2025-01-07 long Treasuries (TLT) -8.6% in 30 days (z -2.1)": [
+     false,
+     false
+    ],
+    "2025-03-03 long Treasuries (TLT) +6.2% in 30 days (z +1.5)": [
+     true,
+     true
+    ],
+    "2025-04-09 Treasury sell-off during the tariff shock": [
+     true,
+     true
+    ],
+    "2025-05-21 Moody's US downgrade, 30-year yield above 5%": [
+     true,
+     true
+    ],
+    "2026-11-07 long Treasuries (TLT) +6.2% in 30 days (z +1.5)": [
+     true,
+     true
+    ]
+   },
+   "prop_falls": 0.47619047619047616,
+   "prop_rises": -0.11904761904761904,
+   "calm_extreme": 0.0,
+   "extreme_time": 0.000547645125958379,
+   "zone_changes_per_year": 53.83684931506849,
+   "alerts_per_year": 5.603835616438356,
+   "zones": [
+    0.0,
+    0.34063526834611174,
+    0.4014238773274918,
+    0.2573932092004381,
+    0.000547645125958379
+   ]
+  },
+  "gold": {
+   "n": 16,
+   "reached": 14,
+   "worst": 11,
+   "xn": 10,
+   "xreached": 8,
+   "episodes": {
+    "2022-03-08 gold (GLD) +13.4% in 30 days (z +2.6)": [
+     true,
+     true
+    ],
+    "2022-05-13 gold (GLD) -8.6% in 30 days (z -1.7)": [
+     true,
+     true
+    ],
+    "2022-07-16 gold (GLD) -7.9% in 30 days (z -1.6)": [
+     true,
+     true
+    ],
+    "2022-09-24 gold (GLD) -6.6% in 30 days (z -1.3)": [
+     true,
+     true
+    ],
+    "2022-12-03 gold (GLD) +10.2% in 30 days (z +2.0)": [
+     true,
+     false
+    ],
+    "2023-02-24 gold (GLD) -7.0% in 30 days (z -1.4)": [
+     true,
+     true
+    ],
+    "2023-04-07 gold (GLD) +10.7% in 30 days (z +2.1)": [
+     true,
+     false
+    ],
+    "2024-04-16 gold (GLD) +10.8% in 30 days (z +2.1)": [
+     true,
+     true
+    ],
+    "2025-05-07 gold (GLD) +13.5% in 30 days (z +2.7)": [
+     true,
+     true
+    ],
+    "2025-10-20 gold (GLD) +18.9% in 30 days (z +3.7)": [
+     true,
+     true
+    ],
+    "2025-11-19 gold (GLD) -7.0% in 30 days (z -1.4)": [
+     true,
+     true
+    ],
+    "2026-01-29 gold (GLD) +24.3% in 30 days (z +4.8)": [
+     true,
+     true
+    ],
+    "2026-03-26 gold (GLD) -15.6% in 30 days (z -3.1)": [
+     false,
+     false
+    ],
+    "2026-06-11 gold (GLD) -13.8% in 30 days (z -2.7)": [
+     true,
+     true
+    ],
+    "2026-08-26 gold (GLD) +15.1% in 30 days (z +3.0)": [
+     false,
+     false
+    ],
+    "2026-11-21 gold (GLD) -14.8% in 30 days (z -2.9)": [
+     true,
+     false
+    ]
+   },
+   "prop_falls": 0.3333333333333333,
+   "prop_rises": 0.5476190476190477,
+   "calm_extreme": 0.004048582995951417,
+   "extreme_time": 0.05093099671412924,
+   "zone_changes_per_year": 60.241232876712324,
+   "alerts_per_year": 2.6017808219178082,
+   "zones": [
+    0.009857612267250822,
+    0.32146768893756844,
+    0.3044906900328587,
+    0.3231106243154436,
+    0.04107338444687842
+   ]
+  }
+ }
+}

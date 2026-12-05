@@ -1,0 +1,811 @@
+{
+ "frozen": "2026-12-05",
+ "assets": {
+  "crypto": {
+   "data": [
+    "2021-12-06",
+    "2026-12-05"
+   ],
+   "normal_30d_swing": 15.35,
+   "episodes": [
+    {
+     "end": "2022-01-22",
+     "start": "2021-12-23",
+     "after": "2022-01-29",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.020407607997281,
+     "what": "Bitcoin -31.0% in 30 days (z -2.0)",
+     "held": false
+    },
+    {
+     "end": "2022-03-29",
+     "start": "2022-02-27",
+     "after": "2022-04-05",
+     "side": "greed",
+     "extreme": false,
+     "z": 1.6849487256333808,
+     "what": "Bitcoin +25.9% in 30 days (z +1.7)",
+     "held": false
+    },
+    {
+     "end": "2022-05-12",
+     "start": "2022-05-09",
+     "after": "2022-05-19",
+     "side": "fear",
+     "extreme": false,
+     "what": "Terra/Luna collapse",
+     "z": null,
+     "held": false
+    },
+    {
+     "end": "2022-06-30",
+     "start": "2022-05-31",
+     "after": "2022-07-07",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.459829961002633,
+     "what": "Bitcoin -37.8% in 30 days (z -2.5)",
+     "held": false
+    },
+    {
+     "end": "2022-11-09",
+     "start": "2022-11-06",
+     "after": "2022-11-16",
+     "side": "fear",
+     "extreme": false,
+     "what": "FTX collapse",
+     "z": null,
+     "held": true
+    },
+    {
+     "end": "2022-11-28",
+     "start": "2022-10-29",
+     "after": "2022-12-05",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.4394281799071689,
+     "what": "Bitcoin -22.1% in 30 days (z -1.4)",
+     "held": false
+    },
+    {
+     "end": "2023-01-29",
+     "start": "2022-12-30",
+     "after": "2023-02-05",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.8134221952920333,
+     "what": "Bitcoin +43.2% in 30 days (z +2.8)",
+     "held": false
+    },
+    {
+     "end": "2023-04-10",
+     "start": "2023-03-11",
+     "after": "2023-04-17",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.8474473611328315,
+     "what": "Bitcoin +43.7% in 30 days (z +2.8)",
+     "held": false
+    },
+    {
+     "end": "2023-11-10",
+     "start": "2023-10-11",
+     "after": "2023-11-17",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.530334263072338,
+     "what": "Bitcoin +38.9% in 30 days (z +2.5)",
+     "held": false
+    },
+    {
+     "end": "2024-03-04",
+     "start": "2024-02-03",
+     "after": "2024-03-11",
+     "side": "greed",
+     "extreme": true,
+     "z": 3.8384561385778135,
+     "what": "Bitcoin +58.9% in 30 days (z +3.8)",
+     "held": true
+    },
+    {
+     "end": "2024-07-05",
+     "start": "2024-06-05",
+     "after": "2024-07-12",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.3212516593264945,
+     "what": "Bitcoin -20.3% in 30 days (z -1.3)",
+     "held": true
+    },
+    {
+     "end": "2024-08-05",
+     "start": "2024-08-02",
+     "after": "2024-08-12",
+     "side": "fear",
+     "extreme": false,
+     "what": "Yen carry-trade unwind, global sell-off",
+     "z": null,
+     "held": true
+    },
+    {
+     "end": "2024-11-22",
+     "start": "2024-10-23",
+     "after": "2024-11-29",
+     "side": "greed",
+     "extreme": true,
+     "z": 3.192642310423212,
+     "what": "Bitcoin +49.0% in 30 days (z +3.2)",
+     "held": true
+    },
+    {
+     "end": "2025-04-07",
+     "start": "2025-04-04",
+     "after": "2025-04-14",
+     "side": "fear",
+     "extreme": false,
+     "what": "US tariff shock",
+     "z": null,
+     "held": false
+    },
+    {
+     "end": "2025-05-08",
+     "start": "2025-04-08",
+     "after": "2025-05-15",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.302925500343789,
+     "what": "Bitcoin +35.4% in 30 days (z +2.3)",
+     "held": true
+    },
+    {
+     "end": "2025-10-10",
+     "start": "2025-10-07",
+     "after": "2025-10-17",
+     "side": "fear",
+     "extreme": false,
+     "what": "Largest liquidation day in crypto history",
+     "z": null,
+     "held": true
+    },
+    {
+     "end": "2025-11-25",
+     "start": "2025-10-26",
+     "after": "2025-12-02",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.5435811374172659,
+     "what": "Bitcoin -23.7% in 30 days (z -1.5)",
+     "held": true
+    },
+    {
+     "end": "2026-02-05",
+     "start": "2026-01-06",
+     "after": "2026-02-12",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.1559384897501843,
+     "what": "Bitcoin -33.1% in 30 days (z -2.2)",
+     "held": false
+    },
+    {
+     "end": "2026-06-06",
+     "start": "2026-05-07",
+     "after": "2026-06-13",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.6214649717978347,
+     "what": "Bitcoin -24.9% in 30 days (z -1.6)",
+     "held": false
+    },
+    {
+     "end": "2026-08-27",
+     "start": "2026-07-28",
+     "after": "2026-09-03",
+     "side": "greed",
+     "extreme": false,
+     "z": 1.704426963335684,
+     "what": "Bitcoin +26.2% in 30 days (z +1.7)",
+     "held": false
+    },
+    {
+     "end": "2026-12-05",
+     "start": "2026-11-05",
+     "after": "2026-12-12",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.9252451975601037,
+     "what": "Bitcoin -44.9% in 30 days (z -2.9)",
+     "held": true
+    }
+   ]
+  },
+  "stocks": {
+   "data": [
+    "2021-12-06",
+    "2026-12-05"
+   ],
+   "normal_30d_swing": 4.42,
+   "episodes": [
+    {
+     "end": "2022-01-27",
+     "start": "2021-12-28",
+     "after": "2022-02-03",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.163003469513344,
+     "what": "S&P 500 (SPY) -9.6% in 30 days (z -2.2)",
+     "held": false
+    },
+    {
+     "end": "2022-02-24",
+     "start": "2022-02-21",
+     "after": "2022-03-03",
+     "side": "fear",
+     "extreme": false,
+     "what": "Russia invades Ukraine",
+     "z": null,
+     "held": true
+    },
+    {
+     "end": "2022-04-07",
+     "start": "2022-03-08",
+     "after": "2022-04-14",
+     "side": "greed",
+     "extreme": false,
+     "z": 1.8414877327556092,
+     "what": "S&P 500 (SPY) +8.1% in 30 days (z +1.8)",
+     "held": false
+    },
+    {
+     "end": "2022-05-19",
+     "start": "2022-04-19",
+     "after": "2022-05-26",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.82278982103721,
+     "what": "S&P 500 (SPY) -12.5% in 30 days (z -2.8)",
+     "held": false
+    },
+    {
+     "end": "2022-08-13",
+     "start": "2022-07-14",
+     "after": "2022-08-20",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.9420815591276215,
+     "what": "S&P 500 (SPY) +13.0% in 30 days (z +2.9)",
+     "held": false
+    },
+    {
+     "end": "2022-10-12",
+     "start": "2022-09-12",
+     "after": "2022-10-19",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.911943444009959,
+     "what": "S&P 500 (SPY) -12.9% in 30 days (z -2.9)",
+     "held": false
+    },
+    {
+     "end": "2022-11-11",
+     "start": "2022-10-12",
+     "after": "2022-11-18",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.6592814881266387,
+     "what": "S&P 500 (SPY) +11.8% in 30 days (z +2.7)",
+     "held": true
+    },
+    {
+     "end": "2023-02-02",
+     "start": "2023-01-03",
+     "after": "2023-02-09",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.1346513884286353,
+     "what": "S&P 500 (SPY) +9.4% in 30 days (z +2.1)",
+     "held": false
+    },
+    {
+     "end": "2023-03-13",
+     "start": "2023-03-10",
+     "after": "2023-03-20",
+     "side": "fear",
+     "extreme": false,
+     "what": "Silicon Valley Bank failure",
+     "z": null,
+     "held": true
+    },
+    {
+     "end": "2023-06-15",
+     "start": "2023-05-16",
+     "after": "2023-06-22",
+     "side": "greed",
+     "extreme": false,
+     "z": 1.7822565700851485,
+     "what": "S&P 500 (SPY) +7.9% in 30 days (z +1.8)",
+     "held": true
+    },
+    {
+     "end": "2023-10-03",
+     "start": "2023-09-03",
+     "after": "2023-10-10",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.4086094321615312,
+     "what": "S&P 500 (SPY) -6.2% in 30 days (z -1.4)",
+     "held": false
+    },
+    {
+     "end": "2023-11-26",
+     "start": "2023-10-27",
+     "after": "2023-12-03",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.4558233485480785,
+     "what": "S&P 500 (SPY) +10.9% in 30 days (z +2.5)",
+     "held": true
+    },
+    {
+     "end": "2024-08-05",
+     "start": "2024-07-06",
+     "after": "2024-08-12",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.5180507289223797,
+     "what": "S&P 500 (SPY) -6.7% in 30 days (z -1.5)",
+     "held": true
+    },
+    {
+     "end": "2024-08-05",
+     "start": "2024-08-02",
+     "after": "2024-08-12",
+     "side": "fear",
+     "extreme": false,
+     "what": "Yen carry-trade unwind, VIX spike",
+     "z": null,
+     "held": false
+    },
+    {
+     "end": "2024-12-18",
+     "start": "2024-12-15",
+     "after": "2024-12-25",
+     "side": "fear",
+     "extreme": false,
+     "what": "Hawkish Fed, S&P -3% in a day",
+     "z": null,
+     "held": true
+    },
+    {
+     "end": "2025-04-08",
+     "start": "2025-03-09",
+     "after": "2025-04-15",
+     "side": "fear",
+     "extreme": true,
+     "z": -3.0592422332565934,
+     "what": "S&P 500 (SPY) -13.5% in 30 days (z -3.1)",
+     "held": true
+    },
+    {
+     "end": "2025-05-08",
+     "start": "2025-04-08",
+     "after": "2025-05-15",
+     "side": "greed",
+     "extreme": true,
+     "z": 3.122181127678081,
+     "what": "S&P 500 (SPY) +13.8% in 30 days (z +3.1)",
+     "held": false
+    },
+    {
+     "end": "2026-03-28",
+     "start": "2026-02-26",
+     "after": "2026-04-04",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.9258278396365902,
+     "what": "S&P 500 (SPY) -8.5% in 30 days (z -1.9)",
+     "held": false
+    },
+    {
+     "end": "2026-04-28",
+     "start": "2026-03-29",
+     "after": "2026-05-05",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.890108061404331,
+     "what": "S&P 500 (SPY) +12.8% in 30 days (z +2.9)",
+     "held": false
+    },
+    {
+     "end": "2026-11-21",
+     "start": "2026-10-22",
+     "after": "2026-11-28",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.434792225435181,
+     "what": "S&P 500 (SPY) -10.8% in 30 days (z -2.4)",
+     "held": false
+    }
+   ]
+  },
+  "bonds": {
+   "data": [
+    "2021-12-06",
+    "2026-12-05"
+   ],
+   "normal_30d_swing": 4.15,
+   "episodes": [
+    {
+     "end": "2022-01-18",
+     "start": "2021-12-19",
+     "after": "2022-01-25",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.7144574763014504,
+     "what": "long Treasuries (TLT) -7.1% in 30 days (z -1.7)",
+     "held": true
+    },
+    {
+     "end": "2022-05-02",
+     "start": "2022-04-02",
+     "after": "2022-05-09",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.730950684520193,
+     "what": "long Treasuries (TLT) -11.3% in 30 days (z -2.7)",
+     "held": true
+    },
+    {
+     "end": "2022-07-14",
+     "start": "2022-06-14",
+     "after": "2022-07-21",
+     "side": "greed",
+     "extreme": false,
+     "z": 1.5298880001009503,
+     "what": "long Treasuries (TLT) +6.3% in 30 days (z +1.5)",
+     "held": false
+    },
+    {
+     "end": "2022-09-28",
+     "start": "2022-09-25",
+     "after": "2022-10-05",
+     "side": "fear",
+     "extreme": false,
+     "what": "UK gilt crisis, global bond rout",
+     "z": null,
+     "held": false
+    },
+    {
+     "end": "2022-10-21",
+     "start": "2022-09-21",
+     "after": "2022-10-28",
+     "side": "fear",
+     "extreme": true,
+     "z": -3.2658996902312536,
+     "what": "long Treasuries (TLT) -13.6% in 30 days (z -3.3)",
+     "held": false
+    },
+    {
+     "end": "2022-12-07",
+     "start": "2022-11-07",
+     "after": "2022-12-14",
+     "side": "greed",
+     "extreme": true,
+     "z": 4.247716711987117,
+     "what": "long Treasuries (TLT) +17.6% in 30 days (z +4.2)",
+     "held": true
+    },
+    {
+     "end": "2023-01-01",
+     "start": "2022-12-02",
+     "after": "2023-01-08",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.6406040706741403,
+     "what": "long Treasuries (TLT) -6.8% in 30 days (z -1.6)",
+     "held": false
+    },
+    {
+     "end": "2023-03-02",
+     "start": "2023-01-31",
+     "after": "2023-03-09",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.614792876959547,
+     "what": "long Treasuries (TLT) -6.7% in 30 days (z -1.6)",
+     "held": false
+    },
+    {
+     "end": "2023-03-13",
+     "start": "2023-03-10",
+     "after": "2023-03-20",
+     "side": "greed",
+     "extreme": false,
+     "what": "SVB failure, flight to Treasuries",
+     "z": null,
+     "held": true
+    },
+    {
+     "end": "2023-04-05",
+     "start": "2023-03-06",
+     "after": "2023-04-12",
+     "side": "greed",
+     "extreme": false,
+     "z": 1.7713559135101211,
+     "what": "long Treasuries (TLT) +7.3% in 30 days (z +1.8)",
+     "held": false
+    },
+    {
+     "end": "2023-08-18",
+     "start": "2023-07-19",
+     "after": "2023-08-25",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.0874872817293615,
+     "what": "long Treasuries (TLT) -8.7% in 30 days (z -2.1)",
+     "held": false
+    },
+    {
+     "end": "2023-10-19",
+     "start": "2023-09-19",
+     "after": "2023-10-26",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.536716126251924,
+     "what": "long Treasuries (TLT) -10.5% in 30 days (z -2.5)",
+     "held": false
+    },
+    {
+     "end": "2023-12-15",
+     "start": "2023-11-15",
+     "after": "2023-12-22",
+     "side": "greed",
+     "extreme": true,
+     "z": 3.0685254760006715,
+     "what": "long Treasuries (TLT) +12.7% in 30 days (z +3.1)",
+     "held": true
+    },
+    {
+     "end": "2024-08-23",
+     "start": "2024-07-24",
+     "after": "2024-08-30",
+     "side": "greed",
+     "extreme": false,
+     "z": 1.8949458712996379,
+     "what": "long Treasuries (TLT) +7.9% in 30 days (z +1.9)",
+     "held": true
+    },
+    {
+     "end": "2024-12-06",
+     "start": "2024-11-06",
+     "after": "2024-12-13",
+     "side": "greed",
+     "extreme": false,
+     "z": 1.2076010228175555,
+     "what": "long Treasuries (TLT) +5.0% in 30 days (z +1.2)",
+     "held": false
+    },
+    {
+     "end": "2025-01-07",
+     "start": "2024-12-08",
+     "after": "2025-01-14",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.075437596468497,
+     "what": "long Treasuries (TLT) -8.6% in 30 days (z -2.1)",
+     "held": false
+    },
+    {
+     "end": "2025-03-03",
+     "start": "2025-02-01",
+     "after": "2025-03-10",
+     "side": "greed",
+     "extreme": false,
+     "z": 1.490133299953175,
+     "what": "long Treasuries (TLT) +6.2% in 30 days (z +1.5)",
+     "held": false
+    },
+    {
+     "end": "2025-04-09",
+     "start": "2025-04-06",
+     "after": "2025-04-16",
+     "side": "fear",
+     "extreme": false,
+     "what": "Treasury sell-off during the tariff shock",
+     "z": null,
+     "held": false
+    },
+    {
+     "end": "2025-05-21",
+     "start": "2025-05-18",
+     "after": "2025-05-28",
+     "side": "fear",
+     "extreme": false,
+     "what": "Moody's US downgrade, 30-year yield above 5%",
+     "z": null,
+     "held": false
+    },
+    {
+     "end": "2026-11-07",
+     "start": "2026-10-08",
+     "after": "2026-11-14",
+     "side": "greed",
+     "extreme": false,
+     "z": 1.4900618201535196,
+     "what": "long Treasuries (TLT) +6.2% in 30 days (z +1.5)",
+     "held": false
+    }
+   ]
+  },
+  "gold": {
+   "data": [
+    "2021-12-06",
+    "2026-12-05"
+   ],
+   "normal_30d_swing": 5.11,
+   "episodes": [
+    {
+     "end": "2022-03-08",
+     "start": "2022-02-06",
+     "after": "2022-03-15",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.6269053125016226,
+     "what": "gold (GLD) +13.4% in 30 days (z +2.6)",
+     "held": true
+    },
+    {
+     "end": "2022-05-13",
+     "start": "2022-04-13",
+     "after": "2022-05-20",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.6821195889974383,
+     "what": "gold (GLD) -8.6% in 30 days (z -1.7)",
+     "held": false
+    },
+    {
+     "end": "2022-07-16",
+     "start": "2022-06-16",
+     "after": "2022-07-23",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.5513932776795647,
+     "what": "gold (GLD) -7.9% in 30 days (z -1.6)",
+     "held": false
+    },
+    {
+     "end": "2022-09-24",
+     "start": "2022-08-25",
+     "after": "2022-10-01",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.2844759292065004,
+     "what": "gold (GLD) -6.6% in 30 days (z -1.3)",
+     "held": true
+    },
+    {
+     "end": "2022-12-03",
+     "start": "2022-11-03",
+     "after": "2022-12-10",
+     "side": "greed",
+     "extreme": false,
+     "z": 1.99310923248473,
+     "what": "gold (GLD) +10.2% in 30 days (z +2.0)",
+     "held": false
+    },
+    {
+     "end": "2023-02-24",
+     "start": "2023-01-25",
+     "after": "2023-03-03",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.379784434164634,
+     "what": "gold (GLD) -7.0% in 30 days (z -1.4)",
+     "held": true
+    },
+    {
+     "end": "2023-04-07",
+     "start": "2023-03-08",
+     "after": "2023-04-14",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.0857606064625656,
+     "what": "gold (GLD) +10.7% in 30 days (z +2.1)",
+     "held": false
+    },
+    {
+     "end": "2024-04-16",
+     "start": "2024-03-17",
+     "after": "2024-04-23",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.109325466804288,
+     "what": "gold (GLD) +10.8% in 30 days (z +2.1)",
+     "held": false
+    },
+    {
+     "end": "2025-05-07",
+     "start": "2025-04-07",
+     "after": "2025-05-14",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.6502284436810553,
+     "what": "gold (GLD) +13.5% in 30 days (z +2.7)",
+     "held": false
+    },
+    {
+     "end": "2025-10-20",
+     "start": "2025-09-20",
+     "after": "2025-10-27",
+     "side": "greed",
+     "extreme": true,
+     "z": 3.6935936275717953,
+     "what": "gold (GLD) +18.9% in 30 days (z +3.7)",
+     "held": true
+    },
+    {
+     "end": "2025-11-19",
+     "start": "2025-10-20",
+     "after": "2025-11-26",
+     "side": "fear",
+     "extreme": false,
+     "z": -1.3694034230803085,
+     "what": "gold (GLD) -7.0% in 30 days (z -1.4)",
+     "held": false
+    },
+    {
+     "end": "2026-01-29",
+     "start": "2025-12-30",
+     "after": "2026-02-05",
+     "side": "greed",
+     "extreme": true,
+     "z": 4.762843956660315,
+     "what": "gold (GLD) +24.3% in 30 days (z +4.8)",
+     "held": false
+    },
+    {
+     "end": "2026-03-26",
+     "start": "2026-02-24",
+     "after": "2026-04-02",
+     "side": "fear",
+     "extreme": true,
+     "z": -3.052261449861101,
+     "what": "gold (GLD) -15.6% in 30 days (z -3.1)",
+     "held": false
+    },
+    {
+     "end": "2026-06-11",
+     "start": "2026-05-12",
+     "after": "2026-06-18",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.7065804802794897,
+     "what": "gold (GLD) -13.8% in 30 days (z -2.7)",
+     "held": true
+    },
+    {
+     "end": "2026-08-26",
+     "start": "2026-07-27",
+     "after": "2026-09-02",
+     "side": "greed",
+     "extreme": true,
+     "z": 2.957884713383053,
+     "what": "gold (GLD) +15.1% in 30 days (z +3.0)",
+     "held": true
+    },
+    {
+     "end": "2026-11-21",
+     "start": "2026-10-22",
+     "after": "2026-11-28",
+     "side": "fear",
+     "extreme": true,
+     "z": -2.8982049305346043,
+     "what": "gold (GLD) -14.8% in 30 days (z -2.9)",
+     "held": false
+    }
+   ]
+  }
+ }
+}
