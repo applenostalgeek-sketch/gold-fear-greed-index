@@ -141,6 +141,13 @@ jobs:
         run: |
           python calibration/shadow_stocks.py
 
+      - name: Shadow mode, crypto dominance fix + Deribit measures (not shown on the site)
+        # Official crypto index with the dominance fix, and Deribit DVOL / funding
+        # recorded unused (calibration/). Reuses this morning's crypto data.
+        continue-on-error: true
+        run: |
+          python calibration/shadow_crypto.py
+
       - name: Mail the owner about data incidents
         # One mail listing every fallback the four scripts needed today (price
         # from Alpha Vantage, price held from yesterday, providers disagreeing).
@@ -240,6 +247,7 @@ jobs:
           git add data/pages-check.json 2>/dev/null || true   # exists once the new pages are live
           git add calibration/shadow-bonds.json 2>/dev/null || true   # shadow mode, never blocks the commit
           git add calibration/shadow-stocks.json 2>/dev/null || true
+          git add calibration/shadow-crypto.json 2>/dev/null || true
           git commit -m "Update Gold, Stocks, Crypto & Bonds Fear & Greed Indices - $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push
 
