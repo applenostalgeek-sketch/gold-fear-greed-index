@@ -1,7 +1,7 @@
 {
   "score": 46.9,
   "label": "Neutral",
-  "timestamp": "2026-12-05T04:07:59Z",
+  "timestamp": "2026-12-06T04:07:53Z",
   "components": {
     "yield_curve": {
       "score": 56.6,
@@ -35,6 +35,12 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-06",
+      "score": 46.9,
+      "label": "Neutral",
+      "price": 80.51
+    },
     {
       "date": "2026-12-05",
       "score": 46.9,
@@ -2215,12 +2221,6 @@
     },
     {
       "date": "2025-12-07",
-      "score": 49.9,
-      "label": "Neutral",
-      "price": 87.49
-    },
-    {
-      "date": "2025-12-06",
       "score": 49.9,
       "label": "Neutral",
       "price": 87.49

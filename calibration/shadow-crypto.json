@@ -1,0 +1,22 @@
+{
+ "what": "Official crypto index with the dominance fix (V1), plus Deribit DVOL and funding recorded unused. Not shown on the site.",
+ "started": "2026-12-06",
+ "history": [
+  {
+   "date": "2026-12-06",
+   "official": 21.9,
+   "official_label": "Extreme Fear",
+   "shadow": 16.7,
+   "shadow_label": "Extreme Fear",
+   "dominance_official": 76.2,
+   "dominance_fixed": 50.0,
+   "eth_14d_pct": -19.1,
+   "unused_measures": {
+    "dvol": 94.55,
+    "dvol_date": "2026-12-06",
+    "funding_7d_bp": -2.029,
+    "funding_points": 168
+   }
+  }
+ ]
+}

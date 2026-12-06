@@ -2,13 +2,13 @@
   "built": [
     {
       "page": "gold",
-      "score": 43.0,
+      "score": 42.5,
       "since": "16 Nov",
       "price": 346.91,
-      "ch": 5,
-      "streak": 3,
+      "ch": 4,
+      "streak": 4,
       "usual": 4,
-      "why": "Real yields are high at 2.95%, the biggest drag on the score. Elevated market volatility partly offsets that weakness."
+      "why": "Momentum is weak, with gold below its 50-day average — the biggest drag on the score. Elevated market volatility partly offsets that weakness."
     },
     {
       "page": "bonds",
@@ -16,7 +16,7 @@
       "since": "13 Nov",
       "price": 80.51,
       "ch": 3,
-      "streak": 1,
+      "streak": 2,
       "usual": 4,
       "why": "High-yield bonds trailed investment grade by 1.2 points since 13 Nov, the biggest drag on the score. Gains in long-term Treasuries pull the other way."
     },
@@ -26,31 +26,31 @@
       "since": "16 Nov",
       "price": 728.08,
       "ch": -8,
-      "streak": 1,
+      "streak": 2,
       "usual": 5,
       "why": "The S&P 500 fell 1.6% since 16 Nov, the biggest drag on the score. Broad market participation partly offsets that weakness."
     },
     {
       "page": "crypto",
-      "score": 24.0,
-      "since": "21 Nov",
-      "price": 44241.8,
-      "ch": 4,
-      "streak": 1,
+      "score": 21.9,
+      "since": "22 Nov",
+      "price": 44152.99,
+      "ch": -6,
+      "streak": 2,
       "usual": 2,
       "why": "Bitcoin fell 41.7% over 30 days, taking the index’s largest component to zero. Ether falling less than Bitcoin partly offsets that weakness."
     },
     {
       "page": "home",
-      "score": 39.8,
-      "ch": -1,
-      "streak": 23,
+      "score": 39.2,
+      "ch": -2,
+      "streak": 24,
       "usual": 3,
       "markets": [
         "3 of 4",
         "Markets fearful"
       ],
-      "why": "Three of four markets are in Fear or Extreme Fear; Bonds hold up best at 47. Gold rose 8.6 points since yesterday, the biggest move of the day."
+      "why": "Three of four markets are in Fear or Extreme Fear; Bonds hold up best at 47."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-05",
+  "run_day": "2026-12-06",
   "scores": {
-    "gold": 43.0,
+    "gold": 42.5,
     "bonds": 46.9,
     "stocks": 45.4,
-    "crypto": 24.0
+    "crypto": 21.9
   },
-  "composite": 39.8
+  "composite": 39.2
 }
