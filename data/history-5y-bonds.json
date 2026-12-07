@@ -1,10 +1,10 @@
 {
   "asset": "bonds",
-  "generated": "2026-12-06T04:07:56Z",
+  "generated": "2026-12-07T04:07:55Z",
   "total_days": 1826,
   "date_range": {
-    "start": "2021-12-07",
-    "end": "2026-12-06"
+    "start": "2021-12-08",
+    "end": "2026-12-07"
   },
   "score_stats": {
     "min": 26.8,
@@ -12,12 +12,6 @@
     "avg": 49.3
   },
   "history": [
-    {
-      "date": "2021-12-07",
-      "score": 74.5,
-      "label": "Greed",
-      "price": 128.06
-    },
     {
       "date": "2021-12-08",
       "score": 68.4,
@@ -10964,6 +10958,12 @@
     },
     {
       "date": "2026-12-06",
+      "score": 46.9,
+      "label": "Neutral",
+      "price": 80.51
+    },
+    {
+      "date": "2026-12-07",
       "score": 46.9,
       "label": "Neutral",
       "price": 80.51

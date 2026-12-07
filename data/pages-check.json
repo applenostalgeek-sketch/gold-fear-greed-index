@@ -2,11 +2,11 @@
   "built": [
     {
       "page": "gold",
-      "score": 42.5,
+      "score": 42.6,
       "since": "16 Nov",
       "price": 346.91,
       "ch": 4,
-      "streak": 4,
+      "streak": 5,
       "usual": 4,
       "why": "Momentum is weak, with gold below its 50-day average — the biggest drag on the score. Elevated market volatility partly offsets that weakness."
     },
@@ -16,7 +16,7 @@
       "since": "13 Nov",
       "price": 80.51,
       "ch": 3,
-      "streak": 2,
+      "streak": 3,
       "usual": 4,
       "why": "High-yield bonds trailed investment grade by 1.2 points since 13 Nov, the biggest drag on the score. Gains in long-term Treasuries pull the other way."
     },
@@ -26,25 +26,25 @@
       "since": "16 Nov",
       "price": 728.08,
       "ch": -8,
-      "streak": 2,
+      "streak": 3,
       "usual": 5,
       "why": "The S&P 500 fell 1.6% since 16 Nov, the biggest drag on the score. Broad market participation partly offsets that weakness."
     },
     {
       "page": "crypto",
-      "score": 21.9,
-      "since": "22 Nov",
-      "price": 44152.99,
-      "ch": -6,
-      "streak": 2,
+      "score": 22.5,
+      "since": "23 Nov",
+      "price": 47201.9,
+      "ch": -7,
+      "streak": 3,
       "usual": 2,
-      "why": "Bitcoin fell 41.7% over 30 days, taking the index’s largest component to zero. Ether falling less than Bitcoin partly offsets that weakness."
+      "why": "Bitcoin fell 37.7% over 30 days, taking the index’s largest component to zero. Ether falling less than Bitcoin partly offsets that weakness."
     },
     {
       "page": "home",
-      "score": 39.2,
+      "score": 39.4,
       "ch": -2,
-      "streak": 24,
+      "streak": 25,
       "usual": 3,
       "markets": [
         "3 of 4",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-06",
+  "run_day": "2026-12-07",
   "scores": {
-    "gold": 42.5,
+    "gold": 42.6,
     "bonds": 46.9,
     "stocks": 45.4,
-    "crypto": 21.9
+    "crypto": 22.5
   },
-  "composite": 39.2
+  "composite": 39.4
 }
