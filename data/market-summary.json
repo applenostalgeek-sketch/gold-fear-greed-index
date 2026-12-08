@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-07",
-  "timestamp": "2026-12-07T04:08:52Z",
-  "session": "2026-12-06",
+  "date": "2026-12-08",
+  "timestamp": "2026-12-08T04:08:18Z",
+  "session": "2026-12-07",
   "is_new": true,
   "source": "ai",
-  "summary": "Only crypto traded into Sunday's close, and bitcoin's slide deepened again, down nearly 38% over 30 days with RSI near 22 and dominance climbing as altcoins fell even harder, pulling the crypto score into extreme fear. Gold, stocks and bonds carried over Friday's levels, still pinned by a firmer dollar and higher real yields with volatility running above average.",
-  "tweet": "Crypto was the only market open Sunday and it kept bleeding, bitcoin -38% in 30 days; gold, stocks and bonds just carried Friday's fear-driven close.",
+  "summary": "Bitcoin's slide deepened again, down roughly 37% over 30 days with RSI near 22, dominance rising as altcoins underperformed even further and volatility holding above 100% annualized. Equities and gold stayed under pressure as the dollar held a firmer footing near 104.7 and real yields near 2.9% kept risk appetite in check, with VIX still above its average.",
+  "tweet": "Bitcoin's deleveraging rolled on while a firmer dollar and higher real yields kept stocks and gold capped and volatility elevated.",
   "scores": {
     "gold": {
-      "score": 42.6,
+      "score": 44.7,
       "label": "Fear"
     },
     "stocks": {
-      "score": 45.4,
+      "score": 44.9,
       "label": "Fear"
     },
     "crypto": {
-      "score": 22.5,
+      "score": 21.4,
       "label": "Extreme Fear"
     },
     "bonds": {
-      "score": 46.9,
+      "score": 47.5,
       "label": "Neutral"
     },
     "sentiment": {
-      "score": 39.4,
+      "score": 39.6,
       "label": "Fear"
     }
   }

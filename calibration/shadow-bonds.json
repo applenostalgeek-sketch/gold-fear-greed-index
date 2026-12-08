@@ -45,6 +45,28 @@
     "tlt_close": 80.51,
     "tlt_close_date": "2026-12-04"
    }
+  },
+  {
+   "date": "2026-12-08",
+   "official": 47.5,
+   "official_label": "Neutral",
+   "shadow": 48.6,
+   "shadow_label": "Neutral",
+   "components": {
+    "duration": 59.9,
+    "real_rates": 18.4,
+    "bonds_vs_stocks": 85.2,
+    "volatility": 19.6
+   },
+   "detail": {
+    "tlt_change_pct": 1.57,
+    "spy_change_pct": -4.4,
+    "real_yield": 2.9,
+    "real_yield_date": "2026-12-04",
+    "vol_ratio": 1.394,
+    "tlt_close": 80.63,
+    "tlt_close_date": "2026-12-07"
+   }
   }
  ]
 }

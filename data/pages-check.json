@@ -2,55 +2,55 @@
   "built": [
     {
       "page": "gold",
-      "score": 42.6,
-      "since": "16 Nov",
-      "price": 346.91,
-      "ch": 4,
-      "streak": 5,
+      "score": 44.7,
+      "since": "17 Nov",
+      "price": 346.38,
+      "ch": 5,
+      "streak": 6,
       "usual": 4,
-      "why": "Momentum is weak, with gold below its 50-day average — the biggest drag on the score. Elevated market volatility partly offsets that weakness."
+      "why": "Real yields are high at 2.90%, the biggest drag on the score. Elevated market volatility partly offsets that weakness."
     },
     {
       "page": "bonds",
-      "score": 46.9,
-      "since": "13 Nov",
-      "price": 80.51,
-      "ch": 3,
-      "streak": 3,
+      "score": 47.5,
+      "since": "16 Nov",
+      "price": 80.63,
+      "ch": 5,
+      "streak": 4,
       "usual": 4,
-      "why": "High-yield bonds trailed investment grade by 1.2 points since 13 Nov, the biggest drag on the score. Gains in long-term Treasuries pull the other way."
+      "why": "High-yield bonds trailed investment grade by 1.1 points since 16 Nov, the biggest drag on the score. Gains in long-term Treasuries pull the other way."
     },
     {
       "page": "stocks",
-      "score": 45.4,
-      "since": "16 Nov",
-      "price": 728.08,
-      "ch": -8,
-      "streak": 3,
+      "score": 44.9,
+      "since": "17 Nov",
+      "price": 721.14,
+      "ch": -1,
+      "streak": 4,
       "usual": 5,
-      "why": "The S&P 500 fell 1.6% since 16 Nov, the biggest drag on the score. Broad market participation partly offsets that weakness."
+      "why": "The S&P 500 fell 1.5% since 17 Nov, the biggest drag on the score. Broad market participation partly offsets that weakness."
     },
     {
       "page": "crypto",
-      "score": 22.5,
-      "since": "23 Nov",
-      "price": 47201.9,
-      "ch": -7,
-      "streak": 3,
+      "score": 21.4,
+      "since": "24 Nov",
+      "price": 47017.51,
+      "ch": -8,
+      "streak": 4,
       "usual": 2,
-      "why": "Bitcoin fell 37.7% over 30 days, taking the index’s largest component to zero. Ether falling less than Bitcoin partly offsets that weakness."
+      "why": "Bitcoin fell 37% over 30 days, taking the index’s largest component to zero. Ether falling less than Bitcoin partly offsets that weakness."
     },
     {
       "page": "home",
-      "score": 39.4,
-      "ch": -2,
-      "streak": 25,
+      "score": 39.6,
+      "ch": 0,
+      "streak": 26,
       "usual": 3,
       "markets": [
         "3 of 4",
         "Markets fearful"
       ],
-      "why": "Three of four markets are in Fear or Extreme Fear; Bonds hold up best at 47."
+      "why": "Three of four markets are in Fear or Extreme Fear; Bonds hold up best at 48."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-07",
+  "run_day": "2026-12-08",
   "scores": {
-    "gold": 42.6,
-    "bonds": 46.9,
-    "stocks": 45.4,
-    "crypto": 22.5
+    "gold": 44.7,
+    "bonds": 47.5,
+    "stocks": 44.9,
+    "crypto": 21.4
   },
-  "composite": 39.4
+  "composite": 39.6
 }
