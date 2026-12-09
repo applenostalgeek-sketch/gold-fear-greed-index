@@ -2,55 +2,55 @@
   "built": [
     {
       "page": "gold",
-      "score": 44.7,
-      "since": "17 Nov",
-      "price": 346.38,
-      "ch": 5,
-      "streak": 6,
+      "score": 48.1,
+      "since": "18 Nov",
+      "price": 344.61,
+      "ch": 7,
+      "streak": 1,
       "usual": 4,
-      "why": "Real yields are high at 2.90%, the biggest drag on the score. Elevated market volatility partly offsets that weakness."
+      "why": "Real yields are high at 2.89%, the biggest drag on the score. Elevated market volatility pulls the other way."
     },
     {
       "page": "bonds",
-      "score": 47.5,
-      "since": "16 Nov",
-      "price": 80.63,
-      "ch": 5,
-      "streak": 4,
+      "score": 50.3,
+      "since": "17 Nov",
+      "price": 80.38,
+      "ch": 9,
+      "streak": 5,
       "usual": 4,
-      "why": "High-yield bonds trailed investment grade by 1.1 points since 16 Nov, the biggest drag on the score. Gains in long-term Treasuries pull the other way."
+      "why": "Long-term Treasuries (TLT) rose 1% since 17 Nov, the biggest lift to the score. High real yields pull the other way."
     },
     {
       "page": "stocks",
-      "score": 44.9,
-      "since": "17 Nov",
-      "price": 721.14,
-      "ch": -1,
-      "streak": 4,
-      "usual": 5,
-      "why": "The S&P 500 fell 1.5% since 17 Nov, the biggest drag on the score. Broad market participation partly offsets that weakness."
+      "score": 48.9,
+      "since": "18 Nov",
+      "price": 724.36,
+      "ch": 7,
+      "streak": 1,
+      "usual": 3,
+      "why": "Momentum is weak, with the S&P 500 below its 50-day average — the biggest drag on the score. Broad market participation pulls the other way."
     },
     {
       "page": "crypto",
-      "score": 21.4,
-      "since": "24 Nov",
-      "price": 47017.51,
+      "score": 20.9,
+      "since": "25 Nov",
+      "price": 47419.59,
       "ch": -8,
-      "streak": 4,
+      "streak": 5,
       "usual": 2,
       "why": "Bitcoin fell 37% over 30 days, taking the index’s largest component to zero. Ether falling less than Bitcoin partly offsets that weakness."
     },
     {
       "page": "home",
-      "score": 39.6,
-      "ch": 0,
-      "streak": 26,
+      "score": 42.1,
+      "ch": 3,
+      "streak": 27,
       "usual": 3,
       "markets": [
-        "3 of 4",
+        "1 of 4",
         "Markets fearful"
       ],
-      "why": "Three of four markets are in Fear or Extreme Fear; Bonds hold up best at 48."
+      "why": "Crypto drags the average down at 21. Stocks rose 4 points since yesterday, the biggest move of the day."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-08",
+  "run_day": "2026-12-09",
   "scores": {
-    "gold": 44.7,
-    "bonds": 47.5,
-    "stocks": 44.9,
-    "crypto": 21.4
+    "gold": 48.1,
+    "bonds": 50.3,
+    "stocks": 48.9,
+    "crypto": 20.9
   },
-  "composite": 39.6
+  "composite": 42.1
 }
