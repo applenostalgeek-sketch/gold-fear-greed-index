@@ -1,31 +1,31 @@
 {
-  "date": "2026-12-09",
-  "timestamp": "2026-12-09T04:10:07Z",
-  "session": "2026-12-08",
+  "date": "2026-12-10",
+  "timestamp": "2026-12-10T04:12:38Z",
+  "session": "2026-12-09",
   "is_new": true,
   "source": "ai",
-  "summary": "Crypto's selloff extended into extreme fear as bitcoin's 30-day drop approached 37% with RSI near 24 and volatility above 100% annualized, while altcoins fell even harder and pushed dominance higher. Equities and gold stayed capped by a firm dollar near 104.7 and 10-year real yields near 2.9%, with VIX elevated above its average keeping risk appetite subdued.",
-  "tweet": "Bitcoin's extreme-fear slide deepened near -37% in 30 days as a firm dollar and 2.9% real yields kept stocks and gold in check, VIX still above average.",
+  "summary": "Crypto extended its rout into extreme fear as bitcoin's 30-day decline widened past 33% with RSI near 27 and volatility topping 100% annualized, while surging sell volume pointed to continued forced deleveraging across altcoins. Stocks and gold stayed pinned in neutral, capped by a firm dollar near 104.7 and 10-year real yields near 2.9% even as VIX held above average.",
+  "tweet": "Bitcoin's 30-day slide past -33% and near-record volatility kept crypto in extreme fear, while a firm dollar and 2.9% real yields held stocks and gold in neutral.",
   "scores": {
     "gold": {
-      "score": 48.1,
+      "score": 54.2,
       "label": "Neutral"
     },
     "stocks": {
-      "score": 48.9,
+      "score": 52.4,
       "label": "Neutral"
     },
     "crypto": {
-      "score": 20.9,
+      "score": 21.8,
       "label": "Extreme Fear"
     },
     "bonds": {
-      "score": 50.3,
+      "score": 51.8,
       "label": "Neutral"
     },
     "sentiment": {
-      "score": 42.0,
-      "label": "Fear"
+      "score": 45.0,
+      "label": "Neutral"
     }
   }
 }

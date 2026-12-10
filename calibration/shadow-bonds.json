@@ -89,6 +89,28 @@
     "tlt_close": 80.38,
     "tlt_close_date": "2026-12-08"
    }
+  },
+  {
+   "date": "2026-12-10",
+   "official": 51.8,
+   "official_label": "Neutral",
+   "shadow": 58.6,
+   "shadow_label": "Greed",
+   "components": {
+    "duration": 64.6,
+    "real_rates": 18.8,
+    "bonds_vs_stocks": 69.8,
+    "volatility": 75.0
+   },
+   "detail": {
+    "tlt_change_pct": 2.32,
+    "spy_change_pct": -1.05,
+    "real_yield": 2.88,
+    "real_yield_date": "2026-12-08",
+    "vol_ratio": 0.676,
+    "tlt_close": 81.07,
+    "tlt_close_date": "2026-12-09"
+   }
   }
  ]
 }

@@ -65,6 +65,22 @@
     "funding_7d_bp": -2.402,
     "funding_points": 168
    }
+  },
+  {
+   "date": "2026-12-10",
+   "official": 21.8,
+   "official_label": "Extreme Fear",
+   "shadow": 17.6,
+   "shadow_label": "Extreme Fear",
+   "dominance_official": 70.8,
+   "dominance_fixed": 50.0,
+   "eth_14d_pct": -12.3,
+   "unused_measures": {
+    "dvol": 72.24,
+    "dvol_date": "2026-12-10",
+    "funding_7d_bp": -2.464,
+    "funding_points": 168
+   }
   }
  ]
 }
