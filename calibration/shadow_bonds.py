@@ -25,6 +25,19 @@ Bench, against the current formula rebuilt the same way: working episodes 14/14
 an extreme zone 0.6 %. Known weak point: noisier (77 zone changes a year instead
 of 51), so the bonds alert threshold would have to go from 7 to about 14 points.
 
+Variant C8, added 2026-12-11, recorded next to C2 (shadow_c8). In its first days
+C2 jumped +9 into Greed on a day TLT fell (9 Dec): a -1.6 % day left the 5-day
+volatility window. Over five years C2's volatility component made 111 of the 123
+points pushed against the market on TLT's big days (top 10 % moves): it does not
+know the market's direction, and a 5-day window lets one day decide. C8 measures
+volatility over 10 days against 60 (x116.61, first-half calibration like the
+others) and halves its weight: duration 45 %, real rates 22.5 %, bonds/stocks
+22.5 %, volatility 10 %. Bench: no episode broken (working 14/14, held back 5/6,
+as C2), big days against the market 12.7 % -> 4.8 %, alerts against the price
+3/26 -> 0/20 at a 14-point threshold, zone changes 76 -> 69 a year, calm days in
+an extreme zone 0.6 % -> 1.0 %. Variants C6 (10/60 at 20 %) and C7 (5/30 at
+10 %) were graded too (calibration/work/bonds_vol.py).
+
 It runs after the official calculation, in its own step that can fail without
 consequence, and touches no file of the site. It asks Yahoo for two tickers
 (TLT, SPY) and FRED for one series: the official script is left untouched.
@@ -43,6 +56,8 @@ REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / 'calibration' / 'shadow-bonds.json'
 K_DUR, K_REAL, CENTRE_REAL, K_REL, K_VOL = 6.29, 22.12, 1.47, 5.88, 77.30
 W = {'duration': 0.40, 'real_rates': 0.20, 'bonds_vs_stocks': 0.20, 'volatility': 0.20}
+K_VOL_LONG = 116.61   # C8: 10-day vs 60-day volatility
+W8 = {'duration': 0.45, 'real_rates': 0.225, 'bonds_vs_stocks': 0.225, 'volatility': 0.10}
 
 
 def clamp(x):
@@ -55,8 +70,8 @@ def label(s):
 
 
 def closes(ticker):
-    h = yf.Ticker(ticker).history(period='3mo')['Close'].dropna()
-    if len(h) < 32:
+    h = yf.Ticker(ticker).history(period='6mo')['Close'].dropna()
+    if len(h) < 62:
         raise ValueError(f'{ticker}: only {len(h)} closes')
     return h
 
@@ -85,7 +100,11 @@ def compute():
         'volatility': clamp(50 + K_VOL * (1 - vol_ratio)),
     }
     score = round(sum(comps[k] * w for k, w in W.items()), 1)
-    detail = {'tlt_change_pct': round(float(tlt15), 2), 'spy_change_pct': round(float(spy15), 2),
+    vol_ratio_long = ret.tail(10).std() / ret.tail(60).std()
+    comps8 = {**comps, 'volatility': clamp(50 + K_VOL_LONG * (1 - vol_ratio_long))}
+    score8 = round(sum(comps8[k] * w for k, w in W8.items()), 1)
+    detail = {'c8': score8, 'c8_volatility': round(comps8['volatility'], 1), 'vol_ratio_10_60': round(float(vol_ratio_long), 3),
+              'tlt_change_pct': round(float(tlt15), 2), 'spy_change_pct': round(float(spy15), 2),
               'real_yield': real, 'real_yield_date': real_date, 'vol_ratio': round(float(vol_ratio), 3),
               'tlt_close': round(float(tlt.iloc[-1]), 2), 'tlt_close_date': str(tlt.index[-1].date())}
     return score, {k: round(v, 1) for k, v in comps.items()}, detail
@@ -96,14 +115,15 @@ def main():
     official = json.loads((REPO / 'data' / 'bonds-fear-greed.json').read_text())
     score, comps, detail = compute()
     row = {'date': today, 'official': official.get('score'), 'official_label': official.get('label'),
-           'shadow': score, 'shadow_label': label(score), 'components': comps, 'detail': detail}
+           'shadow': score, 'shadow_label': label(score), 'shadow_c8': detail.pop('c8'), 'components': comps, 'detail': detail}
+    row['shadow_c8_label'] = label(row['shadow_c8'])
     data = json.loads(OUT.read_text()) if OUT.exists() else {
         'what': 'Candidate bonds formula C2, computed next to the official index. Not shown on the site.',
         'started': today, 'history': []}
     data['history'] = [r for r in data['history'] if r['date'] != today] + [row]
     OUT.write_text(json.dumps(data, indent=1) + '\n')
     print(f"Shadow bonds {today}: official {row['official']} ({row['official_label']}) · "
-          f"shadow C2 {score} ({row['shadow_label']}) · {comps}")
+          f"shadow C2 {score} ({row['shadow_label']}) · C8 {row['shadow_c8']} ({row['shadow_c8_label']}) · {comps}")
 
 
 if __name__ == '__main__':

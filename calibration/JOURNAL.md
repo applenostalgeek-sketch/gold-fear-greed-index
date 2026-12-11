@@ -117,6 +117,11 @@ Pour chaque fichier `shadow-*.json` :
 7. **Description Google des pages actions, obligations et crypto** (demandé par Jonathan le 8 déc) : elle est fixe, sans le chiffre du jour (`ASSET_PAGES = ["gold"]` dans `inject_scores.py`, choix d'avant la refonte), et deux d'entre elles citent des composants qu'on retire (« market participation » pour les actions ; « credit spreads, yield curve » pour les obligations). À la bascule : réécrire ces textes avec les nouveaux composants et y mettre le chiffre du jour, comme pour l'or (ajouter les pages à `ASSET_PAGES`, écrire leur `ASSET_METHODS`, vérifier avec `seo_compare.py`).
 8. **Le saut de la bascule ne doit pas déclencher d'alerte** : le jour où la formule change, l'indice peut sauter de plusieurs points (actions : 45 → 38 le 8 déc) sans que le marché ait bougé. Neutraliser les alertes « mouvement brusque » et « record » de cet indice ce jour-là.
 
+9. **Garde-fou des alertes** (« pas d'alerte si l'indice va à contre-sens du prix ») : décidé avec Jonathan le 11 déc de **ne rien faire avant la bascule**, pour ne pas régler une règle sur des formules qui disparaissent.
+   - Mesuré sur l'historique publié : à contre-sens, or 0/13, actions 0/40, crypto 2/25 (11 déc 2026, BTC −4,3 % ; 25 mai 2022, −0,3 %), obligations 2/28 (21 déc 2022 et 16 déc 2024, prix +0,3 %).
+   - Avec V1 + W2, il ne reste qu'un cas crypto en 5 ans (25 mai 2022).
+   - Après la bascule : le remesurer sur C2, S3 et V1(+W2), puis décider. Option envisagée : ne bloquer que si le prix va nettement à l'inverse (> 1 %), un seuil choisi après avoir vu les données, donc non validé.
+
 **Calendrier proposé le 8 déc** : décision le lundi 18 janvier 2027, puis une bascule par week-end, marchés fermés : obligations le samedi 23 janvier, actions le 30 janvier, crypto le 6 février. Chaque bascule est vérifiée sur un vrai matin avant de passer à la suivante.
 
 ## 11 déc 2026 : alerte crypto « Extreme Fear → Fear » envoyée à tort (80 inscrits)
@@ -159,6 +164,63 @@ Pour chaque fichier `shadow-*.json` :
 **Ajoutée au mode fantôme crypto le 11 déc**, à côté de V1 (champ `shadow_w2`). Le champ `volume_check` recalcule le volume officiel pour vérifier que la recopie est fidèle.
 - Le 11 déc a été complété après coup avec les bougies Yahoo jusqu'au 10 déc : volume_check 62,6 contre 62,4 publié, W2 22,7.
 - À noter : le volume officiel dépend de l'heure du calcul. À 4 h 07, la bougie du jour n'existe pas encore chez Yahoo ; à 11 h 50, elle existe mais incomplète, et le rapport tombe de 1,25 à 1,01. Un calcul en retard (cron de secours) donnerait donc un autre volume.
+
+## Point d'étape du 11 déc 2026 (4 jours de bourse en fantôme)
+
+| | Obligations : officiel / C2 | Actions : officiel / S3 | Crypto : officiel / V1 / W2 |
+|---|---|---|---|
+| 8 déc | 47,5 / 48,6 | 44,9 / 35,6 | 21,4 / 17,2 / – |
+| 9 déc | 50,3 / **57,7** | 48,9 / 41,1 | 20,9 / 17,7 / – |
+| 10 déc | 51,8 / 58,6 | 52,4 / 48,3 | 21,8 / 17,6 / – |
+| 11 déc | 51,9 / 61,0 | 50,1 / **49,1** | 29,8 / 24,2 / 22,7 |
+| Changements de zone | 0 / 2 | 1 / 1 | 1 / 0 / 0 |
+
+**Ce que le fantôme a montré et que le banc d'essai ne voyait pas : des « effets de bord de fenêtre »**, de la même famille que le défaut du volume crypto.
+- **Actions, 11 déc** (clôture du 10, S&P −2,9 %, VIX 20,7 → 26,2) : S3 **monte** de 48,3 à 49,1, alors que l'officiel baisse de 52,4 à 50,1.
+  - La variation sur 13 séances prend désormais pour base le 20 nov, jour de krach (689,81). Le prix passe donc de +1,24 % à +1,98 % un jour de forte baisse.
+  - QQQ face à XLP passe de 48 à 74,5 pour la même raison.
+  - Seul le VIX réagit (43 → 20).
+- **Obligations, 9 déc** (TLT −0,31 % ce jour-là) : C2 gagne +9,1 et passe en Greed.
+  - Le composant volatilité saute de 19,6 à 84,5, parce que la baisse de −1,61 % du 1er déc est sortie de la fenêtre de 5 jours (volatilité sur 5 jours 0,89 → 0,42).
+  - Avec le seuil actuel de 7, une alerte serait partie ; avec le seuil proposé de 14, non.
+- Les deux formules s'appuient davantage sur des variations courtes, donc sur un seul jour de base. Le banc d'essai juge les zones pendant les épisodes, **pas la cohérence au jour le jour**. C'est sans doute aussi ce qui explique leur nervosité (77 et 64 changements de zone par an).
+
+**Mesure de la cohérence au jour le jour, faite le 11 déc** (`calibration/work/coherence_daily.py`, règles fixées avant).
+- Un « gros jour » est l'un des 10 % de jours où le prix a le plus bougé sur 5 ans.
+- Un contresens, c'est l'indice qui part dans l'autre sens d'au moins 1 point ; un contresens fort, d'au moins 3 points.
+
+| | Gros jours à contresens | Contresens forts | Corrélation des variations quotidiennes | Alertes à contresens du prix |
+|---|---|---|---|---|
+| Actions actuel | 3,2 % | 0 % | +0,71 | 0/39 |
+| Actions S3 | 4,0 % | 1,6 % | **+0,74** | 4/104 au seuil 8, **0/41 au seuil 14** |
+| Obligations actuel | **23,8 %** | 6,3 % | +0,47 | 4/32 |
+| Obligations C2 | 12,7 % | 7,1 % | +0,55 | **17/118 au seuil 7**, 3/26 au seuil 14 |
+| Crypto actuel | 8,2 % | 3,3 % | +0,63 | 1/24 |
+| Crypto V1 + W2 | **5,4 %** | 3,3 % | +0,65 | 1/23 |
+
+- **Actions** : le cas du 10 déc est un effet réel mais faible et rare (+0,8 point). S3 est aussi cohérente que l'officiel, et même un peu plus. Avec le seuil de 14, aucune alerte ne part à contresens. **Rien à corriger.**
+- **Obligations** : C2 fait mieux que l'officiel, dont le miroir « crédit » contredit le marché un gros jour sur quatre.
+  - Mais **ses contresens viennent presque tous du composant volatilité** : 111 des 123 points poussés dans le mauvais sens.
+  - Ce composant ne connaît pas le sens du marché. Un gros jour de hausse du TLT (une fuite vers la sécurité) fait monter la volatilité sur 5 jours, donc il lit de la peur. Et quand ce jour sort de la fenêtre de 5 jours, il saute dans l'autre sens.
+  - C'est déjà l'ambiguïté notée en ajoutant C4. Or C4, sans volatilité, avait été écartée à cause de 2,8 % de jours calmes en zone extrême.
+  - **Piste à tester : une volatilité mesurée sur des fenêtres plus longues, ou un poids réduit.**
+- **Crypto** : V1 + W2 améliore la cohérence (5,4 % contre 8,2 %). Ce qui reste vient de la dominance et de la volatilité, qui a le même défaut de ne pas connaître le sens.
+
+**Variantes de la volatilité de C2, testées le 11 déc** (`calibration/work/bonds_vol.py`, règles fixées avant) :
+
+| | C0 actuel | C2 | C6 : 10/60 j, 20 % | C7 : 5/30 j, 10 % | **C8 : 10/60 j, 10 %** |
+|---|---|---|---|---|---|
+| Épisodes de travail (atteint / au pire moment) | 10 / 10 | 14 / 12 | 14 / 12 | 14 / 12 | 14 / 12 |
+| Épisodes mis de côté (atteint / au pire moment) | 2 / 2 | 5 / 5 | 5 / **4** | 5 / 5 | 5 / 5 |
+| Jours calmes en zone extrême | 0 % | 0,6 % | 0,2 % | 1,2 % | 1,0 % |
+| Changements de zone par an | 50 | 76 | 68 | 67 | 69 |
+| Seuil pour environ 6 alertes par an | 7 | 14 | 12 | 14 | 13 |
+| Gros jours à contresens (fort) | 23,8 % (6,3) | 12,7 % (7,1) | 7,1 % (2,4) | 4,8 % (2,4) | **4,8 % (1,6)** |
+| Alertes à contresens au seuil de 14 | 1/3 | 3/26 | 0/17 | 3/27 | **0/20** |
+
+- **C8 retenue, puis ajoutée au fantôme à côté de C2** (`shadow_c8`). Les jours du 6 au 11 déc ont été complétés après coup avec les clôtures et le CSV public de la FRED.
+- C6 rate l'épisode mis de côté de janvier 2022 au pire moment (47,7, Neutral, contre 39,2 pour C2).
+- ⚠️ **Le choix entre C6 et C8 s'est fait APRÈS l'ouverture des épisodes mis de côté.** Ils ne sont donc plus « jamais vus » pour ce choix-là. Le vrai test indépendant, c'est le fantôme.
 
 ## Questions ouvertes
 

@@ -1,5 +1,5 @@
 {
- "what": "Candidate bonds formula C2, computed next to the official index. Not shown on the site.",
+ "what": "Candidate bonds formula C2, computed next to the official index; from 2026-12-11 also variant C8 (shadow_c8). Not shown on the site.",
  "started": "2026-12-06",
  "history": [
   {
@@ -22,7 +22,10 @@
     "vol_ratio": 1.405,
     "tlt_close": 80.51,
     "tlt_close_date": "2026-12-04"
-   }
+   },
+   "shadow_c8": 50.8,
+   "shadow_c8_label": "Neutral",
+   "c8_note": "added afterwards (11 Dec) from closes up to 2026-12-04, real yield from FRED public CSV"
   },
   {
    "date": "2026-12-07",
@@ -44,7 +47,10 @@
     "vol_ratio": 1.405,
     "tlt_close": 80.51,
     "tlt_close_date": "2026-12-04"
-   }
+   },
+   "shadow_c8": 50.8,
+   "shadow_c8_label": "Neutral",
+   "c8_note": "added afterwards (11 Dec) from closes up to 2026-12-04, real yield from FRED public CSV"
   },
   {
    "date": "2026-12-08",
@@ -66,7 +72,10 @@
     "vol_ratio": 1.394,
     "tlt_close": 80.63,
     "tlt_close_date": "2026-12-07"
-   }
+   },
+   "shadow_c8": 56.0,
+   "shadow_c8_label": "Greed",
+   "c8_note": "added afterwards (11 Dec) from closes up to 2026-12-07, real yield from FRED public CSV"
   },
   {
    "date": "2026-12-09",
@@ -88,7 +97,10 @@
     "vol_ratio": 0.554,
     "tlt_close": 80.38,
     "tlt_close_date": "2026-12-08"
-   }
+   },
+   "shadow_c8": 51.8,
+   "shadow_c8_label": "Neutral",
+   "c8_note": "added afterwards (11 Dec) from closes up to 2026-12-08, real yield from FRED public CSV"
   },
   {
    "date": "2026-12-10",
@@ -110,7 +122,10 @@
     "vol_ratio": 0.676,
     "tlt_close": 81.07,
     "tlt_close_date": "2026-12-09"
-   }
+   },
+   "shadow_c8": 52.7,
+   "shadow_c8_label": "Neutral",
+   "c8_note": "added afterwards (11 Dec) from closes up to 2026-12-09, real yield from FRED public CSV"
   },
   {
    "date": "2026-12-11",
@@ -132,7 +147,10 @@
     "vol_ratio": 0.674,
     "tlt_close": 81.55,
     "tlt_close_date": "2026-12-10"
-   }
+   },
+   "shadow_c8": 55.7,
+   "shadow_c8_label": "Greed",
+   "c8_note": "added afterwards (11 Dec) from closes up to 2026-12-10, real yield from FRED public CSV"
   }
  ]
 }
