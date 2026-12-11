@@ -1,5 +1,5 @@
 {
- "what": "Official crypto index with the dominance fix (V1), plus Deribit DVOL and funding recorded unused. Not shown on the site.",
+ "what": "Official crypto index with the dominance fix (V1); from 2026-12-11 also V1 + progressive volume direction (W2); Deribit DVOL and funding recorded unused. Not shown on the site.",
  "started": "2026-12-06",
  "history": [
   {
@@ -96,7 +96,15 @@
     "dvol_date": "2026-12-11",
     "funding_7d_bp": -2.215,
     "funding_points": 168
-   }
+   },
+   "shadow_w2": 22.7,
+   "shadow_w2_label": "Extreme Fear",
+   "volume_official": 62.4,
+   "volume_check": 62.6,
+   "volume_progressive": 52.6,
+   "volume_ratio": 1.251,
+   "btc_6d_pct": 3.35,
+   "w2_note": "added afterwards (11 Dec, 12:00 UTC) from Yahoo daily candles up to 10 Dec, as the 04:07 run saw them"
   }
  ]
 }

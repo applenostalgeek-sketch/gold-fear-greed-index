@@ -25,6 +25,23 @@ daily record of two measures not used yet (Deribit implied volatility and fundin
      funding_7d  BTC-PERPETUAL funding, 7-day average, basis points per 8 hours
                  (positive: buyers pay to stay leveraged = greed; negative = fear)
 
+3. Volume fix (W2), added 2026-12-11 after a wrong alert. The volume component
+   multiplies the volume surge by a direction that is all or nothing: +1 if the
+   price is above its level 6 days ago, -1 if below. On 11 Dec 2026 the crash
+   low (5 Dec) became the comparison point, the direction flipped to "up" while
+   bitcoin was falling 4 %, the component jumped 18.7 -> 62.4 and the index
+   +8.0: an "Extreme Fear -> Fear" alert went to 80 subscribers. Over five years
+   that flip moved the index 4 points or more on 25 days and drove 2 of the 24
+   alerts. W2: the direction becomes progressive, 6-day change / 15.9 % clipped
+   to [-1, 1] (15.9 % = the move reached on 5 % of the first-half days, Dec
+   2021 - May 2024). Bench, with V1: no episode broken (working 12/12, held back
+   9/9), the two flip alerts gone, one alert added (22 Jan 2024, from V1), calm
+   days in an extreme zone 0.2 % -> 0 %, alerts 4.8 -> 4.6 a year.
+   Removing volume instead (W1) also passed the episodes but reshuffled 13
+   alerts and lost real ones (13 Jun 2022, BTC -16 %; 10 Oct 2025): rejected.
+   Needs bitcoin's last 3 months (one Yahoo call); the binary component is
+   recomputed too and checked against the official one (volume_check).
+
 Runs after the official calculation, in its own step that can fail without
 consequence, and touches no file of the site.
 """
@@ -56,6 +73,23 @@ def with_dominance_fix(official):
     fixed = min(dom['score'], 50.0) if eth <= 0 else dom['score']
     score = round(sum((fixed if k == 'dominance' else c['score']) * c['weight'] for k, c in comps.items()), 1)
     return score, fixed, eth
+
+
+X_DIR = 15.9   # % : a 6-day move this large counts as a full direction (W2)
+
+
+def volume_scores():
+    """Official volume component (binary direction) and W2 (progressive), same data."""
+    import yfinance as yf
+    h = yf.Ticker('BTC-USD').history(period='3mo').dropna(subset=['Close'])
+    if len(h) < 30:
+        raise ValueError(f'BTC-USD: only {len(h)} rows')
+    ratio = h['Volume'].tail(7).mean() / h['Volume'].tail(30).mean()
+    chg6 = (h['Close'].iloc[-1] / h['Close'].iloc[-7] - 1) * 100
+    def score(direction):
+        s = 50 + (ratio - 1) * 50 * direction if ratio >= 1 else 50 - (1 - ratio) * 30
+        return round(max(0.0, min(100.0, s)), 1)
+    return score(1 if chg6 > 0 else -1), score(max(-1.0, min(1.0, chg6 / X_DIR))), round(float(ratio), 3), round(float(chg6), 2)
 
 
 def deribit(method, **params):
@@ -92,13 +126,22 @@ def main():
            'shadow': score, 'shadow_label': label(score),
            'dominance_official': official['components']['dominance']['score'], 'dominance_fixed': fixed,
            'eth_14d_pct': eth, 'unused_measures': extra_measures()}
+    comps = official['components']
+    try:
+        check, prog, ratio, chg6 = volume_scores()
+        w2 = round(score + (prog - comps['volume']['score']) * comps['volume']['weight'], 1)
+        row.update({'shadow_w2': w2, 'shadow_w2_label': label(w2), 'volume_official': comps['volume']['score'],
+                    'volume_check': check, 'volume_progressive': prog, 'volume_ratio': ratio, 'btc_6d_pct': chg6})
+    except Exception as e:
+        row['w2_error'] = str(e)[:200]
     data = json.loads(OUT.read_text()) if OUT.exists() else {
-        'what': 'Official crypto index with the dominance fix (V1), plus Deribit DVOL and funding recorded unused. Not shown on the site.',
+        'what': 'Official crypto index with the dominance fix (V1); from 2026-12-11 also V1 + progressive volume direction (W2); Deribit DVOL and funding recorded unused. Not shown on the site.',
         'started': today, 'history': []}
     data['history'] = [r for r in data['history'] if r['date'] != today] + [row]
     OUT.write_text(json.dumps(data, indent=1) + '\n')
     print(f"Shadow crypto {today}: official {row['official']} ({row['official_label']}) · shadow V1 {score} ({row['shadow_label']}) · "
-          f"dominance {row['dominance_official']} -> {fixed} · unused {row['unused_measures']}")
+          f"dominance {row['dominance_official']} -> {fixed} · W2 (+ volume fix) {row.get('shadow_w2')} ({row.get('shadow_w2_label')}), "
+          f"volume {row.get('volume_official')} -> {row.get('volume_progressive')} (check {row.get('volume_check')}) {row.get('w2_error', '')}· unused {row['unused_measures']}")
 
 
 if __name__ == '__main__':
