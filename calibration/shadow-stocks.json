@@ -136,6 +136,33 @@
     "spy_close": 724.75,
     "spy_close_date": "2026-12-09"
    }
+  },
+  {
+   "date": "2026-12-11",
+   "official": 50.1,
+   "official_label": "Neutral",
+   "shadow": 49.1,
+   "shadow_label": "Neutral",
+   "components": {
+    "price": 62.7,
+    "vix": 20.4,
+    "momentum": 39.2,
+    "stocks_vs_bonds": 59.0,
+    "junk_bonds": 50.3,
+    "sector_rotation": 74.5
+   },
+   "detail": {
+    "spy_change_pct": 1.98,
+    "tlt_change_pct": 0.52,
+    "hyg_change_pct": 0.02,
+    "iei_change_pct": -0.0,
+    "qqq_change_pct": 3.97,
+    "xlp_change_pct": -0.61,
+    "vix": 26.23,
+    "rsi": 45.2,
+    "spy_close": 703.5,
+    "spy_close_date": "2026-12-10"
+   }
   }
  ]
 }
