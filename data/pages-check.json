@@ -2,55 +2,55 @@
   "built": [
     {
       "page": "gold",
-      "score": 54.0,
-      "since": "20 Nov",
-      "price": 338.14,
-      "ch": 20,
-      "streak": 3,
+      "score": 53.8,
+      "since": "23 Nov",
+      "price": 340.79,
+      "ch": 22,
+      "streak": 4,
       "usual": 4,
-      "why": "Market volatility is elevated, with the VIX at 26.2 — the biggest lift to the score. Weak momentum pulls the other way."
+      "why": "Market volatility is elevated, with the VIX at 23.2 — the biggest lift to the score. Higher real yields pull the other way."
     },
     {
       "page": "bonds",
-      "score": 51.9,
-      "since": "19 Nov",
-      "price": 81.55,
-      "ch": 8,
-      "streak": 7,
+      "score": 50.5,
+      "since": "20 Nov",
+      "price": 81.78,
+      "ch": 4,
+      "streak": 8,
       "usual": 4,
-      "why": "Long-term Treasuries (TLT) rose 1.9% since 19 Nov, the biggest lift to the score. Weak credit demand pulls the other way."
+      "why": "Long-term Treasuries (TLT) rose 0.8% since 20 Nov, the biggest lift to the score. High real yields pull the other way."
     },
     {
       "page": "stocks",
-      "score": 50.1,
-      "since": "20 Nov",
-      "price": 703.5,
-      "ch": 12,
-      "streak": 3,
+      "score": 47.2,
+      "since": "23 Nov",
+      "price": 705.29,
+      "ch": 20,
+      "streak": 4,
       "usual": 3,
-      "why": "The S&P 500 rose 2% since 20 Nov, the biggest lift to the score. An elevated VIX pulls the other way."
+      "why": "The S&P 500 fell 2.4% since 23 Nov, the biggest drag on the score. Broad market participation pulls the other way."
     },
     {
       "page": "crypto",
-      "score": 29.8,
-      "since": "27 Nov",
-      "price": 46712.82,
-      "ch": -4,
-      "streak": 1,
+      "score": 27.8,
+      "since": "28 Nov",
+      "price": 47517.41,
+      "ch": -6,
+      "streak": 2,
       "usual": 4,
-      "why": "Bitcoin fell 36.8% over 30 days, taking the index’s largest component to zero. Ether falling less than Bitcoin partly offsets that weakness."
+      "why": "Bitcoin fell 33.4% over 30 days, taking the index’s largest component to zero. Ether falling less than Bitcoin partly offsets that weakness."
     },
     {
       "page": "home",
-      "score": 46.5,
-      "ch": 10,
+      "score": 44.8,
+      "ch": 11,
       "streak": 1,
-      "usual": 5,
+      "usual": 3,
       "markets": [
-        "1 · 0",
-        "Fearful · greedy"
+        "1 of 4",
+        "Markets fearful"
       ],
-      "why": "Crypto leans to fear; the other markets are Neutral. Crypto rose 8 points since yesterday, the biggest move of the day."
+      "why": "Crypto drags the average down at 28."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-11",
+  "run_day": "2026-12-12",
   "scores": {
-    "gold": 54.0,
-    "bonds": 51.9,
-    "stocks": 50.1,
-    "crypto": 29.8
+    "gold": 53.8,
+    "bonds": 50.5,
+    "stocks": 47.2,
+    "crypto": 27.8
   },
-  "composite": 46.5
+  "composite": 44.8
 }

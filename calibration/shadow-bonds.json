@@ -151,6 +151,32 @@
    "shadow_c8": 55.7,
    "shadow_c8_label": "Greed",
    "c8_note": "added afterwards (11 Dec) from closes up to 2026-12-10, real yield from FRED public CSV"
+  },
+  {
+   "date": "2026-12-12",
+   "official": 50.5,
+   "official_label": "Neutral",
+   "shadow": 59.9,
+   "shadow_label": "Greed",
+   "shadow_c8": 54.8,
+   "components": {
+    "duration": 63.8,
+    "real_rates": 20.6,
+    "bonds_vs_stocks": 71.6,
+    "volatility": 79.9
+   },
+   "detail": {
+    "c8_volatility": 54.1,
+    "vol_ratio_10_60": 0.965,
+    "tlt_change_pct": 2.19,
+    "spy_change_pct": -1.48,
+    "real_yield": 2.8,
+    "real_yield_date": "2026-12-10",
+    "vol_ratio": 0.613,
+    "tlt_close": 81.78,
+    "tlt_close_date": "2026-12-11"
+   },
+   "shadow_c8_label": "Neutral"
   }
  ]
 }

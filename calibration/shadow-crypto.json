@@ -105,6 +105,29 @@
    "volume_ratio": 1.251,
    "btc_6d_pct": 3.35,
    "w2_note": "added afterwards (11 Dec, 12:00 UTC) from Yahoo daily candles up to 10 Dec, as the 04:07 run saw them"
+  },
+  {
+   "date": "2026-12-12",
+   "official": 27.8,
+   "official_label": "Fear",
+   "shadow": 22.7,
+   "shadow_label": "Extreme Fear",
+   "dominance_official": 75.6,
+   "dominance_fixed": 50.0,
+   "eth_14d_pct": -11.4,
+   "unused_measures": {
+    "dvol": 69.36,
+    "dvol_date": "2026-12-12",
+    "funding_7d_bp": -2.012,
+    "funding_points": 168
+   },
+   "shadow_w2": 22.7,
+   "shadow_w2_label": "Extreme Fear",
+   "volume_official": 50.2,
+   "volume_check": 50.2,
+   "volume_progressive": 50.2,
+   "volume_ratio": 1.005,
+   "btc_6d_pct": 10.46
   }
  ]
 }
