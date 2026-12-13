@@ -2,11 +2,11 @@
   "built": [
     {
       "page": "gold",
-      "score": 53.8,
+      "score": 53.7,
       "since": "23 Nov",
       "price": 340.79,
       "ch": 22,
-      "streak": 4,
+      "streak": 5,
       "usual": 4,
       "why": "Market volatility is elevated, with the VIX at 23.2 — the biggest lift to the score. Higher real yields pull the other way."
     },
@@ -16,7 +16,7 @@
       "since": "20 Nov",
       "price": 81.78,
       "ch": 4,
-      "streak": 8,
+      "streak": 9,
       "usual": 4,
       "why": "Long-term Treasuries (TLT) rose 0.8% since 20 Nov, the biggest lift to the score. High real yields pull the other way."
     },
@@ -26,31 +26,31 @@
       "since": "23 Nov",
       "price": 705.29,
       "ch": 20,
-      "streak": 4,
+      "streak": 5,
       "usual": 3,
       "why": "The S&P 500 fell 2.4% since 23 Nov, the biggest drag on the score. Broad market participation pulls the other way."
     },
     {
       "page": "crypto",
-      "score": 27.8,
-      "since": "28 Nov",
-      "price": 47517.41,
-      "ch": -6,
-      "streak": 2,
+      "score": 27.2,
+      "since": "29 Nov",
+      "price": 47947.9,
+      "ch": -9,
+      "streak": 3,
       "usual": 4,
-      "why": "Bitcoin fell 33.4% over 30 days, taking the index’s largest component to zero. Ether falling less than Bitcoin partly offsets that weakness."
+      "why": "Bitcoin fell 29.7% over 30 days, taking the index’s largest component to zero. Ether falling less than Bitcoin partly offsets that weakness."
     },
     {
       "page": "home",
-      "score": 44.8,
+      "score": 44.6,
       "ch": 11,
-      "streak": 1,
+      "streak": 2,
       "usual": 3,
       "markets": [
         "1 of 4",
         "Markets fearful"
       ],
-      "why": "Crypto drags the average down at 28."
+      "why": "Crypto drags the average down at 27."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-12",
+  "run_day": "2026-12-13",
   "scores": {
-    "gold": 53.8,
+    "gold": 53.7,
     "bonds": 50.5,
     "stocks": 47.2,
-    "crypto": 27.8
+    "crypto": 27.2
   },
-  "composite": 44.8
+  "composite": 44.6
 }

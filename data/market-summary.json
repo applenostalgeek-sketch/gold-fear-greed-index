@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-12",
-  "timestamp": "2026-12-12T04:17:17Z",
-  "session": "2026-12-11",
-  "is_new": true,
+  "date": "2026-12-13",
+  "timestamp": "2026-12-13T04:07:59Z",
+  "session": "2026-12-12",
+  "is_new": false,
   "source": "ai",
   "summary": "Stocks slid 2.9% on Friday as the S&P extended its two-week retreat, even as volatility eased off Thursday's highs and the dollar pulled back slightly from its two-week peak. Crypto stayed in fear territory with bitcoin still down roughly a third over 30 days, though its drawdown and RSI both ticked up from Thursday's lows.",
   "tweet": "Stocks dropped sharply Friday despite cooling VIX and a softer dollar, while bitcoin's rout eased slightly but sentiment stayed in fear. Note: I attempted multiple web searches to identify the specific catalysts (e.g.,...",
   "scores": {
     "gold": {
-      "score": 53.8,
+      "score": 53.7,
       "label": "Neutral"
     },
     "stocks": {
@@ -16,7 +16,7 @@
       "label": "Neutral"
     },
     "crypto": {
-      "score": 27.8,
+      "score": 27.2,
       "label": "Fear"
     },
     "bonds": {
@@ -24,7 +24,7 @@
       "label": "Neutral"
     },
     "sentiment": {
-      "score": 44.8,
+      "score": 44.6,
       "label": "Fear"
     }
   }
