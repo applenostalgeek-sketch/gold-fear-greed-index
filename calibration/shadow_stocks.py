@@ -28,6 +28,21 @@ Bench, against the production formula rebuilt the same way: working episodes
 extreme zone 1.4 %. Known weak point: noisier (64 zone changes a year instead of
 48), so the stocks alert threshold would go from 8 to about 14 points.
 
+Smoothed base (S3b), added 2026-12-13 after the live run of 11-12 Dec: SPY fell
+2.9 % on Thu 10 Dec but S3 moved +0.8, because its 13-session changes started from
+20 Nov (SPY -3.6 %, a low); the next day (SPY +0.3 %, VIX -11 %) the base became
+23 Nov (+4.7 %) and S3 fell 10.1 points: right level, one day late, and four
+components (price, stocks vs bonds, junk, sectors) jump together. S3b measures
+each change from the MEAN of the closes 11 to 15 sessions back instead of the single
+close 13 back; multipliers recalibrated on the first half by the same rule
+(price 6.75, stocks vs bonds 6.85, junk 14.58, sectors 5.61); VIX, momentum and the
+weights unchanged. Bench (calibration/work/stocks_base_fix.py, rules written first):
+working episodes 12/12, held back 7/8, nothing broken vs S3; big SPY days (top 10 %)
+with the index moving the other way 5 -> 0 (strongly 2 -> 0); correlation of daily
+changes 0.74 -> 0.87; days with SPY within 0.5 % but the index moving 4 points or more
+154 -> 92 in five years; alerts at 14 points 41 -> 28, none against the price.
+On 10-11 Dec 2026 it reads 49.2 -> 35.2 -> 44.0 (S3: 48.3 -> 49.1 -> 39.0).
+
 Runs after the official calculation, in its own step that can fail without
 consequence; touches no file of the site; the official script is left untouched.
 """
@@ -42,6 +57,7 @@ import yfinance as yf
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / 'calibration' / 'shadow-stocks.json'
 K_PRICE, K_VIX, VIX_CENTRE, K_SVB, K_JUNK, K_SECTOR = 6.42, 4.18, 19.14, 6.17, 13.84, 5.35
+K_B = {'price': 6.75, 'stocks_vs_bonds': 6.85, 'junk_bonds': 14.58, 'sector_rotation': 5.61}   # S3b
 W = {'price': 0.20, 'vix': 0.25, 'momentum': 0.10, 'stocks_vs_bonds': 0.15, 'junk_bonds': 0.15, 'sector_rotation': 0.15}
 
 
@@ -66,6 +82,11 @@ def change(s):
     return (s.iloc[-1] / s.iloc[-14] - 1) * 100
 
 
+def change_b(s):
+    """S3b: change from the mean of the closes 11 to 15 sessions back."""
+    return (s.iloc[-1] / s.iloc[-16:-11].mean() - 1) * 100
+
+
 def compute():
     spy = closes('SPY', '1y', 210)
     vix = closes('^VIX', '1mo', 1)
@@ -76,7 +97,9 @@ def compute():
     rsi = 100 - 100 / (1 + gain / loss) if loss else 100.0
     price, ma50, ma200 = spy.iloc[-1], spy.tail(50).mean(), spy.tail(200).mean()
     ma = 75 if price > ma50 and price > ma200 else 60 if price > ma50 else 40 if price > ma200 else 25
-    c = {t: change(s) for t, s in (('spy', spy), ('tlt', tlt), ('hyg', hyg), ('iei', iei), ('qqq', qqq), ('xlp', xlp))}
+    series = (('spy', spy), ('tlt', tlt), ('hyg', hyg), ('iei', iei), ('qqq', qqq), ('xlp', xlp))
+    c = {t: change(s) for t, s in series}
+    cb = {t: change_b(s) for t, s in series}
     comps = {
         'price': clamp(50 + K_PRICE * c['spy']),
         'vix': clamp(50 - K_VIX * (vix.iloc[-1] - VIX_CENTRE)),
@@ -86,24 +109,33 @@ def compute():
         'sector_rotation': clamp(50 + K_SECTOR * (c['qqq'] - c['xlp'])),
     }
     score = round(sum(comps[k] * w for k, w in W.items()), 1)
-    detail = {**{f'{t}_change_pct': round(float(v), 2) for t, v in c.items()}, 'vix': round(float(vix.iloc[-1]), 2),
+    comps_b = {**comps,
+               'price': clamp(50 + K_B['price'] * cb['spy']),
+               'stocks_vs_bonds': clamp(50 + K_B['stocks_vs_bonds'] * (cb['spy'] - cb['tlt'])),
+               'junk_bonds': clamp(50 + K_B['junk_bonds'] * (cb['hyg'] - cb['iei'])),
+               'sector_rotation': clamp(50 + K_B['sector_rotation'] * (cb['qqq'] - cb['xlp']))}
+    score_b = round(sum(comps_b[k] * w for k, w in W.items()), 1)
+    detail = {**{f'{t}_change_pct': round(float(v), 2) for t, v in c.items()},
+              **{f'{t}_change_b_pct': round(float(v), 2) for t, v in cb.items()}, 'vix': round(float(vix.iloc[-1]), 2),
               'rsi': round(float(rsi), 1), 'spy_close': round(float(price), 2), 'spy_close_date': str(spy.index[-1].date())}
-    return score, {k: round(v, 1) for k, v in comps.items()}, detail
+    rnd = lambda d: {k: round(v, 1) for k, v in d.items()}
+    return score, rnd(comps), detail, score_b, rnd(comps_b)
 
 
 def main():
     today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     official = json.loads((REPO / 'data' / 'stocks-fear-greed.json').read_text())
-    score, comps, detail = compute()
+    score, comps, detail, score_b, comps_b = compute()
     row = {'date': today, 'official': official.get('score'), 'official_label': official.get('label'),
-           'shadow': score, 'shadow_label': label(score), 'components': comps, 'detail': detail}
+           'shadow': score, 'shadow_label': label(score), 'components': comps,
+           'shadow_b': score_b, 'shadow_b_label': label(score_b), 'components_b': comps_b, 'detail': detail}
     data = json.loads(OUT.read_text()) if OUT.exists() else {
-        'what': 'Candidate stocks formula S3, computed next to the official index. Not shown on the site.',
+        'what': 'Candidate stocks formula S3; from 2026-12-13 also S3b (smoothed 13-session base). Computed next to the official index. Not shown on the site.',
         'started': today, 'history': []}
     data['history'] = [r for r in data['history'] if r['date'] != today] + [row]
     OUT.write_text(json.dumps(data, indent=1) + '\n')
     print(f"Shadow stocks {today}: official {row['official']} ({row['official_label']}) · "
-          f"shadow S3 {score} ({row['shadow_label']}) · {comps}")
+          f"shadow S3 {score} ({row['shadow_label']}) · S3b {score_b} ({row['shadow_b_label']}) · {comps}")
 
 
 if __name__ == '__main__':

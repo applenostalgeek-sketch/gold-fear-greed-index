@@ -232,6 +232,80 @@ Une bascule par week-end, marchés fermés, chacune vérifiée sur un vrai matin
 - C6 rate l'épisode mis de côté de janvier 2022 au pire moment (47,7, Neutral, contre 39,2 pour C2).
 - ⚠️ **Le choix entre C6 et C8 s'est fait APRÈS l'ouverture des épisodes mis de côté.** Ils ne sont donc plus « jamais vus » pour ce choix-là. Le vrai test indépendant, c'est le fantôme.
 
+## Premier regard du 13 déc 2026 (6 jours de bourse, PAS une mesure)
+
+Six séances ne prouvent rien statistiquement ; on regarde seulement si chaque version bouge
+dans le bon sens les jours où le marché bouge vraiment (cours Yahoo, run de 04:07 = clôture
+de la veille).
+
+**Crypto** (W2 recalculé pour 6-10 déc avec les bougies Yahoo, même formule que le fantôme) :
+
+| Run | BTC la veille | Officiel | V1 | V1 + W2 |
+|---|---|---|---|---|
+| 10 déc | +6,6 % | +0,9 | −0,1 | **+3,3** |
+| 11 déc | −7,0 % | **+8,0** | **+6,6** | +1,7 |
+
+W2 est la seule version qui monte le jour de hausse et bouge peu le jour de baisse
+(+1,7, encore à contre-sens mais petit). Va dans le sens du banc du 11 déc.
+
+**Obligations** : TLT monte doucement (+0,3 à +0,9 %/j, taux 10 ans 5,08 → 4,88 %), les trois
+versions montent : sens juste. Mais au run du 9 déc (TLT −0,3 %), le composant volatilité
+de C2 passe de 19,6 à 84,5 et C2 prend +9,1 (Peur → Avidité) ; C8 baisse de 4,2. Le défaut
+mesuré sur 5 ans (test de cohérence du 11 déc) se voit en vrai. C2 lit « Greed » (61) pour
+TLT +1 % sur 14 jours ; C8 reste vers 55.
+
+**Actions : défaut trouvé dans S3 (et dans l'officiel, en plus petit).**
+
+| Run | SPY la veille | VIX | Officiel | S3 |
+|---|---|---|---|---|
+| 11 déc | **−2,9 %** | 20,7 → 26,2 | −2,3 | **+0,8** |
+| 12 déc | +0,3 % | 26,2 → 23,2 | −2,9 | **−10,1** |
+
+Cause : effet de base (même famille que le volume crypto). Les variations sur 13 séances
+partaient le 11 déc du 20 nov (SPY −3,6 %, plus bas), d'où « SPY +2,0 % sur 14 j » le jour du
+krach ; le lendemain la base devient le 23 nov (+4,7 %), d'où −2,4 %. S3 amplifie (prix ×6,42
+à 20 % + actions/obligations ×6,17 à 15 % sur la même fenêtre ≈ 10 points). Sur les deux jours
+le total (−9,3) et le niveau (Peur) sont justes, mais le mouvement arrive **un jour trop tard**,
+et une alerte pourrait partir le mauvais jour. Le test de cohérence sur 5 ans avait jugé S3
+correct en moyenne : ce cas (un −3,6 % suivi d'un +4,7 % qui sortent de la fenêtre) est rare
+mais réel. Piste à tester sur le banc, comme W2 : une base lissée (moyenne de plusieurs
+clôtures autour de J−13 au lieu d'une seule). Rien de modifié.
+
+**À côté** : le texte IA du 12 déc dit « Stocks slid 2.9% on Friday » ; la baisse de 2,9 % date
+du jeudi 10 (vendredi +0,3 %). Erreur de jour publiée sur le site et dans le tweet.
+
+## 13 déc 2026 : S3b, base lissée pour les actions (banc, puis fantôme)
+
+Script `calibration/work/stocks_base_fix.py`, règles écrites AVANT de lancer : chaque variation
+sur 13 séances part de la MOYENNE des clôtures 11 à 15 séances en arrière (au lieu d'une seule
+clôture) ; multiplicateurs recalés sur la 1re moitié seulement (prix 6,75, actions/obligations
+6,85, junk 14,58, secteurs 5,61) ; VIX, momentum, poids inchangés. Variante à 9 clôtures (S3c)
+mesurée pour contrôle seulement, pas candidate. Données : Yahoo jusqu'au 11 déc (ligne VIX
+intrajournalière du 11 remplacée par la clôture 23,25). Contrôle : la reconstruction redonne
+EXACTEMENT les S3 enregistrés par GitHub du 6 au 13 déc.
+
+| | Actuel | S3 | **S3b** | S3c (contrôle) |
+|---|---|---|---|---|
+| Épisodes de travail atteints / pire moment | 4 / 3 | 12 / 9 | **12 / 9** | 12 / 10 |
+| Épisodes réservés (ouverts à la fin) | 6/8 · 6/8 | 7/8 · 6/8 | **7/8 · 6/8** | 7/8 · 6/8 |
+| Cassés vs S3 | | | **0** | 0 |
+| Grands jours (126) où l'indice va à contre-sens | 4 | 5 | **0** | 0 |
+| … de 3 points ou plus | 0 | 2 | **0** | 0 |
+| Corrélation des variations quotidiennes | 0,71 | 0,74 | **0,87** | 0,89 |
+| Jours calmes (SPY < 0,5 %) où l'indice bouge ≥ 4 pts, 5 ans | 76 | 154 | **92** | 70 |
+| Alertes au seuil 14 (5 ans) / contre le prix | 39 (seuil 8) / 0 | 41 / 0 | **28 / 0** | 24 / 0 |
+| Bruit quotidien | 4,42 | 6,68 | **5,96** | 5,92 |
+
+Les 4 conditions fixées d'avance sont remplies. Décembre : S3b lit 49,2 → **35,2** le jour du
+krach (−2,9 %) → 44,0 le vendredi (+0,3 %, VIX −11 %). Avec le seuil 14, l'alerte « Fear »
+serait partie le bon jour. Limites dites clairement : S3b reste plus nerveux que l'indice
+actuel (92 sauts « jour calme » contre 76, et +11,7 au run du 9 déc pour SPY +0,4 % / VIX −6 %) ;
+S3c fait un peu mieux sur certains points, mais il n'était pas le candidat déclaré : on ne
+change pas après avoir vu. Ajouté au fantôme (`shadow_b`, `components_b`, détails
+`*_change_b_pct`), rempli rétroactivement du 6 au 13 déc (`s3b_note`). Rien d'officiel modifié.
+À trancher le 1er février : S3 ou S3b. Question ouverte : C2/C8 (obligations) utilisent aussi
+une base unique (15 séances) ; non testé.
+
 ## Questions ouvertes
 
 - Crypto : comment juger une mesure qui ne copie pas le prix ? Piste : un indice indépendant (alternative.me) comme simple garde-fou, jamais comme modèle.

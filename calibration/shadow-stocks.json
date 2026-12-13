@@ -1,5 +1,5 @@
 {
- "what": "Candidate stocks formula S3, computed next to the official index. Not shown on the site.",
+ "what": "Candidate stocks formula S3; from 2026-12-13 also S3b (smoothed 13-session base, backfilled to 2026-12-06). Computed next to the official index. Not shown on the site.",
  "started": "2026-12-06",
  "history": [
   {
@@ -27,7 +27,10 @@
     "rsi": 40.4,
     "spy_close": 728.08,
     "spy_close_date": "2026-12-04"
-   }
+   },
+   "shadow_b": 35.6,
+   "shadow_b_label": "Fear",
+   "s3b_note": "backfilled 2026-12-13 from Yahoo closes (calibration/work/stocks_base_fix.py), same rebuild that reproduces this row's S3 exactly"
   },
   {
    "date": "2026-12-07",
@@ -54,7 +57,10 @@
     "rsi": 40.4,
     "spy_close": 728.08,
     "spy_close_date": "2026-12-04"
-   }
+   },
+   "shadow_b": 35.6,
+   "shadow_b_label": "Fear",
+   "s3b_note": "backfilled 2026-12-13 from Yahoo closes (calibration/work/stocks_base_fix.py), same rebuild that reproduces this row's S3 exactly"
   },
   {
    "date": "2026-12-08",
@@ -81,7 +87,10 @@
     "rsi": 42.7,
     "spy_close": 721.14,
     "spy_close_date": "2026-12-07"
-   }
+   },
+   "shadow_b": 33.9,
+   "shadow_b_label": "Fear",
+   "s3b_note": "backfilled 2026-12-13 from Yahoo closes (calibration/work/stocks_base_fix.py), same rebuild that reproduces this row's S3 exactly"
   },
   {
    "date": "2026-12-09",
@@ -108,7 +117,10 @@
     "rsi": 46.8,
     "spy_close": 724.36,
     "spy_close_date": "2026-12-08"
-   }
+   },
+   "shadow_b": 45.6,
+   "shadow_b_label": "Neutral",
+   "s3b_note": "backfilled 2026-12-13 from Yahoo closes (calibration/work/stocks_base_fix.py), same rebuild that reproduces this row's S3 exactly"
   },
   {
    "date": "2026-12-10",
@@ -135,7 +147,10 @@
     "rsi": 47.8,
     "spy_close": 724.75,
     "spy_close_date": "2026-12-09"
-   }
+   },
+   "shadow_b": 49.2,
+   "shadow_b_label": "Neutral",
+   "s3b_note": "backfilled 2026-12-13 from Yahoo closes (calibration/work/stocks_base_fix.py), same rebuild that reproduces this row's S3 exactly"
   },
   {
    "date": "2026-12-11",
@@ -162,7 +177,10 @@
     "rsi": 45.2,
     "spy_close": 703.5,
     "spy_close_date": "2026-12-10"
-   }
+   },
+   "shadow_b": 35.2,
+   "shadow_b_label": "Fear",
+   "s3b_note": "backfilled 2026-12-13 from Yahoo closes (calibration/work/stocks_base_fix.py), same rebuild that reproduces this row's S3 exactly"
   },
   {
    "date": "2026-12-12",
@@ -189,7 +207,10 @@
     "rsi": 57.3,
     "spy_close": 705.29,
     "spy_close_date": "2026-12-11"
-   }
+   },
+   "shadow_b": 44.0,
+   "shadow_b_label": "Fear",
+   "s3b_note": "backfilled 2026-12-13 from Yahoo closes (calibration/work/stocks_base_fix.py), same rebuild that reproduces this row's S3 exactly"
   },
   {
    "date": "2026-12-13",
@@ -216,7 +237,10 @@
     "rsi": 57.3,
     "spy_close": 705.29,
     "spy_close_date": "2026-12-11"
-   }
+   },
+   "shadow_b": 44.0,
+   "shadow_b_label": "Fear",
+   "s3b_note": "backfilled 2026-12-13 from Yahoo closes (calibration/work/stocks_base_fix.py), same rebuild that reproduces this row's S3 exactly"
   }
  ]
 }
