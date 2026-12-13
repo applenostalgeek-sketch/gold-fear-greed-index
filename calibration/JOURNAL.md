@@ -306,6 +306,70 @@ change pas après avoir vu. Ajouté au fantôme (`shadow_b`, `components_b`, dé
 À trancher le 1er février : S3 ou S3b. Question ouverte : C2/C8 (obligations) utilisent aussi
 une base unique (15 séances) ; non testé.
 
+## 13 déc 2026 : avis externe (ChatGPT) et indices témoins « prix seul »
+
+Dossier soumis par Jonathan à ChatGPT : `~/Desktop/ONOFF/avis-externe-indices-OnOff.md`. Sa critique
+centrale : on confond « suivre le marché » et « mesurer le sentiment » ; il demande en priorité de
+passer à l'examen des indices témoins faits du prix seul.
+
+**Mesuré le jour même** (`calibration/work/price_baselines.py`, règles écrites d'abord ; prix de
+l'historique publié, les 4 marchés ; réglage sur la 1re moitié ; épisodes réservés compris) :
+
+| | Publié (travail · réservés) | B1 : variation 30 j | B2 : écart à la moyenne exp. 20 | B3 : variation / volatilité |
+|---|---|---|---|---|
+| Or | 9/10 · 5/6 | **10/10 · 6/6** | 10/10 · 6/6 (12,5 % jours calmes en extrême) | 10/10 · 6/6 |
+| Actions | 4/12 · 6/8 | **12/12 · 7/8**, pire moment 12 | 12/12 · 8/8 (8,5 %) | 11/11 · 7/7 |
+| Obligations | 10/14 · 2/6 | **14/14 · 6/6** | 14/14 · 6/6 (4,5 %) | 14/14 · 5/5 |
+| Crypto | 12/12 · 9/9 | **12/12 · 9/9**, pire moment 12 | 12/12 · 9/9 (3,8 %) | 11/11 · 9/9 |
+
+B1 (la simple variation du prix sur 30 jours) a 0 à 1 % de jours calmes en extrême et fait **mieux que
+tous les candidats** (S3b pire moment 9/12, C8 12/14, V1+W2 10/12). **L'examen ne peut donc pas
+prouver qu'un indice mesure le sentiment** : ses épisodes sont définis par la variation du prix sur
+30 jours, et B1 EST cette variation. On le savait en principe (limite écrite le 5 déc) ; c'est
+maintenant mesuré. Conséquence : l'examen reste un garde-fou minimal (« ne pas être aveugle aux gros
+mouvements »). Les vraies raisons des bascules sont les **défauts de structure** (miroirs, VIX
+décentré, sens binaire du volume, dominance, effets de bord), pas les gains de score à l'examen.
+
+**Autres points vérifiés** :
+- Composite = moyenne simple des 4 (`send_alerts.py` l.104). Raisonnement, non mesuré : avec le choix
+  « appétit pour les obligations d'État », une fuite vers la sécurité fait monter obligations (et or)
+  pendant que actions et crypto baissent, et la moyenne se rapproche de Neutral. À mesurer.
+- Historique publié : aucune copie séparée hors git ; `rebuild_5y.py` le réécrit. Garder une série
+  « publiée » à côté de la série recalculée, avec la version de formule (avis externe, retenu).
+- Écart de crédit OAS sur FRED (suggéré) : déjà regardé le 5 déc, seulement 3 ans d'historique.
+- Alertes « tout au fond d'une zone » : les alertes de record (≥ 6 mois, en ligne depuis le 23 nov)
+  couvrent une partie du cas ; le reste de la critique (fréquence visée comme cible) est juste.
+- Corrélation : celle du NIVEAU de l'indice avec la variation SPY sur 30 j bouge à peine
+  (S3 0,77 → S3b 0,78) ; S3b ne colle pas plus au prix en niveau, il bouge le bon jour.
+
+## Ligne de conduite et échéances (proposées le 13 déc 2026, plan de mesures validé par Jonathan)
+
+**Deux chantiers** (reformulés par Jonathan, confirmés) :
+- **Chantier 1 : corriger les erreurs** des indices actuels (C8 ou C2, S3b ou S3, V1 + W2 ou V1). Bascules en février.
+- **Chantier 2 : vraiment mesurer le sentiment**, en ajoutant ce que le prix ne dit pas (protections, levier,
+  flux). Recherche, après février, sans garantie de résultat.
+
+**Règles** :
+1. Rien d'officiel ne change avant la bascule, sauf une erreur qui publie quelque chose de faux (décidé avec Jonathan).
+2. Candidats **figés** jusqu'au 1er février : plus de nouvelle variante, seulement des mesures.
+3. Chaque test : règles écrites avant, tous les résultats notés ici, échecs compris.
+4. L'examen est un garde-fou minimal. On décide sur : défauts réparés, comportement en fantôme, comparaison au témoin « prix seul ».
+5. Une bascule par week-end, vérifiée sur un vrai matin avant la suivante ; la série publiée est gardée à part.
+6. Rien n'est poussé sans l'accord de Jonathan.
+
+| Échéance | Quoi |
+|---|---|
+| 14 déc | Témoin « prix seul » B1 dans les 3 fantômes (`control_b1`) |
+| ven 8 janv | Mesure du composite sur 5 ans, formules actuelles et nouvelles, dont les fuites vers la sécurité |
+| ven 15 janv | Effets de base : C8, or, autres composants crypto ; redondance des composants obligations (mesures seulement) |
+| **lun 18 janv** | Point d'étape (6 semaines de fantôme + mesures), sans décision |
+| 19-29 janv | Préparer les bascules, rien en ligne : série publiée archivée + version de formule ; écart de `rebuild_5y.py` (actions) ; alertes coupées le jour du changement ; seuils ; textes méthode, note publique, descriptions Google |
+| **lun 1er fév** | Décision indice par indice (version, ordre — crypto en premier ? — ou prolonger) |
+| sam 6, 13, 20 fév | Bascules |
+| mi-mars | Refonte des alertes mesurée sur les nouvelles formules (contre-sens, aggravation dans une zone, plus de nombre visé) |
+| mars | Composite : décider ce qu'il mesure, puis sa formule si la mesure montre un problème |
+| à partir d'avril | Chantier 2 : d'abord écrire comment on prouvera qu'un indice mesure plus que le prix, puis inventaire des données hors prix (≥ 5 ans), puis prototypes en fantôme ; point mensuel |
+
 ## Questions ouvertes
 
 - Crypto : comment juger une mesure qui ne copie pas le prix ? Piste : un indice indépendant (alternative.me) comme simple garde-fou, jamais comme modèle.
@@ -317,6 +381,11 @@ une base unique (15 séances) ; non testé.
 - V1 écartée avec un critère (l'alerte), puis reprise avec un autre. C'est ce qui a mené à l'examen figé.
 - Le critère « au pire moment » était censé attraper le krach crypto de décembre : faux, l'indice était en Extreme Fear le 5 décembre.
 - La note « obligations : 28-80, c'est la réalité du marché » de février 2026 était fausse.
+- 5 déc : « volume crypto inerte ». Faux en partie : il saute quand le sens bascule (vu le 11 déc).
+- 11 déc : « Actions : rien à corriger » pour S3. Faux : le test ne regardait que les GROS jours ;
+  le saut de S3 tombe un jour CALME (12 déc, −10,1 pour SPY +0,3 %). La mesure « jours calmes où
+  l'indice saute de 4 points » (ajoutée le 13 déc) donne 154 en 5 ans pour S3 contre 76 pour l'actuel.
+- 11 déc : choix C6 / C8 fait après l'ouverture des épisodes mis de côté.
 
 ## Scripts de travail
 

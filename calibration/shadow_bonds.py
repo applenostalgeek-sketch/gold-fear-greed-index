@@ -41,6 +41,13 @@ an extreme zone 0.6 % -> 1.0 %. Variants C6 (10/60 at 20 %) and C7 (5/30 at
 It runs after the official calculation, in its own step that can fail without
 consequence, and touches no file of the site. It asks Yahoo for two tickers
 (TLT, SPY) and FRED for one series: the official script is left untouched.
+
+Price-only control (B1), added 2026-12-13 after the external review: 50 + k x the
+change of the price over 30 days (21 sessions; 30 days for crypto), k calibrated on the
+first half like everything else, clamped to 0-100. Not a candidate: on the frozen exam
+this plain price formula scores as well as or better than every candidate on all four
+markets (calibration/work/price_baselines.py), so the exam cannot show that a candidate
+measures more than price. Recorded daily so that each candidate can be compared with it.
 """
 import json
 import os
@@ -56,6 +63,7 @@ REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / 'calibration' / 'shadow-bonds.json'
 K_DUR, K_REAL, CENTRE_REAL, K_REL, K_VOL = 6.29, 22.12, 1.47, 5.88, 77.30
 W = {'duration': 0.40, 'real_rates': 0.20, 'bonds_vs_stocks': 0.20, 'volatility': 0.20}
+K_B1 = 5.382   # price-only control, TLT 21-session change
 K_VOL_LONG = 116.61   # C8: 10-day vs 60-day volatility
 W8 = {'duration': 0.45, 'real_rates': 0.225, 'bonds_vs_stocks': 0.225, 'volatility': 0.10}
 
@@ -103,7 +111,8 @@ def compute():
     vol_ratio_long = ret.tail(10).std() / ret.tail(60).std()
     comps8 = {**comps, 'volatility': clamp(50 + K_VOL_LONG * (1 - vol_ratio_long))}
     score8 = round(sum(comps8[k] * w for k, w in W8.items()), 1)
-    detail = {'c8': score8, 'c8_volatility': round(comps8['volatility'], 1), 'vol_ratio_10_60': round(float(vol_ratio_long), 3),
+    b1 = round(clamp(50 + K_B1 * (tlt.iloc[-1] / tlt.iloc[-22] - 1) * 100), 1)
+    detail = {'b1': b1, 'c8': score8, 'c8_volatility': round(comps8['volatility'], 1), 'vol_ratio_10_60': round(float(vol_ratio_long), 3),
               'tlt_change_pct': round(float(tlt15), 2), 'spy_change_pct': round(float(spy15), 2),
               'real_yield': real, 'real_yield_date': real_date, 'vol_ratio': round(float(vol_ratio), 3),
               'tlt_close': round(float(tlt.iloc[-1]), 2), 'tlt_close_date': str(tlt.index[-1].date())}
@@ -116,6 +125,7 @@ def main():
     score, comps, detail = compute()
     row = {'date': today, 'official': official.get('score'), 'official_label': official.get('label'),
            'shadow': score, 'shadow_label': label(score), 'shadow_c8': detail.pop('c8'), 'components': comps, 'detail': detail}
+    row['control_b1'] = detail.pop('b1'); row['control_b1_label'] = label(row['control_b1'])
     row['shadow_c8_label'] = label(row['shadow_c8'])
     data = json.loads(OUT.read_text()) if OUT.exists() else {
         'what': 'Candidate bonds formula C2, computed next to the official index. Not shown on the site.',
@@ -123,7 +133,7 @@ def main():
     data['history'] = [r for r in data['history'] if r['date'] != today] + [row]
     OUT.write_text(json.dumps(data, indent=1) + '\n')
     print(f"Shadow bonds {today}: official {row['official']} ({row['official_label']}) · "
-          f"shadow C2 {score} ({row['shadow_label']}) · C8 {row['shadow_c8']} ({row['shadow_c8_label']}) · {comps}")
+          f"shadow C2 {score} ({row['shadow_label']}) · C8 {row['shadow_c8']} ({row['shadow_c8_label']}) · price-only B1 {row['control_b1']} · {comps}")
 
 
 if __name__ == '__main__':

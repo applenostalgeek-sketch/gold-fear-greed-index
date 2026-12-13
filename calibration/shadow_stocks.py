@@ -43,6 +43,13 @@ changes 0.74 -> 0.87; days with SPY within 0.5 % but the index moving 4 points o
 154 -> 92 in five years; alerts at 14 points 41 -> 28, none against the price.
 On 10-11 Dec 2026 it reads 49.2 -> 35.2 -> 44.0 (S3: 48.3 -> 49.1 -> 39.0).
 
+Price-only control (B1), added 2026-12-13 after the external review: 50 + k x the
+change of the price over 30 days (21 sessions; 30 days for crypto), k calibrated on the
+first half like everything else, clamped to 0-100. Not a candidate: on the frozen exam
+this plain price formula scores as well as or better than every candidate on all four
+markets (calibration/work/price_baselines.py), so the exam cannot show that a candidate
+measures more than price. Recorded daily so that each candidate can be compared with it.
+
 Runs after the official calculation, in its own step that can fail without
 consequence; touches no file of the site; the official script is left untouched.
 """
@@ -57,6 +64,7 @@ import yfinance as yf
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / 'calibration' / 'shadow-stocks.json'
 K_PRICE, K_VIX, VIX_CENTRE, K_SVB, K_JUNK, K_SECTOR = 6.42, 4.18, 19.14, 6.17, 13.84, 5.35
+K_B1 = 5.573   # price-only control, SPY 21-session change
 K_B = {'price': 6.75, 'stocks_vs_bonds': 6.85, 'junk_bonds': 14.58, 'sector_rotation': 5.61}   # S3b
 W = {'price': 0.20, 'vix': 0.25, 'momentum': 0.10, 'stocks_vs_bonds': 0.15, 'junk_bonds': 0.15, 'sector_rotation': 0.15}
 
@@ -115,27 +123,29 @@ def compute():
                'junk_bonds': clamp(50 + K_B['junk_bonds'] * (cb['hyg'] - cb['iei'])),
                'sector_rotation': clamp(50 + K_B['sector_rotation'] * (cb['qqq'] - cb['xlp']))}
     score_b = round(sum(comps_b[k] * w for k, w in W.items()), 1)
+    b1 = round(clamp(50 + K_B1 * (spy.iloc[-1] / spy.iloc[-22] - 1) * 100), 1)
     detail = {**{f'{t}_change_pct': round(float(v), 2) for t, v in c.items()},
               **{f'{t}_change_b_pct': round(float(v), 2) for t, v in cb.items()}, 'vix': round(float(vix.iloc[-1]), 2),
               'rsi': round(float(rsi), 1), 'spy_close': round(float(price), 2), 'spy_close_date': str(spy.index[-1].date())}
     rnd = lambda d: {k: round(v, 1) for k, v in d.items()}
-    return score, rnd(comps), detail, score_b, rnd(comps_b)
+    return score, rnd(comps), detail, score_b, rnd(comps_b), b1
 
 
 def main():
     today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     official = json.loads((REPO / 'data' / 'stocks-fear-greed.json').read_text())
-    score, comps, detail, score_b, comps_b = compute()
+    score, comps, detail, score_b, comps_b, b1 = compute()
     row = {'date': today, 'official': official.get('score'), 'official_label': official.get('label'),
            'shadow': score, 'shadow_label': label(score), 'components': comps,
-           'shadow_b': score_b, 'shadow_b_label': label(score_b), 'components_b': comps_b, 'detail': detail}
+           'shadow_b': score_b, 'shadow_b_label': label(score_b), 'components_b': comps_b,
+           'control_b1': b1, 'control_b1_label': label(b1), 'detail': detail}
     data = json.loads(OUT.read_text()) if OUT.exists() else {
         'what': 'Candidate stocks formula S3; from 2026-12-13 also S3b (smoothed 13-session base). Computed next to the official index. Not shown on the site.',
         'started': today, 'history': []}
     data['history'] = [r for r in data['history'] if r['date'] != today] + [row]
     OUT.write_text(json.dumps(data, indent=1) + '\n')
     print(f"Shadow stocks {today}: official {row['official']} ({row['official_label']}) · "
-          f"shadow S3 {score} ({row['shadow_label']}) · S3b {score_b} ({row['shadow_b_label']}) · {comps}")
+          f"shadow S3 {score} ({row['shadow_label']}) · S3b {score_b} ({row['shadow_b_label']}) · price-only B1 {b1} · {comps}")
 
 
 if __name__ == '__main__':
