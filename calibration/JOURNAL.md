@@ -105,7 +105,7 @@ C4 et C5 ont été ajoutées **après** avoir vu le bruit de C2.
 
 **Le mode fantôme enregistre aussi chaque matin le DVOL et le financement, sans les utiliser.** Le 5 déc : DVOL 104,9, financement −0,96 point de base, deux signes de forte peur.
 
-## Bilan à faire avec Jonathan, vers le 2-16 janvier 2027
+## Bilan à faire avec Jonathan le lundi 1er février 2027 (point d'étape le 18 janvier)
 
 Pour chaque fichier `shadow-*.json` :
 1. **Le calcul a-t-il tourné tous les matins ?** Chercher les jours manquants et les erreurs (pour la crypto : `dvol_error` et `funding_error` → Deribit répond-il depuis GitHub ?).
@@ -122,7 +122,17 @@ Pour chaque fichier `shadow-*.json` :
    - Avec V1 + W2, il ne reste qu'un cas crypto en 5 ans (25 mai 2022).
    - Après la bascule : le remesurer sur C2, S3 et V1(+W2), puis décider. Option envisagée : ne bloquer que si le prix va nettement à l'inverse (> 1 %), un seuil choisi après avoir vu les données, donc non validé.
 
-**Calendrier proposé le 8 déc** : décision le lundi 18 janvier 2027, puis une bascule par week-end, marchés fermés : obligations le samedi 23 janvier, actions le 30 janvier, crypto le 6 février. Chaque bascule est vérifiée sur un vrai matin avant de passer à la suivante.
+**Calendrier, révisé et validé par Jonathan le 11 déc** (à la place de celui du 8 déc : décision le 18 janv, bascules les 23 janv, 30 janv et 6 fév). C8 et W2 n'entrent dans le fantôme que le 12 déc, et les fêtes réduisent le marché « normal ». Il faut au moins environ 4 semaines normales avant de décider.
+
+| Quand | Quoi |
+|---|---|
+| Lundi 18 janvier 2027 | point d'étape, sans décision |
+| **Lundi 1er février 2027** | bilan et décision indice par indice (obligations : C2 ou C8 ; crypto : V1 ou V1 + W2 ; actions : S3) |
+| Samedi 6 février | bascule des obligations |
+| Samedi 13 février | bascule des actions |
+| Samedi 20 février | bascule de la crypto |
+
+Une bascule par week-end, marchés fermés, chacune vérifiée sur un vrai matin avant la suivante.
 
 ## 11 déc 2026 : alerte crypto « Extreme Fear → Fear » envoyée à tort (80 inscrits)
 

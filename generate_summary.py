@@ -294,6 +294,8 @@ Rules:
   still hold now.{closed_rule}- Do NOT restate scores or indicators the user already sees.
 - Do NOT predict. Current state only.
 - Plain text. No emojis, no markdown.
+- Never write about yourself or your searches: no "I", no "Note:", no caveat. If the
+  search found no clear catalyst, describe what the markets did and stop there.
 - Vary from yesterday's context.
 
 Output format (strictly follow this, no other text):
@@ -325,6 +327,20 @@ What are the 1-2 key catalysts driving these markets this week?"""
                 time.sleep(RETRY_DELAY)
     print("  Using the indicator-based fallback; post_tweet.py will not quote it.")
     return fallback_summary(scores, components) + ('fallback',)
+
+
+_META_CUT = r'\s*\(?\b(?:Note|NB|N\.B\.|Caveat|Disclaimer|Editor\'s note)\s*:'
+_META_LEFT = (r"\bI\b|\bI'(?:m|ve|d|ll)\b|\b(?:my|our) (?:search|searches|results)\b"
+              r"|\bweb search|\bsearch results\b|\bunable to (?:confirm|find|verify|identify)\b")
+
+
+def strip_meta(text):
+    """Cut a note about the writer off the text. Returns (text, still_meta)."""
+    import re
+    m = re.search(_META_CUT, text)
+    if m:
+        text = text[:m.start()].rstrip(' ,;:-(')
+    return text, bool(re.search(_META_LEFT, text))
 
 
 def ask_claude(client, system, user_msg):
@@ -394,6 +410,23 @@ def ask_claude(client, system, user_msg):
     summary = summary_match.group(1).strip()
     if tweet_match:
         tweet = tweet_match.group(1).strip()
+
+    # On 2026-11-26 and 2026-12-12 the searches ran but found no clear catalyst,
+    # and the model appended a note about itself to the TWEET block ("Note: I was
+    # unable to confirm specific named catalysts..." / "Note: I attempted multiple
+    # web searches..."). The summary was clean, so nothing failed, and both notes
+    # were tweeted. Anything from a "Note:"-style marker on is cut; a text still
+    # speaking about the writer after that is unusable: the tweet is dropped
+    # (post_tweet.py then quotes the summary's first sentence), the summary fails
+    # the call (retry, then the indicator-based fallback).
+    summary, summary_meta = strip_meta(summary)
+    if summary_meta:
+        raise ValueError(f"summary talks about the writer ({summary!r})")
+    if tweet:
+        tweet, tweet_meta = strip_meta(tweet)
+        if tweet_meta or len(tweet) < 20:
+            print(f"  WARNING: tweet dropped, it talks about the writer or is empty ({tweet!r})")
+            tweet = None
 
     if len(summary) < 20:
         raise ValueError(f"summary too short ({summary!r})")
