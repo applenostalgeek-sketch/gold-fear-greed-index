@@ -10,6 +10,7 @@
                 <h3>Get Market Alerts</h3>
                 <p class="subtitle">Get an email when sentiment swings sharply or hits a new 6-month high or low.</p>
                 <input type="email" id="alertEmail" placeholder="your@email.com" autocomplete="email">
+                <input type="text" id="alertWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
                 <div class="alert-checkboxes">
                     <label><input type="checkbox" name="sentiment" checked> Sentiment</label>
                     <label><input type="checkbox" name="gold" checked> Gold</label>
@@ -38,6 +39,25 @@
 
     document.body.insertAdjacentHTML('beforeend', html);
 
+    // Form ticket (subscribe.js GET): fetched when a form is opened, and at least
+    // 2 seconds old when sent. A bot posting straight to the function has none.
+    var ticket = { v: null, at: 0 };
+    function fetchTicket() {
+        return fetch('/.netlify/functions/subscribe', { cache: 'no-store' })
+            .then(function (r) { return r.json(); })
+            .then(function (d) { if (d && d.token) ticket = { v: d.token, at: Date.now() }; })
+            .catch(function () {});
+    }
+    window.prefetchSignupTicket = function () {
+        if (!ticket.v || Date.now() - ticket.at > 150 * 60 * 1000) fetchTicket();
+    };
+    window.getSignupTicket = async function () {
+        if (!ticket.v || Date.now() - ticket.at > 150 * 60 * 1000) await fetchTicket();
+        var wait = 2100 - (Date.now() - ticket.at);
+        if (wait > 0) await new Promise(function (r) { setTimeout(r, wait); });
+        return ticket.v;
+    };
+
     // Elements
     const overlay = document.getElementById('alertOverlay');
     const closeBtn = document.getElementById('alertClose');
@@ -55,6 +75,7 @@
     // Open popup
     function openPopup() {
         overlay.classList.add('active');
+        window.prefetchSignupTicket();
         formView.style.display = '';
         unsubView.style.display = 'none';
         msg.textContent = '';
@@ -120,15 +141,16 @@
         msg.textContent = '';
 
         try {
+            var token = await window.getSignupTicket();
             var res = await fetch('/.netlify/functions/subscribe', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: email, ...prefs }),
+                body: JSON.stringify(Object.assign({ email: email, website: document.getElementById('alertWebsite').value, token: token }, prefs)),
             });
             var data = await res.json();
 
             if (res.ok) {
-                msg.textContent = 'You\'re subscribed! You\'ll receive alerts when sentiment shifts.';
+                msg.textContent = data.message || 'Almost done: check your inbox to confirm.';
                 msg.className = 'alert-message success';
                 emailInput.value = '';
                 if (typeof gtag === 'function') {

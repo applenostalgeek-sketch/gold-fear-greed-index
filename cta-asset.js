@@ -27,6 +27,13 @@
     }
 
     if (!form) return;
+    // Hidden trap field (people never see it; form-filling bots fill it), and the
+    // form ticket fetched as soon as someone starts typing (see alert-signup.js).
+    form.insertAdjacentHTML('beforeend', '<input type="text" name="website" id="ctaWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">');
+    var ctaEmail = document.getElementById('ctaEmail');
+    if (ctaEmail && typeof window.prefetchSignupTicket === 'function') {
+        ctaEmail.addEventListener('focus', window.prefetchSignupTicket);
+    }
     form.addEventListener('submit', async function (e) {
         e.preventDefault();
         var email = document.getElementById('ctaEmail').value.trim();
@@ -47,13 +54,15 @@
         prefs[asset] = true;
 
         try {
+            var token = typeof window.getSignupTicket === 'function' ? await window.getSignupTicket() : null;
             var res = await fetch('/.netlify/functions/subscribe', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(Object.assign({ email: email }, prefs)),
+                body: JSON.stringify(Object.assign({ email: email, website: document.getElementById('ctaWebsite').value, token: token }, prefs)),
             });
             if (res.ok) {
-                msg.textContent = "You're in! You'll be alerted when " + (cfg.name || asset) + " sentiment shifts.";
+                var ok = await res.json().catch(function () { return {}; });
+                msg.textContent = (ok && ok.message) || 'Almost done: check your inbox to confirm.';
                 msg.className = 'cta-msg success';
                 document.getElementById('ctaEmail').value = '';
                 if (typeof gtag === 'function') {
