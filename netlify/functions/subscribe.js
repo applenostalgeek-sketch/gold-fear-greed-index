@@ -19,6 +19,17 @@ exports.handler = async (event) => {
     return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
   }
 
+  // PAUSED 2026-12-14: from Sat 12 Dec ~18:00 UTC a bot posted ~130 sign-ups in two
+  // days from rotating datacenter IPs and browser user agents. Each one added a contact
+  // and sent a welcome email to an address nobody confirmed, and filled 80 % of the
+  // daily Resend quota. Sign-ups stay closed until a confirmation step (double opt-in)
+  // is in place: nothing below runs while this returns.
+  return {
+    statusCode: 503,
+    headers,
+    body: JSON.stringify({ error: 'Sign-ups are paused for a few days for maintenance. Please come back soon.' }),
+  };
+
   try {
     const { email, gold, stocks, bonds, crypto, sentiment } = JSON.parse(event.body);
 
