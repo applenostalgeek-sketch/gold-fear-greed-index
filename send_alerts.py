@@ -474,9 +474,26 @@ def fetch_subscribers():
         params = {'limit': 100, 'after': page[-1]['id']}
         time.sleep(0.6)
 
+    # 2026-12-14: from Sat 12 Dec ~18:00 UTC a bot posted the sign-up form ~130
+    # times (rotating hosting IPs, no confirmation step). Until those contacts are
+    # cleaned in Resend, anyone created from then on gets no alert: otherwise an
+    # alert goes to ~130 unconfirmed addresses and overruns the 100-a-day quota,
+    # so real subscribers would miss it. Sign-ups are paused (subscribe.js).
+    # Remove this block once the audience is cleaned.
+    BOT_WINDOW_START = '2026-12-12T12:00:00'
+    def created(c):
+        s = str(c.get('created_at') or '')
+        return s[:10] + 'T' + s[11:19] if len(s) >= 19 else ''
+    held = [c for c in contacts if not c.get('unsubscribed') and created(c) >= BOT_WINDOW_START]
+    no_date = sum(1 for c in contacts if not created(c))
+    if held or no_date:
+        print(f"  Holding {len(held)} contacts created since {BOT_WINDOW_START} UTC (sign-up bot)"
+              + (f"; WARNING: {no_date} contacts without a readable created_at" if no_date else ''))
+    held_ids = {c.get('id') for c in held}
+
     subscribers = []
     for contact in contacts:
-        if contact.get('unsubscribed'):
+        if contact.get('unsubscribed') or contact.get('id') in held_ids:
             continue
         prefs_str = contact.get('first_name', '')
         prefs = [p.strip() for p in prefs_str.split(',') if p.strip()] if prefs_str else []
