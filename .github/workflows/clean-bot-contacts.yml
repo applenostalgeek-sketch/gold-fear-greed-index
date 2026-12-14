@@ -1,0 +1,46 @@
+name: Clean sign-up bot contacts
+
+# One-off, manual only (sign-up bot of 12-14 Dec 2026). Default is a dry run:
+# it counts and lists (masked) the contacts created since the bot started and
+# writes nothing. Unsubscribing them requires ticking `apply`. Nothing is
+# ever deleted; contacts created before the window are never touched.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Actually unsubscribe the picked contacts (leave unticked for a dry run)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: clean-bot-contacts
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Dry run — count and list
+        if: ${{ !inputs.apply }}
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
+        run: python clean_bot_contacts.py
+
+      - name: Apply — unsubscribe
+        if: ${{ inputs.apply }}
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
+        run: python clean_bot_contacts.py --apply
