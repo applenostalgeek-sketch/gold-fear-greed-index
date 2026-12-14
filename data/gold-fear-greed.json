@@ -1,7 +1,7 @@
 {
-  "score": 53.7,
+  "score": 51.7,
   "label": "Neutral",
-  "timestamp": "2026-12-13T04:07:52Z",
+  "timestamp": "2026-12-14T04:07:46Z",
   "components": {
     "gld_price": {
       "score": 61.7,
@@ -9,9 +9,9 @@
       "detail": "GLD 14d: +2.3%"
     },
     "momentum": {
-      "score": 44.3,
+      "score": 38.5,
       "weight": 0.2,
-      "detail": "RSI: 68, Price < MA50"
+      "detail": "RSI: 57, Price < MA50"
     },
     "gold_vs_spy": {
       "score": 61.7,
@@ -19,9 +19,9 @@
       "detail": "GLD +2.3% vs SPY -2.4% (14d)"
     },
     "dollar_index": {
-      "score": 32.9,
+      "score": 25.5,
       "weight": 0.1,
-      "detail": "DXY: 105.51 (+1.1% 14d, MA30: 103.59)"
+      "detail": "DXY: 105.50 (+1.6% 14d, MA30: 103.71)"
     },
     "real_rates": {
       "score": 22.5,
@@ -35,6 +35,11 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-14",
+      "score": 51.7,
+      "price": 340.79
+    },
     {
       "date": "2026-12-13",
       "score": 53.7,
@@ -1854,11 +1859,6 @@
       "date": "2025-12-15",
       "score": 61.3,
       "price": 395.8
-    },
-    {
-      "date": "2025-12-14",
-      "score": 60.4,
-      "price": 395.44
     }
   ]
 }
