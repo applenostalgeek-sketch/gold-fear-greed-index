@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-14",
-  "timestamp": "2026-12-14T04:07:56Z",
-  "session": "2026-12-13",
-  "is_new": false,
+  "date": "2026-12-15",
+  "timestamp": "2026-12-15T04:08:24Z",
+  "session": "2026-12-14",
+  "is_new": true,
   "source": "ai",
-  "summary": "Stocks slid 2.9% on Friday as the S&P extended its two-week retreat, even as volatility eased off Thursday's highs and the dollar pulled back slightly from its two-week peak. Crypto stayed in fear territory with bitcoin still down roughly a third over 30 days, though its drawdown and RSI both ticked up from Thursday's lows.",
-  "tweet": "Stocks dropped sharply Friday despite cooling VIX and a softer dollar, while bitcoin's rout eased slightly but sentiment stayed in fear. Note: I attempted multiple web searches to identify the specific catalysts (e.g.,...",
+  "summary": "Equities extended their slide Monday, with the S&P off another 3% and volatility stuck well above average, while bitcoin deepened its rout to roughly a third below its 30-day high. Gold and long bonds caught safe-haven bids as the dollar pushed to fresh highs, leaving risk sentiment broadly in fear and crypto in extreme fear.",
+  "tweet": "Stocks and crypto slid further Monday as the dollar strengthened and gold and bonds drew safe-haven flows.",
   "scores": {
     "gold": {
-      "score": 51.7,
+      "score": 53.4,
       "label": "Neutral"
     },
     "stocks": {
-      "score": 47.2,
-      "label": "Neutral"
-    },
-    "crypto": {
-      "score": 28.3,
+      "score": 41.1,
       "label": "Fear"
     },
+    "crypto": {
+      "score": 25.2,
+      "label": "Extreme Fear"
+    },
     "bonds": {
-      "score": 50.5,
+      "score": 53.3,
       "label": "Neutral"
     },
     "sentiment": {
-      "score": 44.4,
+      "score": 43.2,
       "label": "Fear"
     }
   }

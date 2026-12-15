@@ -231,6 +231,34 @@
    "control_b1": 57.9,
    "control_b1_label": "Greed",
    "shadow_c8_label": "Neutral"
+  },
+  {
+   "date": "2026-12-15",
+   "official": 53.3,
+   "official_label": "Neutral",
+   "shadow": 54.1,
+   "shadow_label": "Neutral",
+   "shadow_c8": 48.2,
+   "components": {
+    "duration": 59.4,
+    "real_rates": 20.8,
+    "bonds_vs_stocks": 52.3,
+    "volatility": 78.8
+   },
+   "detail": {
+    "c8_volatility": 50.6,
+    "vol_ratio_10_60": 0.995,
+    "tlt_change_pct": 1.5,
+    "spy_change_pct": 1.1,
+    "real_yield": 2.79,
+    "real_yield_date": "2026-12-11",
+    "vol_ratio": 0.628,
+    "tlt_close": 82.34,
+    "tlt_close_date": "2026-12-14"
+   },
+   "control_b1": 69.9,
+   "control_b1_label": "Greed",
+   "shadow_c8_label": "Neutral"
   }
  ]
 }
