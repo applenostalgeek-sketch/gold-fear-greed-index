@@ -1,3 +1,4 @@
+import os
 """
 Rebuild 5 years of F&G index history for all 4 markets.
 Standalone script — does NOT modify any existing files.
@@ -17,7 +18,11 @@ from datetime import datetime, timedelta
 
 YEARS = 6  # Fetch 6 years to have 200-day MA buffer for 5 years of scores
 
-FRED_API_KEY = '6f92656f50613f5438ddc820ff3ee3d8'
+# Never in the code (public repository): read from the environment.
+# GitHub Actions: secret FRED_API_KEY. On the Mac: export FRED_API_KEY=... (or a .env file, ignored by git).
+FRED_API_KEY = os.environ.get('FRED_API_KEY', '')
+if not FRED_API_KEY:
+    raise SystemExit('FRED_API_KEY is not set (see the comment above)')
 FRED_SERIES = ['DGS10', 'DGS2', 'DFII10']
 
 SYMBOLS = [

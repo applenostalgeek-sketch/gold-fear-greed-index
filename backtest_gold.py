@@ -26,7 +26,11 @@ import yfinance as yf
 
 # ─── Constants ───────────────────────────────────────────────────────────────
 
-FRED_API_KEY = "6f92656f50613f5438ddc820ff3ee3d8"
+# Never in the code (public repository): read from the environment.
+# GitHub Actions: secret FRED_API_KEY. On the Mac: export FRED_API_KEY=... (or a .env file, ignored by git).
+FRED_API_KEY = os.environ.get('FRED_API_KEY', '')
+if not FRED_API_KEY:
+    raise SystemExit('FRED_API_KEY is not set (see the comment above)')
 CACHE_DIR = Path("data/backtest-cache")
 CACHE_MAX_AGE_HOURS = 24
 
