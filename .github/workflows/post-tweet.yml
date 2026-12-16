@@ -115,7 +115,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install tweepy
+        run: pip install tweepy==4.17.0
 
       - name: Post tweet
         env:
