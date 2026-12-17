@@ -376,6 +376,51 @@
     "spy_close": 688.57,
     "spy_close_date": "2026-12-15"
    }
+  },
+  {
+   "date": "2026-12-17",
+   "official": 39.3,
+   "official_label": "Fear",
+   "shadow": 34.9,
+   "shadow_label": "Fear",
+   "components": {
+    "price": 21.6,
+    "vix": 30.6,
+    "momentum": 34.7,
+    "stocks_vs_bonds": 17.5,
+    "junk_bonds": 43.1,
+    "sector_rotation": 68.7
+   },
+   "shadow_b": 33.7,
+   "shadow_b_label": "Fear",
+   "components_b": {
+    "price": 21.2,
+    "vix": 30.6,
+    "momentum": 34.7,
+    "stocks_vs_bonds": 15.5,
+    "junk_bonds": 42.1,
+    "sector_rotation": 64.7
+   },
+   "control_b1": 17.0,
+   "control_b1_label": "Extreme Fear",
+   "detail": {
+    "spy_change_pct": -4.42,
+    "tlt_change_pct": 0.86,
+    "hyg_change_pct": -0.18,
+    "iei_change_pct": 0.32,
+    "qqq_change_pct": -1.85,
+    "xlp_change_pct": -5.35,
+    "spy_change_b_pct": -4.26,
+    "tlt_change_b_pct": 0.77,
+    "hyg_change_b_pct": -0.12,
+    "iei_change_b_pct": 0.43,
+    "qqq_change_b_pct": -1.74,
+    "xlp_change_b_pct": -4.36,
+    "vix": 23.77,
+    "rsi": 38.8,
+    "spy_close": 696.15,
+    "spy_close_date": "2026-12-16"
+   }
   }
  ]
 }
