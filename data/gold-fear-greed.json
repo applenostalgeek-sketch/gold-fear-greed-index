@@ -1,40 +1,45 @@
 {
-  "score": 48.8,
+  "score": 47.7,
   "label": "Neutral",
-  "timestamp": "2026-12-17T04:07:46Z",
+  "timestamp": "2026-12-18T04:07:54Z",
   "components": {
     "gld_price": {
-      "score": 51.0,
+      "score": 60.6,
       "weight": 0.25,
-      "detail": "GLD 14d: +0.2%"
+      "detail": "GLD 14d: +2.1%"
     },
     "momentum": {
-      "score": 42.0,
+      "score": 37.5,
       "weight": 0.2,
-      "detail": "RSI: 65, Price < MA50"
+      "detail": "RSI: 55, Price < MA50"
     },
     "gold_vs_spy": {
-      "score": 61.6,
+      "score": 60.0,
       "weight": 0.2,
-      "detail": "GLD +0.2% vs SPY -4.4% (14d)"
+      "detail": "GLD +2.1% vs SPY -1.9% (14d)"
     },
     "dollar_index": {
-      "score": 14.3,
+      "score": 27.3,
       "weight": 0.1,
-      "detail": "DXY: 106.48 (+2.4% 14d, MA30: 104.01)"
+      "detail": "DXY: 105.97 (+1.5% 14d, MA30: 104.17)"
     },
     "real_rates": {
-      "score": 23.1,
+      "score": 22.3,
       "weight": 0.1,
-      "detail": "TIPS 10Y: 2.77% (avg: 2.81%)"
+      "detail": "TIPS 10Y: 2.81% (avg: 2.82%)"
     },
     "vix": {
-      "score": 77.1,
+      "score": 54.0,
       "weight": 0.15,
-      "detail": "VIX: 23.8 (avg: 19.8, z: +0.9)"
+      "detail": "VIX: 20.4 (avg: 19.9, z: +0.1)"
     }
   },
   "history": [
+    {
+      "date": "2026-12-18",
+      "score": 47.7,
+      "price": 339.19
+    },
     {
       "date": "2026-12-17",
       "score": 48.8,
@@ -1854,11 +1859,6 @@
       "date": "2025-12-19",
       "score": 55.7,
       "price": 399.02
-    },
-    {
-      "date": "2025-12-18",
-      "score": 57.8,
-      "price": 398.57
     }
   ]
 }

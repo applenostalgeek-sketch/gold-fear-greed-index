@@ -1,45 +1,50 @@
 {
-  "score": 39.3,
-  "label": "Fear",
-  "timestamp": "2026-12-17T04:07:49Z",
+  "score": 48.9,
+  "label": "Neutral",
+  "timestamp": "2026-12-18T04:07:56Z",
   "components": {
     "price_strength": {
-      "score": 14.7,
+      "score": 35.0,
       "weight": 0.2,
-      "detail": "SPY -4.4% 14d"
+      "detail": "SPY -1.9% 14d"
     },
     "vix": {
-      "score": 45.9,
+      "score": 56.8,
       "weight": 0.2,
-      "detail": "VIX: 23.8 vs avg: 19.8"
+      "detail": "VIX: 20.4 vs avg: 19.9"
     },
     "momentum": {
-      "score": 34.7,
+      "score": 39.4,
       "weight": 0.15,
-      "detail": "RSI: 39, Price < MA50"
+      "detail": "RSI: 46, Price < MA50"
     },
     "market_participation": {
-      "score": 51.0,
+      "score": 45.2,
       "weight": 0.15,
-      "detail": "RSP -4.3% vs SPY -4.4%"
+      "detail": "RSP -2.4% vs SPY -1.9%"
     },
     "junk_bonds": {
-      "score": 39.7,
+      "score": 57.9,
       "weight": 0.1,
-      "detail": "HYG -0.2% vs TLT +0.9%"
+      "detail": "HYG +0.0% vs TLT -0.7%"
     },
     "safe_haven": {
-      "score": 43.1,
+      "score": 56.0,
       "weight": 0.1,
-      "detail": "TLT +0.9% 14d"
+      "detail": "TLT -0.7% 14d"
     },
     "sector_rotation": {
-      "score": 60.5,
+      "score": 64.7,
       "weight": 0.1,
-      "detail": "QQQ -1.9% vs XLP -5.4%"
+      "detail": "QQQ +1.4% vs XLP -3.5%"
     }
   },
   "history": [
+    {
+      "date": "2026-12-18",
+      "score": 48.9,
+      "price": 719.14
+    },
     {
       "date": "2026-12-17",
       "score": 39.3,
@@ -1859,11 +1864,6 @@
       "date": "2025-12-19",
       "score": 60.3,
       "price": 680.59
-    },
-    {
-      "date": "2025-12-18",
-      "score": 56.5,
-      "price": 674.48
     }
   ]
 }

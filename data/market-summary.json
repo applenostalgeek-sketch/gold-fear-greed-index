@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-17",
-  "timestamp": "2026-12-17T04:09:13Z",
-  "session": "2026-12-16",
+  "date": "2026-12-18",
+  "timestamp": "2026-12-18T04:09:37Z",
+  "session": "2026-12-17",
   "is_new": true,
   "source": "ai",
-  "summary": "Wednesday's close extended the week's risk-off drift: equities slipped again as the VIX held near 24, well above its norm, and credit stayed cautious while breadth lagged. Bitcoin's monthly drawdown topped 30% with volatility spiking, keeping crypto in extreme fear. Gold held firm even as the dollar strengthened, with long bonds also drawing safe-haven demand.",
-  "tweet": "Stocks slid again, bitcoin's monthly drop topped 30%, and gold plus bonds kept drawing safe-haven flows as volatility stayed elevated.",
+  "summary": "Thursday closed as a Santa Claus rally: the Dow Jones climbed 2.21% to 48,973.79 and the Russell 2000 gained 2.34%, while the VIX volatility index cratered 14.26% to 20.38, as traders brushed off the Fed's recent December 9 rate hike to 4.00%-4.25%, with gains fueled by a remarkably resilient labor market. The rebound was led by chipmakers, with chip stocks extending a sharp rebound into the close.",
+  "tweet": "Dow +2.2%, VIX back near 20 as chip stocks led a Santa Claus rally past the Fed's recent hike and strong jobs data \u2014 bitcoin, near 30-day lows, sat this one out.",
   "scores": {
     "gold": {
-      "score": 48.8,
+      "score": 47.7,
       "label": "Neutral"
     },
     "stocks": {
-      "score": 39.3,
-      "label": "Fear"
+      "score": 48.9,
+      "label": "Neutral"
     },
     "crypto": {
-      "score": 21.7,
+      "score": 23.3,
       "label": "Extreme Fear"
     },
     "bonds": {
-      "score": 48.5,
+      "score": 46.1,
       "label": "Neutral"
     },
     "sentiment": {
-      "score": 39.6,
+      "score": 41.5,
       "label": "Fear"
     }
   }
