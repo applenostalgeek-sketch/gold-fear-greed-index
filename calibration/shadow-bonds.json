@@ -343,6 +343,34 @@
    "control_b1": 59.2,
    "control_b1_label": "Greed",
    "shadow_c8_label": "Fear"
+  },
+  {
+   "date": "2026-12-19",
+   "official": 45.1,
+   "official_label": "Fear",
+   "shadow": 41.7,
+   "shadow_label": "Fear",
+   "shadow_c8": 41.8,
+   "components": {
+    "duration": 47.8,
+    "real_rates": 19.3,
+    "bonds_vs_stocks": 46.8,
+    "volatility": 46.5
+   },
+   "detail": {
+    "c8_volatility": 54.6,
+    "vol_ratio_10_60": 0.961,
+    "tlt_change_pct": -0.35,
+    "spy_change_pct": 0.2,
+    "real_yield": 2.86,
+    "real_yield_date": "2026-12-17",
+    "vol_ratio": 1.045,
+    "tlt_close": 80.34,
+    "tlt_close_date": "2026-12-18"
+   },
+   "control_b1": 55.2,
+   "control_b1_label": "Neutral",
+   "shadow_c8_label": "Fear"
   }
  ]
 }

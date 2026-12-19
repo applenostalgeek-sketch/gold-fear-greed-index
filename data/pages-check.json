@@ -2,55 +2,55 @@
   "built": [
     {
       "page": "gold",
-      "score": 47.7,
-      "since": "30 Nov",
-      "price": 339.19,
-      "ch": 21,
-      "streak": 2,
-      "usual": 4,
-      "why": "Real yields are high at 2.81%, the biggest drag on the score. Recent gold-price gains pull the other way."
+      "score": 41.2,
+      "since": "1 Dec",
+      "price": 333.99,
+      "ch": 17,
+      "streak": 1,
+      "usual": 5,
+      "why": "Momentum is weak, with gold below its 50-day average — the biggest drag on the score."
     },
     {
       "page": "bonds",
-      "score": 46.1,
-      "since": "27 Nov",
-      "price": 80.58,
-      "ch": -2,
-      "streak": 14,
-      "usual": 4,
-      "why": "Real yields are high at 2.81%, the biggest drag on the score."
+      "score": 45.1,
+      "since": "30 Nov",
+      "price": 80.34,
+      "ch": 3,
+      "streak": 1,
+      "usual": 5,
+      "why": "Real yields are high at 2.86%, the biggest drag on the score."
     },
     {
       "page": "stocks",
-      "score": 48.9,
-      "since": "30 Nov",
-      "price": 719.14,
+      "score": 48.8,
+      "since": "1 Dec",
+      "price": 727.39,
       "ch": 5,
-      "streak": 1,
+      "streak": 2,
       "usual": 3,
-      "why": "The S&P 500 fell 1.9% since 30 Nov, the biggest drag on the score."
+      "why": "The S&P 500 fell 1.3% since 1 Dec, the biggest drag on the score. A calm VIX pulls the other way."
     },
     {
       "page": "crypto",
-      "score": 23.3,
-      "since": "4 Dec",
-      "price": 44768.24,
-      "ch": -6,
-      "streak": 2,
-      "usual": 3,
-      "why": "Bitcoin fell 28.9% over 30 days, taking the index’s largest component to zero."
+      "score": 31.4,
+      "since": "5 Dec",
+      "price": 46912.95,
+      "ch": 7,
+      "streak": 1,
+      "usual": 4,
+      "why": "Bitcoin fell 24.2% over 30 days, the biggest drag on the score. Appetite for altcoins partly offsets that weakness."
     },
     {
       "page": "home",
-      "score": 41.5,
+      "score": 41.6,
       "ch": 4,
-      "streak": 7,
+      "streak": 8,
       "usual": 3,
       "markets": [
-        "1 of 4",
+        "3 of 4",
         "Markets fearful"
       ],
-      "why": "Crypto drags the average down at 23. Stocks rose 9.6 points since yesterday, the biggest move of the day."
+      "why": "Three of four markets are in Fear; Stocks hold up best at 49. Crypto rose 8.1 points since yesterday, the biggest move of the day."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-18",
+  "run_day": "2026-12-19",
   "scores": {
-    "gold": 47.7,
-    "bonds": 46.1,
-    "stocks": 48.9,
-    "crypto": 23.3
+    "gold": 41.2,
+    "bonds": 45.1,
+    "stocks": 48.8,
+    "crypto": 31.4
   },
-  "composite": 41.5
+  "composite": 41.6
 }

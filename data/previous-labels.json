@@ -1,7 +1,7 @@
 {
-  "gold": "Neutral",
-  "bonds": "Neutral",
+  "gold": "Fear",
+  "bonds": "Fear",
   "stocks": "Neutral",
-  "crypto": "Extreme Fear",
+  "crypto": "Fear",
   "sentiment": "Fear"
 }
