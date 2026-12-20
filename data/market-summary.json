@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-19",
-  "timestamp": "2026-12-19T04:09:40Z",
-  "session": "2026-12-18",
-  "is_new": true,
+  "date": "2026-12-20",
+  "timestamp": "2026-12-20T04:08:12Z",
+  "session": "2026-12-19",
+  "is_new": false,
   "source": "ai",
   "summary": "Friday's close extended a risk-off tone across assets: crypto stayed deep in fear after bitcoin's steep month-long slide, gold eased as the dollar held firm, and equities finished little changed with volatility still running below its seasonal norm. Bonds were steady as elevated real yields kept pressure on duration.",
   "tweet": "Risk-off held Friday: crypto stuck in fear on bitcoin's monthlong slide, gold slipped on dollar strength, stocks flat with vol still below average.",
   "scores": {
     "gold": {
-      "score": 41.2,
+      "score": 41.5,
       "label": "Fear"
     },
     "stocks": {
@@ -16,7 +16,7 @@
       "label": "Neutral"
     },
     "crypto": {
-      "score": 31.4,
+      "score": 35.4,
       "label": "Fear"
     },
     "bonds": {
@@ -24,7 +24,7 @@
       "label": "Fear"
     },
     "sentiment": {
-      "score": 41.6,
+      "score": 42.7,
       "label": "Fear"
     }
   }

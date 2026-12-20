@@ -1,10 +1,10 @@
 {
   "asset": "stocks",
-  "generated": "2026-12-19T04:08:05Z",
+  "generated": "2026-12-20T04:08:11Z",
   "total_days": 1826,
   "date_range": {
-    "start": "2021-12-20",
-    "end": "2026-12-19"
+    "start": "2021-12-21",
+    "end": "2026-12-20"
   },
   "score_stats": {
     "min": 16.6,
@@ -12,12 +12,6 @@
     "avg": 54.9
   },
   "history": [
-    {
-      "date": "2021-12-20",
-      "score": 54.0,
-      "label": "Neutral",
-      "price": 428.1
-    },
     {
       "date": "2021-12-21",
       "score": 59.4,
@@ -10964,6 +10958,12 @@
     },
     {
       "date": "2026-12-19",
+      "score": 48.8,
+      "label": "Neutral",
+      "price": 727.39
+    },
+    {
+      "date": "2026-12-20",
       "score": 48.8,
       "label": "Neutral",
       "price": 727.39

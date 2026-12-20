@@ -1,7 +1,7 @@
 {
   "score": 48.8,
   "label": "Neutral",
-  "timestamp": "2026-12-19T04:07:57Z",
+  "timestamp": "2026-12-20T04:08:04Z",
   "components": {
     "price_strength": {
       "score": 39.9,
@@ -40,6 +40,11 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-20",
+      "score": 48.8,
+      "price": 727.39
+    },
     {
       "date": "2026-12-19",
       "score": 48.8,
@@ -1857,11 +1862,6 @@
     },
     {
       "date": "2025-12-21",
-      "score": 60.3,
-      "price": 680.59
-    },
-    {
-      "date": "2025-12-20",
       "score": 60.3,
       "price": 680.59
     }
