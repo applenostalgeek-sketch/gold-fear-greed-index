@@ -2,55 +2,55 @@
   "built": [
     {
       "page": "gold",
-      "score": 42.0,
-      "since": "1 Dec",
-      "price": 333.99,
-      "ch": 17,
-      "streak": 3,
+      "score": 36.6,
+      "since": "2 Dec",
+      "price": 331.29,
+      "ch": 14,
+      "streak": 4,
       "usual": 5,
-      "why": "Real yields are high at 2.86%, the biggest drag on the score."
+      "why": "Momentum is weak, with gold below its 50-day average — the biggest drag on the score."
     },
     {
       "page": "bonds",
-      "score": 45.1,
-      "since": "30 Nov",
-      "price": 80.34,
-      "ch": 3,
-      "streak": 3,
-      "usual": 5,
-      "why": "Real yields are high at 2.86%, the biggest drag on the score."
+      "score": 50.3,
+      "since": "1 Dec",
+      "price": 79.98,
+      "ch": 6,
+      "streak": 1,
+      "usual": 4,
+      "why": "Long-term Treasuries (TLT) rose 0.5% since 1 Dec, the biggest lift to the score. High real yields pull the other way."
     },
     {
       "page": "stocks",
-      "score": 48.8,
-      "since": "1 Dec",
-      "price": 727.39,
-      "ch": 5,
-      "streak": 4,
+      "score": 50.3,
+      "since": "2 Dec",
+      "price": 731.48,
+      "ch": 2,
+      "streak": 5,
       "usual": 3,
-      "why": "The S&P 500 fell 1.3% since 1 Dec, the biggest drag on the score. A calm VIX pulls the other way."
+      "why": "Volatility is calm, with the VIX at 17.0 — the biggest lift to the score."
     },
     {
       "page": "crypto",
-      "score": 35.0,
-      "since": "7 Dec",
-      "price": 45563.36,
-      "ch": 12,
-      "streak": 3,
+      "score": 35.1,
+      "since": "8 Dec",
+      "price": 45763.22,
+      "ch": 14,
+      "streak": 4,
       "usual": 4,
-      "why": "Bitcoin fell 24.2% over 30 days, the biggest drag on the score. Appetite for altcoins partly offsets that weakness."
+      "why": "Bitcoin fell 25.2% over 30 days, the biggest drag on the score. Appetite for altcoins partly offsets that weakness."
     },
     {
       "page": "home",
-      "score": 42.7,
-      "ch": 5,
-      "streak": 10,
+      "score": 43.1,
+      "ch": 6,
+      "streak": 11,
       "usual": 3,
       "markets": [
-        "3 of 4",
+        "2 of 4",
         "Markets fearful"
       ],
-      "why": "Three of four markets are in Fear; Stocks hold up best at 49."
+      "why": "Two of four markets are in Fear; Bonds hold up best at 50. Gold fell 5.4 points since yesterday, the biggest move of the day."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-21",
+  "run_day": "2026-12-22",
   "scores": {
-    "gold": 42.0,
-    "bonds": 45.1,
-    "stocks": 48.8,
-    "crypto": 35.0
+    "gold": 36.6,
+    "bonds": 50.3,
+    "stocks": 50.3,
+    "crypto": 35.1
   },
-  "composite": 42.7
+  "composite": 43.1
 }

@@ -427,6 +427,34 @@
    "control_b1": 55.2,
    "control_b1_label": "Neutral",
    "shadow_c8_label": "Fear"
+  },
+  {
+   "date": "2026-12-22",
+   "official": 50.3,
+   "official_label": "Neutral",
+   "shadow": 43.4,
+   "shadow_label": "Fear",
+   "shadow_c8": 38.8,
+   "components": {
+    "duration": 43.2,
+    "real_rates": 19.7,
+    "bonds_vs_stocks": 42.9,
+    "volatility": 68.0
+   },
+   "detail": {
+    "c8_volatility": 52.7,
+    "vol_ratio_10_60": 0.977,
+    "tlt_change_pct": -1.08,
+    "spy_change_pct": 0.13,
+    "real_yield": 2.84,
+    "real_yield_date": "2026-12-18",
+    "vol_ratio": 0.767,
+    "tlt_close": 79.98,
+    "tlt_close_date": "2026-12-21"
+   },
+   "control_b1": 51.9,
+   "control_b1_label": "Neutral",
+   "shadow_c8_label": "Fear"
   }
  ]
 }
