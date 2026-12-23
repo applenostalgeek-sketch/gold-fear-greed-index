@@ -646,6 +646,51 @@
     "spy_close": 731.48,
     "spy_close_date": "2026-12-21"
    }
+  },
+  {
+   "date": "2026-12-23",
+   "official": 48.9,
+   "official_label": "Neutral",
+   "shadow": 53.2,
+   "shadow_label": "Neutral",
+   "components": {
+    "price": 45.7,
+    "vix": 57.5,
+    "momentum": 40.8,
+    "stocks_vs_bonds": 41.9,
+    "junk_bonds": 47.8,
+    "sector_rotation": 81.0
+   },
+   "shadow_b": 55.5,
+   "shadow_b_label": "Greed",
+   "components_b": {
+    "price": 48.4,
+    "vix": 57.5,
+    "momentum": 40.8,
+    "stocks_vs_bonds": 47.9,
+    "junk_bonds": 51.4,
+    "sector_rotation": 83.5
+   },
+   "control_b1": 64.0,
+   "control_b1_label": "Greed",
+   "detail": {
+    "spy_change_pct": -0.68,
+    "tlt_change_pct": 0.63,
+    "hyg_change_pct": 0.33,
+    "iei_change_pct": 0.49,
+    "qqq_change_pct": 1.94,
+    "xlp_change_pct": -3.85,
+    "spy_change_b_pct": -0.24,
+    "tlt_change_b_pct": 0.07,
+    "hyg_change_b_pct": 0.38,
+    "iei_change_b_pct": 0.28,
+    "qqq_change_b_pct": 2.25,
+    "xlp_change_b_pct": -3.72,
+    "vix": 17.35,
+    "rsi": 47.6,
+    "spy_close": 731.48,
+    "spy_close_date": "2026-12-21"
+   }
   }
  ]
 }

@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-22",
-  "timestamp": "2026-12-22T04:10:46Z",
-  "session": "2026-12-21",
+  "date": "2026-12-23",
+  "timestamp": "2026-12-23T04:09:10Z",
+  "session": "2026-12-22",
   "is_new": true,
   "source": "ai",
-  "summary": "Monday's session was defined by a hyperscaler-led tech rally that pushed the S&P 500 to its biggest four-day rally since April 2025, lifting stocks to neutral territory even as breadth stayed thin and defensives lagged growth names sharply. Gold and crypto stayed in fear, pressured by a firm dollar and bitcoin's steep monthly slide, while bonds held steady behind elevated real yields.",
-  "tweet": "A hyperscaler-driven tech surge gave the S&P 500 its biggest four-day rally since April 2025, lifting stocks to neutral while gold and crypto stayed stuck in fear. Citation note: the hyperscaler rally and S&P 500...",
+  "summary": "Stocks drifted lower as defensives like XLP outpaced growth and breadth stayed thin, keeping sentiment neutral despite a VIX still running below its average near 17.4. Gold slid further as the dollar index pushed above 106 and real yields held near 2.87%, deepening its fear reading. Bitcoin extended its monthly slide of over 23%, keeping crypto in fear even as bonds traded flat.",
+  "tweet": "Defensives outpaced growth, a firmer dollar pressured gold, and bitcoin's steep monthly slide kept crypto in fear on Tuesday.",
   "scores": {
     "gold": {
-      "score": 36.6,
+      "score": 32.1,
       "label": "Fear"
     },
     "stocks": {
-      "score": 50.3,
+      "score": 48.9,
       "label": "Neutral"
     },
     "crypto": {
-      "score": 35.1,
+      "score": 34.1,
       "label": "Fear"
     },
     "bonds": {
-      "score": 50.3,
+      "score": 50.2,
       "label": "Neutral"
     },
     "sentiment": {
-      "score": 43.1,
+      "score": 41.3,
       "label": "Fear"
     }
   }
