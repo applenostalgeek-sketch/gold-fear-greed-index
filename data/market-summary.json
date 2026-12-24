@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-23",
-  "timestamp": "2026-12-23T04:09:10Z",
-  "session": "2026-12-22",
+  "date": "2026-12-24",
+  "timestamp": "2026-12-24T04:09:20Z",
+  "session": "2026-12-23",
   "is_new": true,
   "source": "ai",
-  "summary": "Stocks drifted lower as defensives like XLP outpaced growth and breadth stayed thin, keeping sentiment neutral despite a VIX still running below its average near 17.4. Gold slid further as the dollar index pushed above 106 and real yields held near 2.87%, deepening its fear reading. Bitcoin extended its monthly slide of over 23%, keeping crypto in fear even as bonds traded flat.",
-  "tweet": "Defensives outpaced growth, a firmer dollar pressured gold, and bitcoin's steep monthly slide kept crypto in fear on Tuesday.",
+  "summary": "Equities held a quiet, low-volatility tone into Wednesday's close, with growth outpacing defensives even as gains stayed narrow across the broader market. Gold extended its slide as a firmer dollar and still-elevated real yields pressured bullion, while bitcoin stayed deep in a monthly drawdown with momentum weak. Bonds were little changed, holding a neutral stance.",
+  "tweet": "Growth led a calm, narrow equity session while gold sank on dollar strength and bitcoin stayed stuck in its monthly slide.",
   "scores": {
     "gold": {
-      "score": 32.1,
+      "score": 28.1,
       "label": "Fear"
     },
     "stocks": {
-      "score": 48.9,
+      "score": 55.1,
       "label": "Neutral"
     },
     "crypto": {
-      "score": 34.1,
+      "score": 33.6,
       "label": "Fear"
     },
     "bonds": {
-      "score": 50.2,
+      "score": 49.6,
       "label": "Neutral"
     },
     "sentiment": {
-      "score": 41.3,
+      "score": 41.6,
       "label": "Fear"
     }
   }
