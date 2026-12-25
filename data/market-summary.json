@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-24",
-  "timestamp": "2026-12-24T04:09:20Z",
-  "session": "2026-12-23",
+  "date": "2026-12-25",
+  "timestamp": "2026-12-25T04:08:45Z",
+  "session": "2026-12-24",
   "is_new": true,
   "source": "ai",
-  "summary": "Equities held a quiet, low-volatility tone into Wednesday's close, with growth outpacing defensives even as gains stayed narrow across the broader market. Gold extended its slide as a firmer dollar and still-elevated real yields pressured bullion, while bitcoin stayed deep in a monthly drawdown with momentum weak. Bonds were little changed, holding a neutral stance.",
-  "tweet": "Growth led a calm, narrow equity session while gold sank on dollar strength and bitcoin stayed stuck in its monthly slide.",
+  "summary": "A quiet, holiday-thinned Christmas Eve session saw equities extend their advance on low volatility, with growth sectors leading and the VIX pinned near 15. Gold kept sliding as the dollar firmed to a two-week high, while bitcoin stayed mired in a steep 30-day drawdown despite a modest bounce. Bonds were little changed, holding a neutral stance.",
+  "tweet": "Stocks ground higher into a thin Christmas Eve session as gold slid on a firmer dollar and bitcoin stayed stuck in its monthly drawdown.",
   "scores": {
     "gold": {
-      "score": 28.1,
+      "score": 27.2,
       "label": "Fear"
     },
     "stocks": {
-      "score": 55.1,
-      "label": "Neutral"
+      "score": 62.5,
+      "label": "Greed"
     },
     "crypto": {
-      "score": 33.6,
+      "score": 37.6,
       "label": "Fear"
     },
     "bonds": {
-      "score": 49.6,
+      "score": 49.0,
       "label": "Neutral"
     },
     "sentiment": {
-      "score": 41.6,
+      "score": 44.1,
       "label": "Fear"
     }
   }
