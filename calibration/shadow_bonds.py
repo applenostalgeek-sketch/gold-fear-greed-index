@@ -57,7 +57,8 @@ from pathlib import Path
 
 import numpy as np
 import requests
-import yfinance as yf
+
+from yahoo_closes import history_closes
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / 'calibration' / 'shadow-bonds.json'
@@ -78,7 +79,7 @@ def label(s):
 
 
 def closes(ticker):
-    h = yf.Ticker(ticker).history(period='6mo')['Close'].dropna()
+    h = history_closes(ticker, '6mo')
     if len(h) < 62:
         raise ValueError(f'{ticker}: only {len(h)} closes')
     return h

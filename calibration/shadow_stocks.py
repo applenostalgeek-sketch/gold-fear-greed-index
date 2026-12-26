@@ -59,7 +59,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
-import yfinance as yf
+
+from yahoo_closes import history_closes
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / 'calibration' / 'shadow-stocks.json'
@@ -79,7 +80,7 @@ def label(s):
 
 
 def closes(ticker, period='3mo', need=20):
-    h = yf.Ticker(ticker).history(period=period)['Close'].dropna()
+    h = history_closes(ticker, period)
     if len(h) < need:
         raise ValueError(f'{ticker}: only {len(h)} closes')
     return h

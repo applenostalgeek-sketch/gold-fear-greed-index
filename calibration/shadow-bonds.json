@@ -460,29 +460,30 @@
    "date": "2026-12-23",
    "official": 50.2,
    "official_label": "Neutral",
-   "shadow": 43.3,
-   "shadow_label": "Fear",
-   "shadow_c8": 38.6,
+   "shadow": 50.6,
+   "shadow_label": "Neutral",
+   "shadow_c8": 46.3,
    "components": {
-    "duration": 43.2,
+    "duration": 52.6,
     "real_rates": 19.0,
-    "bonds_vs_stocks": 42.9,
-    "volatility": 68.0
+    "bonds_vs_stocks": 58.7,
+    "volatility": 70.2
    },
    "detail": {
-    "c8_volatility": 52.7,
-    "vol_ratio_10_60": 0.977,
-    "tlt_change_pct": -1.08,
-    "spy_change_pct": 0.13,
+    "c8_volatility": 52.0,
+    "vol_ratio_10_60": 0.983,
+    "tlt_change_pct": 0.41,
+    "spy_change_pct": -1.08,
     "real_yield": 2.87,
     "real_yield_date": "2026-12-21",
-    "vol_ratio": 0.767,
-    "tlt_close": 79.98,
-    "tlt_close_date": "2026-12-21"
+    "vol_ratio": 0.739,
+    "tlt_close": 79.88,
+    "tlt_close_date": "2026-12-22"
    },
-   "control_b1": 51.9,
-   "control_b1_label": "Neutral",
-   "shadow_c8_label": "Fear"
+   "control_b1": 43.9,
+   "control_b1_label": "Fear",
+   "shadow_c8_label": "Neutral",
+   "fix_note": "recomputed 2026-12-26: Yahoo had no 22 Dec close that morning, the row had been computed on the 21 Dec closes"
   },
   {
    "date": "2026-12-24",
