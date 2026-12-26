@@ -1,7 +1,7 @@
 {
   "score": 27.2,
   "label": "Fear",
-  "timestamp": "2026-12-25T04:07:54Z",
+  "timestamp": "2026-12-26T04:08:07Z",
   "components": {
     "gld_price": {
       "score": 29.9,
@@ -29,12 +29,17 @@
       "detail": "TIPS 10Y: 2.86% (avg: 2.84%)"
     },
     "vix": {
-      "score": 16.5,
+      "score": 16.2,
       "weight": 0.15,
       "detail": "VIX: 14.8 (avg: 20.0, z: -1.2)"
     }
   },
   "history": [
+    {
+      "date": "2026-12-26",
+      "score": 27.2,
+      "price": 332.44
+    },
     {
       "date": "2026-12-25",
       "score": 27.2,
@@ -1853,11 +1858,6 @@
     {
       "date": "2025-12-27",
       "score": 67.3,
-      "price": 416.74
-    },
-    {
-      "date": "2025-12-26",
-      "score": 66.6,
       "price": 416.74
     }
   ]

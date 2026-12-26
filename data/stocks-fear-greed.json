@@ -1,7 +1,7 @@
 {
   "score": 62.5,
   "label": "Greed",
-  "timestamp": "2026-12-25T04:07:57Z",
+  "timestamp": "2026-12-26T04:08:09Z",
   "components": {
     "price_strength": {
       "score": 73.9,
@@ -40,6 +40,11 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-26",
+      "score": 62.5,
+      "price": 740.23
+    },
     {
       "date": "2026-12-25",
       "score": 62.5,
@@ -1857,11 +1862,6 @@
     },
     {
       "date": "2025-12-27",
-      "score": 60.4,
-      "price": 690.31
-    },
-    {
-      "date": "2025-12-26",
       "score": 60.4,
       "price": 690.31
     }
