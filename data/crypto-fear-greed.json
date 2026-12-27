@@ -1,35 +1,40 @@
 {
-  "score": 37.8,
+  "score": 38.3,
   "label": "Fear",
-  "timestamp": "2026-12-26T04:08:10Z",
+  "timestamp": "2026-12-27T04:07:48Z",
   "components": {
     "context": {
-      "score": 17.1,
+      "score": 20.2,
       "weight": 0.3,
-      "detail": "30-day change: -19.3%"
+      "detail": "30-day change: -17.6%"
     },
     "momentum": {
-      "score": 41.5,
+      "score": 41.3,
       "weight": 0.2,
-      "detail": "RSI: 56, Price vs MA200: -28.7%"
+      "detail": "RSI: 55, Price vs MA200: -27.8%"
     },
     "dominance": {
-      "score": 63.0,
+      "score": 61.5,
       "weight": 0.2,
-      "detail": "BTC +2.5% vs ETH +6.8% (14d)"
+      "detail": "BTC +3.7% vs ETH +7.6% (14d)"
     },
     "volume": {
-      "score": 40.8,
+      "score": 40.3,
       "weight": 0.15,
-      "detail": "Vol 7d/30d: 0.69x, price up"
+      "detail": "Vol 7d/30d: 0.68x, price up"
     },
     "volatility": {
-      "score": 37.6,
+      "score": 37.5,
       "weight": 0.15,
-      "detail": "Vol 14d: 59.3% annualized"
+      "detail": "Vol 14d: 59.4% annualized"
     }
   },
   "history": [
+    {
+      "date": "2026-12-27",
+      "score": 38.3,
+      "price": 49359.33
+    },
     {
       "date": "2026-12-26",
       "score": 37.8,
@@ -1849,11 +1854,6 @@
       "date": "2025-12-28",
       "score": 50.0,
       "price": 87835.84
-    },
-    {
-      "date": "2025-12-27",
-      "score": 47.6,
-      "price": 87802.16
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "asset": "gold",
-  "generated": "2026-12-26T04:08:16Z",
+  "generated": "2026-12-27T04:07:54Z",
   "total_days": 1826,
   "date_range": {
-    "start": "2021-12-27",
-    "end": "2026-12-26"
+    "start": "2021-12-28",
+    "end": "2026-12-27"
   },
   "score_stats": {
     "min": 22.3,
@@ -12,12 +12,6 @@
     "avg": 51.5
   },
   "history": [
-    {
-      "date": "2021-12-27",
-      "score": 55.3,
-      "label": "Neutral",
-      "price": 169.37
-    },
     {
       "date": "2021-12-28",
       "score": 53.5,
@@ -10964,6 +10958,12 @@
     },
     {
       "date": "2026-12-26",
+      "score": 27.2,
+      "label": "Fear",
+      "price": 332.44
+    },
+    {
+      "date": "2026-12-27",
       "score": 27.2,
       "label": "Fear",
       "price": 332.44

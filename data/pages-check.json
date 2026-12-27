@@ -6,7 +6,7 @@
       "since": "7 Dec",
       "price": 332.44,
       "ch": -15,
-      "streak": 8,
+      "streak": 9,
       "usual": 5,
       "why": "Market volatility is calm, with the VIX at 14.8 — the biggest drag on the score."
     },
@@ -16,7 +16,7 @@
       "since": "4 Dec",
       "price": 79.67,
       "ch": 4,
-      "streak": 5,
+      "streak": 6,
       "usual": 4,
       "why": "Real yields are high at 2.86%, the biggest drag on the score. Calm bond volatility pulls the other way."
     },
@@ -26,25 +26,25 @@
       "since": "7 Dec",
       "price": 740.23,
       "ch": 17,
-      "streak": 2,
+      "streak": 3,
       "usual": 7,
       "why": "Volatility is calm, with the VIX at 14.8 — the biggest lift to the score. Narrow market participation partly offsets that strength."
     },
     {
       "page": "crypto",
-      "score": 37.8,
-      "since": "12 Dec",
-      "price": 48798.35,
-      "ch": 10,
-      "streak": 8,
+      "score": 38.3,
+      "since": "13 Dec",
+      "price": 49359.33,
+      "ch": 11,
+      "streak": 9,
       "usual": 4,
-      "why": "Bitcoin fell 19.3% over 30 days, the biggest drag on the score. Appetite for altcoins partly offsets that weakness."
+      "why": "Bitcoin fell 17.6% over 30 days, the biggest drag on the score. Appetite for altcoins partly offsets that weakness."
     },
     {
       "page": "home",
-      "score": 44.1,
+      "score": 44.2,
       "ch": 5,
-      "streak": 15,
+      "streak": 16,
       "usual": 3,
       "markets": [
         "2 of 4",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-26",
+  "run_day": "2026-12-27",
   "scores": {
     "gold": 27.2,
     "bonds": 49.0,
     "stocks": 62.5,
-    "crypto": 37.8
+    "crypto": 38.3
   },
-  "composite": 44.1
+  "composite": 44.2
 }
