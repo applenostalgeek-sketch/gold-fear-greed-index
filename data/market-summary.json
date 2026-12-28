@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-27",
-  "timestamp": "2026-12-27T04:07:55Z",
-  "session": "2026-12-26",
+  "date": "2026-12-28",
+  "timestamp": "2026-12-28T04:08:00Z",
+  "session": "2026-12-27",
   "is_new": false,
   "source": "ai",
   "summary": "A quiet, holiday-thinned Christmas Eve session saw equities extend their advance on low volatility, with growth sectors leading and the VIX pinned near 15. Gold kept sliding as the dollar firmed to a two-week high, while bitcoin stayed mired in a steep 30-day drawdown despite a modest bounce. Bonds were little changed, holding a neutral stance.",
   "tweet": "Stocks ground higher into a thin Christmas Eve session as gold slid on a firmer dollar and bitcoin stayed stuck in its monthly drawdown.",
   "scores": {
     "gold": {
-      "score": 27.2,
+      "score": 26.3,
       "label": "Fear"
     },
     "stocks": {
@@ -16,7 +16,7 @@
       "label": "Greed"
     },
     "crypto": {
-      "score": 38.3,
+      "score": 39.1,
       "label": "Fear"
     },
     "bonds": {
