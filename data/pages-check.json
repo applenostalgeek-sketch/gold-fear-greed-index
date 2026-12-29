@@ -3,54 +3,54 @@
     {
       "page": "gold",
       "score": 26.3,
-      "since": "7 Dec",
-      "price": 332.44,
-      "ch": -16,
-      "streak": 10,
+      "since": "8 Dec",
+      "price": 329.02,
+      "ch": -18,
+      "streak": 11,
       "usual": 5,
-      "why": "Market volatility is calm, with the VIX at 14.8 — the biggest drag on the score."
+      "why": "GLD fell 4.5% since 8 Dec, the biggest drag on the score."
     },
     {
       "page": "bonds",
-      "score": 49.0,
-      "since": "4 Dec",
+      "score": 49.3,
+      "since": "7 Dec",
       "price": 79.67,
-      "ch": 4,
-      "streak": 7,
+      "ch": 2,
+      "streak": 8,
       "usual": 4,
-      "why": "Real yields are high at 2.86%, the biggest drag on the score. Calm bond volatility pulls the other way."
+      "why": "Real yields are high at 2.87%, the biggest drag on the score. Calm bond volatility pulls the other way."
     },
     {
       "page": "stocks",
-      "score": 62.5,
-      "since": "7 Dec",
-      "price": 740.23,
-      "ch": 17,
-      "streak": 4,
+      "score": 60.9,
+      "since": "8 Dec",
+      "price": 738.58,
+      "ch": 16,
+      "streak": 5,
       "usual": 7,
-      "why": "Volatility is calm, with the VIX at 14.8 — the biggest lift to the score. Narrow market participation partly offsets that strength."
+      "why": "Volatility is calm, with the VIX at 15.4 — the biggest lift to the score. Narrow market participation partly offsets that strength."
     },
     {
       "page": "crypto",
-      "score": 39.1,
-      "since": "14 Dec",
-      "price": 48441.91,
-      "ch": 11,
-      "streak": 10,
+      "score": 39.9,
+      "since": "15 Dec",
+      "price": 49132.82,
+      "ch": 15,
+      "streak": 11,
       "usual": 4,
-      "why": "Bitcoin fell 18.3% over 30 days, the biggest drag on the score. Appetite for altcoins partly offsets that weakness."
+      "why": "Bitcoin fell 18.1% over 30 days, the biggest drag on the score. Appetite for altcoins partly offsets that weakness."
     },
     {
       "page": "home",
-      "score": 44.2,
-      "ch": 5,
-      "streak": 17,
+      "score": 44.1,
+      "ch": 4,
+      "streak": 18,
       "usual": 3,
       "markets": [
         "2 of 4",
         "Markets fearful"
       ],
-      "why": "Two of four markets are in Fear; Stocks hold up best at 62."
+      "why": "Two of four markets are in Fear; Stocks hold up best at 61."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-28",
+  "run_day": "2026-12-29",
   "scores": {
     "gold": 26.3,
-    "bonds": 49.0,
-    "stocks": 62.5,
-    "crypto": 39.1
+    "bonds": 49.3,
+    "stocks": 60.9,
+    "crypto": 39.9
   },
-  "composite": 44.2
+  "composite": 44.1
 }
