@@ -2,55 +2,55 @@
   "built": [
     {
       "page": "gold",
-      "score": 26.3,
-      "since": "8 Dec",
-      "price": 329.02,
-      "ch": -18,
-      "streak": 11,
-      "usual": 5,
-      "why": "GLD fell 4.5% since 8 Dec, the biggest drag on the score."
+      "score": 18.7,
+      "since": "9 Dec",
+      "price": 324.24,
+      "ch": -29,
+      "streak": 1,
+      "usual": 1,
+      "why": "GLD fell 8.1% since 9 Dec, the biggest drag on the score."
     },
     {
       "page": "bonds",
-      "score": 49.3,
-      "since": "7 Dec",
-      "price": 79.67,
-      "ch": 2,
-      "streak": 8,
+      "score": 50.5,
+      "since": "8 Dec",
+      "price": 79.45,
+      "ch": 3,
+      "streak": 9,
       "usual": 4,
-      "why": "Real yields are high at 2.87%, the biggest drag on the score. Calm bond volatility pulls the other way."
+      "why": "Bond volatility is calm, at 2.2% against 10.6% on average — taking that component to the top. High real yields pull the other way."
     },
     {
       "page": "stocks",
-      "score": 60.9,
-      "since": "8 Dec",
-      "price": 738.58,
-      "ch": 16,
-      "streak": 5,
+      "score": 61.2,
+      "since": "9 Dec",
+      "price": 736.27,
+      "ch": 12,
+      "streak": 6,
       "usual": 7,
-      "why": "Volatility is calm, with the VIX at 15.4 — the biggest lift to the score. Narrow market participation partly offsets that strength."
+      "why": "Volatility is calm, with the VIX at 15.6 — the biggest lift to the score. Narrow market participation partly offsets that strength."
     },
     {
       "page": "crypto",
-      "score": 39.9,
-      "since": "15 Dec",
-      "price": 49132.82,
-      "ch": 15,
-      "streak": 11,
+      "score": 39.7,
+      "since": "16 Dec",
+      "price": 47728.98,
+      "ch": 14,
+      "streak": 12,
       "usual": 4,
-      "why": "Bitcoin fell 18.1% over 30 days, the biggest drag on the score. Appetite for altcoins partly offsets that weakness."
+      "why": "Bitcoin fell 19.8% over 30 days, the biggest drag on the score. Appetite for altcoins partly offsets that weakness."
     },
     {
       "page": "home",
-      "score": 44.1,
-      "ch": 4,
-      "streak": 18,
+      "score": 42.5,
+      "ch": 0,
+      "streak": 19,
       "usual": 3,
       "markets": [
         "2 of 4",
         "Markets fearful"
       ],
-      "why": "Two of four markets are in Fear; Stocks hold up best at 61."
+      "why": "Two of four markets are in Fear or Extreme Fear; Stocks hold up best at 61. Gold fell 7.6 points since yesterday, the biggest move of the day."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-29",
+  "run_day": "2026-12-30",
   "scores": {
-    "gold": 26.3,
-    "bonds": 49.3,
-    "stocks": 60.9,
-    "crypto": 39.9
+    "gold": 18.7,
+    "bonds": 50.5,
+    "stocks": 61.2,
+    "crypto": 39.7
   },
-  "composite": 44.1
+  "composite": 42.5
 }

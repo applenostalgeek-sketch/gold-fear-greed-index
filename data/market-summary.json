@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-29",
-  "timestamp": "2026-12-29T04:11:37Z",
-  "session": "2026-12-28",
+  "date": "2026-12-30",
+  "timestamp": "2026-12-30T04:09:16Z",
+  "session": "2026-12-29",
   "is_new": true,
   "source": "ai",
-  "summary": "Monday's close showed a continuation of the recent split: growth-led equities held near multi-week highs on subdued volatility, with QQQ outpacing defensives, while gold extended its slide as the dollar index pushed to a fresh two-week high. Bitcoin stayed stuck in a steep 30-day drawdown even as a late bounce lifted momentum, and bonds remained range-bound with real yields elevated.",
-  "tweet": "Stocks grind higher on calm volatility and a firmer dollar, gold keeps sliding, bitcoin remains deep in its 30-day drawdown.",
+  "summary": "Tuesday's close extended a dollar-driven split: DXY pushed above 106.80 and gold sank toward extreme fear territory, trading below its 50-day average with RSI near oversold. Equities stayed resilient on narrow, growth-led strength as QQQ outpaced defensives while broader breadth lagged. Crypto diverged, with Bitcoin still deep in a 30-day drawdown even as Ethereum outperformed it.",
+  "tweet": "Dollar strength crushed gold into extreme fear Tuesday while narrow, QQQ-led equity gains and an ETH-over-BTC crypto split defined the session.",
   "scores": {
     "gold": {
-      "score": 26.3,
-      "label": "Fear"
+      "score": 18.7,
+      "label": "Extreme Fear"
     },
     "stocks": {
-      "score": 60.9,
+      "score": 61.2,
       "label": "Greed"
     },
     "crypto": {
-      "score": 39.9,
+      "score": 39.7,
       "label": "Fear"
     },
     "bonds": {
-      "score": 49.3,
+      "score": 50.5,
       "label": "Neutral"
     },
     "sentiment": {
-      "score": 44.1,
+      "score": 42.5,
       "label": "Fear"
     }
   }
