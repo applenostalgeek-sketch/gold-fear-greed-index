@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-30",
-  "timestamp": "2026-12-30T04:09:16Z",
-  "session": "2026-12-29",
+  "date": "2026-12-31",
+  "timestamp": "2026-12-31T04:09:47Z",
+  "session": "2026-12-30",
   "is_new": true,
   "source": "ai",
-  "summary": "Tuesday's close extended a dollar-driven split: DXY pushed above 106.80 and gold sank toward extreme fear territory, trading below its 50-day average with RSI near oversold. Equities stayed resilient on narrow, growth-led strength as QQQ outpaced defensives while broader breadth lagged. Crypto diverged, with Bitcoin still deep in a 30-day drawdown even as Ethereum outperformed it.",
-  "tweet": "Dollar strength crushed gold into extreme fear Tuesday while narrow, QQQ-led equity gains and an ETH-over-BTC crypto split defined the session.",
+  "summary": "Wednesday's close was driven by the Fed's December meeting minutes, which cemented bets for two to three more 2027 rate hikes. Treasury yields and the dollar jumped, pulling the S&P 500, Dow, and Nasdaq lower in a broad AI and semiconductor-led selloff, while gold stayed pressured near oversold levels and Bitcoin bucked the risk-off mood with a sharp one-day bounce.",
+  "tweet": "Fed minutes signaling more 2027 rate hikes lifted yields and the dollar, dragging stocks and gold lower Wednesday while Bitcoin staged a lone rebound.",
   "scores": {
     "gold": {
-      "score": 18.7,
-      "label": "Extreme Fear"
+      "score": 26.2,
+      "label": "Fear"
     },
     "stocks": {
-      "score": 61.2,
+      "score": 63.4,
       "label": "Greed"
     },
     "crypto": {
-      "score": 39.7,
+      "score": 39.4,
       "label": "Fear"
     },
     "bonds": {
-      "score": 50.5,
+      "score": 46.3,
       "label": "Neutral"
     },
     "sentiment": {
-      "score": 42.5,
+      "score": 43.8,
       "label": "Fear"
     }
   }

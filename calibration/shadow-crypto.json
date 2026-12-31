@@ -575,6 +575,31 @@
    "btc_6d_pct": 1.6,
    "control_b1": 21.2,
    "control_b1_label": "Extreme Fear"
+  },
+  {
+   "date": "2026-12-31",
+   "official": 39.4,
+   "official_label": "Fear",
+   "shadow": 39.4,
+   "shadow_label": "Fear",
+   "dominance_official": 50.9,
+   "dominance_fixed": 50.9,
+   "eth_14d_pct": 14.7,
+   "unused_measures": {
+    "dvol": 58.45,
+    "dvol_date": "2026-12-31",
+    "funding_7d_bp": 0.402,
+    "funding_points": 168
+   },
+   "shadow_w2": 39.4,
+   "shadow_w2_label": "Fear",
+   "volume_official": 39.8,
+   "volume_check": 39.8,
+   "volume_progressive": 39.8,
+   "volume_ratio": 0.661,
+   "btc_6d_pct": 4.11,
+   "control_b1": 30.2,
+   "control_b1_label": "Fear"
   }
  ]
 }
