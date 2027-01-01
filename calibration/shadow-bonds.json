@@ -708,6 +708,34 @@
    "control_b1": 38.8,
    "control_b1_label": "Fear",
    "shadow_c8_label": "Fear"
+  },
+  {
+   "date": "2027-01-01",
+   "official": 37.0,
+   "official_label": "Fear",
+   "shadow": 31.1,
+   "shadow_label": "Fear",
+   "shadow_c8": 29.5,
+   "components": {
+    "duration": 27.0,
+    "real_rates": 18.4,
+    "bonds_vs_stocks": 27.7,
+    "volatility": 55.2
+   },
+   "detail": {
+    "c8_volatility": 69.7,
+    "vol_ratio_10_60": 0.831,
+    "tlt_change_pct": -3.66,
+    "spy_change_pct": 0.14,
+    "real_yield": 2.9,
+    "real_yield_date": "2026-12-30",
+    "vol_ratio": 0.933,
+    "tlt_close": 77.79,
+    "tlt_close_date": "2026-12-31"
+   },
+   "control_b1": 38.0,
+   "control_b1_label": "Fear",
+   "shadow_c8_label": "Fear"
   }
  ]
 }

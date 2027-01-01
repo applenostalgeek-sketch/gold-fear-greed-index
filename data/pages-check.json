@@ -2,55 +2,55 @@
   "built": [
     {
       "page": "gold",
-      "score": 26.2,
-      "since": "10 Dec",
-      "price": 322.23,
-      "ch": -28,
-      "streak": 1,
+      "score": 28.6,
+      "since": "11 Dec",
+      "price": 326.88,
+      "ch": -25,
+      "streak": 2,
       "usual": 5,
-      "why": "GLD fell 4.7% since 10 Dec, the biggest drag on the score."
+      "why": "GLD fell 4.1% since 11 Dec, the biggest drag on the score."
     },
     {
       "page": "bonds",
-      "score": 46.3,
-      "since": "9 Dec",
-      "price": 79.17,
-      "ch": -4,
-      "streak": 10,
-      "usual": 4,
-      "why": "Long-term Treasuries (TLT) fell 1.9% since 9 Dec, the biggest drag on the score. Calm bond volatility pulls the other way."
+      "score": 37.0,
+      "since": "10 Dec",
+      "price": 77.79,
+      "ch": -15,
+      "streak": 1,
+      "usual": 5,
+      "why": "Long-term Treasuries (TLT) fell 4.2% since 10 Dec, taking the index’s largest component to zero. Healthy credit demand partly offsets that weakness."
     },
     {
       "page": "stocks",
-      "score": 63.4,
-      "since": "10 Dec",
-      "price": 729.61,
-      "ch": 11,
-      "streak": 7,
+      "score": 64.2,
+      "since": "11 Dec",
+      "price": 723.41,
+      "ch": 14,
+      "streak": 8,
       "usual": 7,
-      "why": "The S&P 500 rose 4% since 10 Dec, the biggest lift to the score. Narrow market participation partly offsets that strength."
+      "why": "The S&P 500 rose 2.9% since 11 Dec, the biggest lift to the score. Narrow market participation partly offsets that strength."
     },
     {
       "page": "crypto",
-      "score": 39.4,
-      "since": "17 Dec",
-      "price": 51213.14,
-      "ch": 18,
-      "streak": 13,
+      "score": 36.5,
+      "since": "18 Dec",
+      "price": 49140.73,
+      "ch": 13,
+      "streak": 14,
       "usual": 4,
-      "why": "Bitcoin fell 14.1% over 30 days, the biggest drag on the score."
+      "why": "Bitcoin fell 16.5% over 30 days, the biggest drag on the score."
     },
     {
       "page": "home",
-      "score": 43.8,
-      "ch": -1,
-      "streak": 20,
+      "score": 41.6,
+      "ch": -5,
+      "streak": 21,
       "usual": 3,
       "markets": [
-        "2 of 4",
+        "3 of 4",
         "Markets fearful"
       ],
-      "why": "Two of four markets are in Fear; Stocks hold up best at 63. Gold rose 7.5 points since yesterday, the biggest move of the day."
+      "why": "Three of four markets are in Fear; Stocks hold up best at 64. Bonds fell 9.3 points since yesterday, the biggest move of the day."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2026-12-31",
+  "run_day": "2027-01-01",
   "scores": {
-    "gold": 26.2,
-    "bonds": 46.3,
-    "stocks": 63.4,
-    "crypto": 39.4
+    "gold": 28.6,
+    "bonds": 37.0,
+    "stocks": 64.2,
+    "crypto": 36.5
   },
-  "composite": 43.8
+  "composite": 41.6
 }

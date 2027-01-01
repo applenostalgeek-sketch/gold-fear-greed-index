@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-31",
-  "timestamp": "2026-12-31T04:09:47Z",
-  "session": "2026-12-30",
+  "date": "2027-01-01",
+  "timestamp": "2027-01-01T04:08:29Z",
+  "session": "2026-12-31",
   "is_new": true,
   "source": "ai",
-  "summary": "Wednesday's close was driven by the Fed's December meeting minutes, which cemented bets for two to three more 2027 rate hikes. Treasury yields and the dollar jumped, pulling the S&P 500, Dow, and Nasdaq lower in a broad AI and semiconductor-led selloff, while gold stayed pressured near oversold levels and Bitcoin bucked the risk-off mood with a sharp one-day bounce.",
-  "tweet": "Fed minutes signaling more 2027 rate hikes lifted yields and the dollar, dragging stocks and gold lower Wednesday while Bitcoin staged a lone rebound.",
+  "summary": "Thursday's close showed a split tape: equities pushed higher behind tech and tight credit spreads, while bonds sold off sharply, with TLT down 4.5% over two weeks alongside a firming dollar. That pressure spilled into gold, pushing it toward oversold levels, and Bitcoin extended its pullback further below its 200-day average.",
+  "tweet": "Stocks rode tech strength and tight credit spreads to gains Thursday while bonds, gold, and crypto all sold off as yields and the dollar firmed.",
   "scores": {
     "gold": {
-      "score": 26.2,
+      "score": 28.6,
       "label": "Fear"
     },
     "stocks": {
-      "score": 63.4,
+      "score": 64.2,
       "label": "Greed"
     },
     "crypto": {
-      "score": 39.4,
+      "score": 36.5,
       "label": "Fear"
     },
     "bonds": {
-      "score": 46.3,
-      "label": "Neutral"
+      "score": 37.0,
+      "label": "Fear"
     },
     "sentiment": {
-      "score": 43.8,
+      "score": 41.6,
       "label": "Fear"
     }
   }
