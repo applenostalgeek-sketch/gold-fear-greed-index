@@ -1,14 +1,14 @@
 {
-  "date": "2027-01-01",
-  "timestamp": "2027-01-01T04:08:29Z",
-  "session": "2026-12-31",
+  "date": "2027-01-02",
+  "timestamp": "2027-01-02T04:08:32Z",
+  "session": "2027-01-01",
   "is_new": true,
   "source": "ai",
-  "summary": "Thursday's close showed a split tape: equities pushed higher behind tech and tight credit spreads, while bonds sold off sharply, with TLT down 4.5% over two weeks alongside a firming dollar. That pressure spilled into gold, pushing it toward oversold levels, and Bitcoin extended its pullback further below its 200-day average.",
-  "tweet": "Stocks rode tech strength and tight credit spreads to gains Thursday while bonds, gold, and crypto all sold off as yields and the dollar firmed.",
+  "summary": "Markets were closed for New Year's Day, leaving stocks, bonds and gold to carry Thursday's split tape into the new year: equities firm, bonds hammered, dollar strong, gold oversold. Crypto was the only asset trading, ticking up slightly but still stuck in Fear, more than 30% below its 200-day average after a rough 30-day stretch.",
+  "tweet": "New Year's Day holiday froze stocks, bonds and gold at Thursday's levels; crypto was the lone mover, up slightly but still over 30% below its 200-day average.",
   "scores": {
     "gold": {
-      "score": 28.6,
+      "score": 28.7,
       "label": "Fear"
     },
     "stocks": {
@@ -16,7 +16,7 @@
       "label": "Greed"
     },
     "crypto": {
-      "score": 36.5,
+      "score": 37.4,
       "label": "Fear"
     },
     "bonds": {
@@ -24,7 +24,7 @@
       "label": "Fear"
     },
     "sentiment": {
-      "score": 41.6,
+      "score": 41.8,
       "label": "Fear"
     }
   }

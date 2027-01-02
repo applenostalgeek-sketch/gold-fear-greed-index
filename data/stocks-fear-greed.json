@@ -1,7 +1,7 @@
 {
   "score": 64.2,
   "label": "Greed",
-  "timestamp": "2027-01-01T04:07:46Z",
+  "timestamp": "2027-01-02T04:07:43Z",
   "components": {
     "price_strength": {
       "score": 73.2,
@@ -11,7 +11,7 @@
     "vix": {
       "score": 65.4,
       "weight": 0.2,
-      "detail": "VIX: 17.7 vs avg: 20.0"
+      "detail": "VIX: 17.7 vs avg: 20.1"
     },
     "momentum": {
       "score": 50.7,
@@ -40,6 +40,11 @@
     }
   },
   "history": [
+    {
+      "date": "2027-01-02",
+      "score": 64.2,
+      "price": 723.41
+    },
     {
       "date": "2027-01-01",
       "score": 64.2,
@@ -1857,11 +1862,6 @@
     },
     {
       "date": "2026-01-03",
-      "score": 57.0,
-      "price": 683.17
-    },
-    {
-      "date": "2026-01-02",
       "score": 57.0,
       "price": 683.17
     }

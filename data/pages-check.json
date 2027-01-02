@@ -2,11 +2,11 @@
   "built": [
     {
       "page": "gold",
-      "score": 28.6,
+      "score": 28.7,
       "since": "11 Dec",
       "price": 326.88,
       "ch": -25,
-      "streak": 2,
+      "streak": 3,
       "usual": 5,
       "why": "GLD fell 4.1% since 11 Dec, the biggest drag on the score."
     },
@@ -16,7 +16,7 @@
       "since": "10 Dec",
       "price": 77.79,
       "ch": -15,
-      "streak": 1,
+      "streak": 2,
       "usual": 5,
       "why": "Long-term Treasuries (TLT) fell 4.2% since 10 Dec, taking the index’s largest component to zero. Healthy credit demand partly offsets that weakness."
     },
@@ -26,31 +26,31 @@
       "since": "11 Dec",
       "price": 723.41,
       "ch": 14,
-      "streak": 8,
+      "streak": 9,
       "usual": 7,
       "why": "The S&P 500 rose 2.9% since 11 Dec, the biggest lift to the score. Narrow market participation partly offsets that strength."
     },
     {
       "page": "crypto",
-      "score": 36.5,
-      "since": "18 Dec",
-      "price": 49140.73,
-      "ch": 13,
-      "streak": 14,
+      "score": 37.4,
+      "since": "19 Dec",
+      "price": 47120.32,
+      "ch": 6,
+      "streak": 15,
       "usual": 4,
-      "why": "Bitcoin fell 16.5% over 30 days, the biggest drag on the score."
+      "why": "Bitcoin fell 10.7% over 30 days, the biggest drag on the score."
     },
     {
       "page": "home",
-      "score": 41.6,
+      "score": 41.8,
       "ch": -5,
-      "streak": 21,
+      "streak": 22,
       "usual": 3,
       "markets": [
         "3 of 4",
         "Markets fearful"
       ],
-      "why": "Three of four markets are in Fear; Stocks hold up best at 64. Bonds fell 9.3 points since yesterday, the biggest move of the day."
+      "why": "Three of four markets are in Fear; Stocks hold up best at 64."
     },
     {
       "page": "about",
@@ -58,12 +58,12 @@
     }
   ],
   "problems": [],
-  "run_day": "2027-01-01",
+  "run_day": "2027-01-02",
   "scores": {
-    "gold": 28.6,
+    "gold": 28.7,
     "bonds": 37.0,
     "stocks": 64.2,
-    "crypto": 36.5
+    "crypto": 37.4
   },
-  "composite": 41.6
+  "composite": 41.8
 }

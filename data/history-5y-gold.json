@@ -1,10 +1,10 @@
 {
   "asset": "gold",
-  "generated": "2027-01-01T04:07:53Z",
+  "generated": "2027-01-02T04:07:50Z",
   "total_days": 1826,
   "date_range": {
-    "start": "2022-01-02",
-    "end": "2027-01-01"
+    "start": "2022-01-03",
+    "end": "2027-01-02"
   },
   "score_stats": {
     "min": 18.7,
@@ -12,12 +12,6 @@
     "avg": 51.4
   },
   "history": [
-    {
-      "date": "2022-01-02",
-      "score": 58.6,
-      "label": "Greed",
-      "price": 170.96
-    },
     {
       "date": "2022-01-03",
       "score": 53.2,
@@ -10965,6 +10959,12 @@
     {
       "date": "2027-01-01",
       "score": 28.6,
+      "label": "Fear",
+      "price": 326.88
+    },
+    {
+      "date": "2027-01-02",
+      "score": 28.7,
       "label": "Fear",
       "price": 326.88
     }
